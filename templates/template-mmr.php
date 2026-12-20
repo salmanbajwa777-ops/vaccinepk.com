@@ -19,9 +19,9 @@ $mmr_hero_image_id = 412; // team photo; swap for a vial close-up when available
 $mmr_cities = [
     'Islamabad'  => true,
     'Rawalpindi' => false,
-    'Lahore'     => false,
+    'Lahore'     => true,
     'Faisalabad' => true,
-    'Multan'     => false,
+    'Multan'     => true,
     'Sialkot'    => true,
     'Karachi'    => true,
 ];
