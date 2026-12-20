@@ -71,7 +71,7 @@ get_header();
 
 .flu-section { padding: 40px 0; }
 .flu-section-label { font-size: 15px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--color-blue); margin-bottom: 6px; }
-.flu-section h2 { font-family: var(--font-display); font-size: 1.55rem; color: var(--color-ink-strong); margin: 0 0 6px; }
+.flu-section h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.55rem; color: var(--color-ink-strong); margin: 0 0 6px; }
 .flu-section .intro { color: var(--color-ink); font-size: 14.5px; margin: 0 0 22px; max-width: 62ch; }
 .mmr-alt { background: #fff; border-top: 1px solid var(--color-sand); border-bottom: 1px solid var(--color-sand); }
 
@@ -82,12 +82,12 @@ get_header();
 .mmr-compare thead th.mmr-col { background: var(--color-navy); color: var(--color-gold); }
 .mmr-compare td.mmr-col { background: var(--color-green-tint); font-weight: 600; color: var(--color-ink-strong); }
 .mmr-compare tr.mmr-key td { font-weight: 700; color: var(--color-ink-strong); }
-.mmr-compare td.yes { color: #3f8a1e; font-weight: 700; } .mmr-compare td.no { color: #c0392b; font-weight: 800; }
+.mmr-compare tr td.yes { color: #3f8a1e; font-weight: 700; } .mmr-compare tr td.no { color: #c0392b; font-weight: 800; }
 .mmr-callout { margin-top: 16px; background: var(--color-blue-tint); border-left: 4px solid var(--color-blue); border-radius: 0 10px 10px 0; padding: 12px 16px; font-size: 14px; color: var(--color-ink-strong); }
 
 .mmr-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .mmr-card { background: var(--color-ivory); border: 1px solid var(--color-sand); border-radius: 14px; padding: 18px; }
-.mmr-card h3 { font-family: var(--font-display); font-size: 1.05rem; color: var(--color-ink-strong); margin: 0 0 6px; }
+.mmr-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--color-ink-strong); margin: 0 0 6px; }
 .mmr-card p { font-size: 13.5px; margin: 0; }
 .mmr-dose { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
 .mmr-dose div { background: #fff; border: 1px dashed var(--color-blue); border-radius: 10px; padding: 10px 14px; font-size: 13.5px; color: var(--color-ink-strong); }
@@ -95,9 +95,9 @@ get_header();
 
 .mmr-price-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
 .mmr-price-box { background: #fff; border: 2px solid var(--color-gold); border-radius: 16px; overflow: hidden; }
-.mmr-price-box .row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--color-sand); font-size: 14.5px; }
-.mmr-price-box .row small { display: block; color: var(--color-label-muted); font-size: 12.5px; margin-top: 2px; }
-.mmr-price-box .row b { color: var(--color-ink-strong); white-space: nowrap; }
+.mmr-price-box .mmr-prow { display: flex; justify-content: space-between; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--color-sand); font-size: 14.5px; }
+.mmr-price-box .mmr-prow small { display: block; color: var(--color-label-muted); font-size: 12.5px; margin-top: 2px; }
+.mmr-price-box .mmr-prow b { color: var(--color-ink-strong); white-space: nowrap; }
 .mmr-price-box .total { background: var(--color-navy); color: #fff; border-bottom: none; align-items: center; }
 .mmr-price-box .total b { font-family: var(--font-display); font-size: 1.6rem; color: var(--color-gold); }
 .mmr-price-notes { list-style: none; padding: 0; margin: 0; }
@@ -119,7 +119,7 @@ get_header();
 .flu-faq-item p { padding: 0 20px 18px; margin: 0; color: var(--color-ink); font-size: 14px; max-width: 68ch; }
 
 .mmr-final { background: var(--color-navy); border-radius: 18px; padding: 28px 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; color: #fff; }
-.mmr-final h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 4px; color: var(--color-ivory); }
+.mmr-final h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; margin: 0 0 4px; color: var(--color-ivory); }
 .mmr-final p { margin: 0; color: var(--color-sub-on-blue); font-size: 14px; }
 .mmr-more { margin-top: 18px; font-size: 14px; }
 
@@ -216,9 +216,9 @@ get_header();
     <p class="intro">Some of our pages list the vaccine alone at <?php echo esc_html( $rs( $mmr_vaccine_price ) ); ?>. <?php echo esc_html( $rs( $mmr_total_price ) ); ?> is the full price, service charge included. There is nothing else to pay.</p>
     <div class="mmr-price-wrap">
       <div class="mmr-price-box">
-        <div class="row"><span>MMR vaccine<small>Serum Institute of India</small></span><b><?php echo esc_html( $rs( $mmr_vaccine_price ) ); ?></b></div>
-        <div class="row"><span>Service charge<small>Trained staff, cold-chain storage and transport, digital record</small></span><b><?php echo esc_html( $rs( $mmr_service_price ) ); ?></b></div>
-        <div class="row total"><span>Total per dose</span><b><?php echo esc_html( $rs( $mmr_total_price ) ); ?></b></div>
+        <div class="mmr-prow"><span>MMR vaccine<small>Serum Institute of India</small></span><b><?php echo esc_html( $rs( $mmr_vaccine_price ) ); ?></b></div>
+        <div class="mmr-prow"><span>Service charge<small>Trained staff, cold-chain storage and transport, digital record</small></span><b><?php echo esc_html( $rs( $mmr_service_price ) ); ?></b></div>
+        <div class="mmr-prow total"><span>Total per dose</span><b><?php echo esc_html( $rs( $mmr_total_price ) ); ?></b></div>
       </div>
       <ul class="mmr-price-notes">
         <li>Same price at home or at our clinic</li>
