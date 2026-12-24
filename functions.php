@@ -1552,7 +1552,6 @@ function vaccinepk_send_flu_booking_emails( $b ) {
         . '<li>People: ' . esc_html( $b['people_count'] ) . '</li>'
         . '<li>Total: PKR ' . number_format( $b['total'] ) . '</li>'
         . ( $b['preferred_date'] ? '<li>Preferred date: ' . esc_html( $b['preferred_date'] ) . '</li>' : '' )
-        . ( $b['time_slot'] ? '<li>Time slot: ' . esc_html( $b['time_slot'] ) . '</li>' : '' )
         . '<li>Location: ' . esc_html( $location_label ) . '</li>'
         . '</ul>';
 
@@ -1744,7 +1743,6 @@ function vaccinepk_send_child_booking_emails( $b ) {
         . '<li>City: ' . esc_html( $b['city_name'] ) . '</li>'
         . '<li>Vaccines: ' . esc_html( $b['selected_vaccines'] ) . '</li>'
         . ( $b['appointment_date'] ? '<li>Preferred date: ' . esc_html( $b['appointment_date'] ) . '</li>' : '' )
-        . ( $b['time_slot'] ? '<li>Time slot: ' . esc_html( $b['time_slot'] ) . '</li>' : '' )
         . '<li>Location: ' . esc_html( $location_label ) . '</li>'
         . ( $b['home_address'] ? '<li>Address: ' . esc_html( $b['home_address'] ) . '</li>' : '' )
         . '</ul>';
@@ -1863,7 +1861,6 @@ function vaccinepk_send_adult_booking_emails( $b ) {
         . '<li>City: ' . esc_html( $b['city_name'] ) . '</li>'
         . '<li>Vaccines: ' . esc_html( $b['selected_vaccines'] ) . '</li>'
         . ( $b['appointment_date'] ? '<li>Preferred date: ' . esc_html( $b['appointment_date'] ) . '</li>' : '' )
-        . ( $b['time_slot'] ? '<li>Time slot: ' . esc_html( $b['time_slot'] ) . '</li>' : '' )
         . '<li>Location: ' . esc_html( $location_label ) . '</li>'
         . ( $b['home_address'] ? '<li>Address: ' . esc_html( $b['home_address'] ) . '</li>' : '' )
         . '</ul>';
@@ -1992,7 +1989,6 @@ function vaccinepk_send_travel_booking_emails( $b ) {
         . '<li>City: ' . esc_html( $b['city_name'] ) . '</li>'
         . '<li>Vaccines: ' . esc_html( $b['selected_vaccines'] ) . '</li>'
         . ( $b['appointment_date'] ? '<li>Preferred date: ' . esc_html( $b['appointment_date'] ) . '</li>' : '' )
-        . ( $b['time_slot'] ? '<li>Time slot: ' . esc_html( $b['time_slot'] ) . '</li>' : '' )
         . '<li>Location: ' . esc_html( $location_label ) . '</li>'
         . ( $b['home_address'] ? '<li>Address: ' . esc_html( $b['home_address'] ) . '</li>' : '' )
         . '</ul>';
