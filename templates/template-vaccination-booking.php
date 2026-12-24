@@ -147,10 +147,6 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
                                 <p class="home-address-hint">🏠 Our staff will visit this address.</p>
                             </div>
                             <div class="mb-3">
-                                <label>Preferred Appointment Date <span class="vb-opt">(optional)</span></label>
-                                <input type="date" name="appointment_date" class="form-control" data-native="1" min="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>">
-                            </div>
-                            <div class="mb-3">
                                 <label>Additional Notes <span class="vb-opt">(optional)</span></label>
                                 <textarea name="notes" class="form-control" rows="4" placeholder="Any allergies, medical conditions, or special requirements..."></textarea>
                             </div>
@@ -187,20 +183,14 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
                                     <input type="number" name="age" min="18" max="100" class="form-control" placeholder="18" required>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label>Preferred Appointment Date*</label>
-                                    <input type="date" name="appointment_date" class="form-control" data-native="1" min="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>" required>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label>City*</label>
-                                    <select name="city_id" class="form-control" required>
-                                        <option value="">Select city</option>
-                                        <?php foreach ( $cities as $city ) : ?>
-                                            <option value="<?php echo esc_attr( $city->ID ); ?>"><?php echo esc_html( $city->post_title ); ?></option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                </div>
+                            <div class="mb-3">
+                                <label>City*</label>
+                                <select name="city_id" class="form-control" required>
+                                    <option value="">Select city</option>
+                                    <?php foreach ( $cities as $city ) : ?>
+                                        <option value="<?php echo esc_attr( $city->ID ); ?>"><?php echo esc_html( $city->post_title ); ?></option>
+                                    <?php endforeach; ?>
+                                </select>
                             </div>
                             <div class="vb-sec">Vaccines*</div>
                             <div class="mb-4">
@@ -270,15 +260,9 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
                                     <input type="text" name="destination" class="form-control" placeholder="e.g., Saudi Arabia, UK, USA" required>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label>Travel Date*</label>
-                                    <input type="date" name="travel_date" class="form-control" data-native="1" min="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>" required>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label>Preferred Appointment Date*</label>
-                                    <input type="date" name="appointment_date" class="form-control" data-native="1" min="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>" required>
-                                </div>
+                            <div class="mb-3">
+                                <label>Travel Date*</label>
+                                <input type="date" name="travel_date" class="form-control" data-native="1" min="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>" required>
                             </div>
                             <div class="row">
                                 <div class="col-md-6 mb-3">
