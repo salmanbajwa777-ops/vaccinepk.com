@@ -3,6 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 // Vaccine alias search: brand / generic / abbreviation lookup + misses log + admin page.
 require_once get_template_directory() . '/inc/vaccine-alias-search.php';
+// Booking form vaccine finder + old vaccine card photos (VACCINE-PICKER-SPEC.md).
+require_once get_template_directory() . '/inc/booking-vaccine-finder.php';
 
 /* ==========================================================================
    1. ENQUEUE STYLES & SCRIPTS
@@ -1647,7 +1649,7 @@ function vaccinepk_submit_child_booking_ajax() {
     $location     = $location_in === 'Home Service' ? 'home' : 'clinic';
     $home_address = isset( $_POST['home_address'] ) ? sanitize_text_field( wp_unslash( $_POST['home_address'] ) ) : '';
     $notes        = isset( $_POST['notes'] ) ? sanitize_textarea_field( wp_unslash( $_POST['notes'] ) ) : '';
-    $vaccines     = vaccinepk_booking_selected_vaccines_text( 'child' );
+    $vac          = vaccinepk_booking_vaccines_from_post();
 
     // These were enforced only by the browser before; the server now enforces
     // the same rules so a direct POST can't create an empty/invalid booking.
@@ -1669,9 +1671,8 @@ function vaccinepk_submit_child_booking_ajax() {
     if ( strlen( preg_replace( '/\D/', '', $phone ) ) < 10 ) {
         wp_send_json_error( [ 'message' => 'Please enter a valid phone number.' ] );
     }
-    if ( $vaccines === '' ) {
-        wp_send_json_error( [ 'message' => 'Please select at least one vaccine.' ] );
-    }
+    $vaccines = $vac['text'];
+    $cards_in = vaccinepk_booking_require_vaccines_or_card( $vac );
     if ( ! in_array( $location_in, [ 'Clinic Visit', 'Home Service' ], true ) ) {
         wp_send_json_error( [ 'message' => 'Please choose Clinic Visit or Home Visit.' ] );
     }
@@ -1691,7 +1692,7 @@ function vaccinepk_submit_child_booking_ajax() {
     }
 
     global $wpdb;
-    $wpdb->insert(
+    $inserted = $wpdb->insert(
         $wpdb->prefix . 'child_bookings',
         [
             'parent_name'      => $parent_name,
@@ -1714,7 +1715,15 @@ function vaccinepk_submit_child_booking_ajax() {
         [ '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' ]
     );
 
+    $booking_id = $inserted ? (int) $wpdb->insert_id : 0;
+    if ( ! $booking_id ) {
+        wp_send_json_error( [ 'message' => 'Booking could not be saved. Please call or WhatsApp us instead.' ] );
+    }
+    $cards = vaccinepk_booking_cards_save( 'child', $booking_id, $cards_in );
+    vaccinepk_booking_log_typed( $vac );
+
     vaccinepk_send_child_booking_emails( [
+        'cards'            => $cards,
         'parent_name'      => $parent_name,
         'child_name'       => $child_name,
         'gender'           => $gender,
@@ -1754,15 +1763,17 @@ function vaccinepk_send_child_booking_emails( $b ) {
         . '</ul>';
 
     $headers = [ 'Content-Type: text/html; charset=UTF-8' ];
+    $cx      = vaccinepk_booking_cards_email( $b['cards'] ?? null );
+    $body   .= $cx['staff'];
 
-    if ( $admin_email ) wp_mail( $admin_email, $subject_ref, $body, $headers );
-    if ( $b['city_staff_email'] ) wp_mail( $b['city_staff_email'], $subject_ref, $body, $headers );
+    if ( $admin_email ) wp_mail( $admin_email, $subject_ref, $body, $headers, $cx['attach'] );
+    if ( $b['city_staff_email'] ) wp_mail( $b['city_staff_email'], $subject_ref, $body, $headers, $cx['attach'] );
 
     $customer_body = "<p>Hi " . esc_html( $b['parent_name'] ) . ",</p>"
         . "<p>Thanks for booking a vaccination appointment for " . esc_html( $b['child_name'] ) . " with Vaccine.Pk. Here's a summary:</p><ul>"
         . '<li>Vaccines: ' . esc_html( $b['selected_vaccines'] ) . '</li>'
         . '<li>Location: ' . esc_html( $location_label ) . '</li>'
-        . '</ul><p>Our team will contact you shortly to confirm your appointment slot.</p>';
+        . '</ul>' . $cx['customer'] . '<p>Our team will contact you shortly to confirm your appointment slot.</p>';
     wp_mail( $b['email'], 'Your Child Vaccine Booking — Vaccine.Pk', $customer_body, $headers );
 }
 
@@ -1788,11 +1799,13 @@ function vaccinepk_submit_adult_booking_ajax() {
     $health_cond  = isset( $_POST['health_condition'] ) ? sanitize_text_field( wp_unslash( $_POST['health_condition'] ) ) : '';
     $medications  = isset( $_POST['medications'] ) ? sanitize_text_field( wp_unslash( $_POST['medications'] ) ) : '';
     $notes        = isset( $_POST['notes'] ) ? sanitize_textarea_field( wp_unslash( $_POST['notes'] ) ) : '';
-    $vaccines     = vaccinepk_booking_selected_vaccines_text( 'adult' );
+    $vac          = vaccinepk_booking_vaccines_from_post();
 
     if ( ! $full_name || ! $phone || ! $email || ! $city_id ) {
         wp_send_json_error( [ 'message' => 'Please fill in all required fields.' ] );
     }
+    $vaccines = $vac['text'];
+    $cards_in = vaccinepk_booking_require_vaccines_or_card( $vac );
 
     $city = vaccinepk_booking_city( $city_id );
     if ( ! $city ) {
@@ -1800,7 +1813,7 @@ function vaccinepk_submit_adult_booking_ajax() {
     }
 
     global $wpdb;
-    $wpdb->insert(
+    $inserted = $wpdb->insert(
         $wpdb->prefix . 'adult_bookings',
         [
             'full_name'         => $full_name,
@@ -1825,7 +1838,15 @@ function vaccinepk_submit_adult_booking_ajax() {
         [ '%s', '%s', '%s', '%s', '%s', '%d', '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' ]
     );
 
+    $booking_id = $inserted ? (int) $wpdb->insert_id : 0;
+    if ( ! $booking_id ) {
+        wp_send_json_error( [ 'message' => 'Booking could not be saved. Please call or WhatsApp us instead.' ] );
+    }
+    $cards = vaccinepk_booking_cards_save( 'adult', $booking_id, $cards_in );
+    vaccinepk_booking_log_typed( $vac );
+
     vaccinepk_send_adult_booking_emails( [
+        'cards'            => $cards,
         'full_name'         => $full_name,
         'phone'             => $phone,
         'email'             => $email,
@@ -1861,15 +1882,17 @@ function vaccinepk_send_adult_booking_emails( $b ) {
         . '</ul>';
 
     $headers = [ 'Content-Type: text/html; charset=UTF-8' ];
+    $cx      = vaccinepk_booking_cards_email( $b['cards'] ?? null );
+    $body   .= $cx['staff'];
 
-    if ( $admin_email ) wp_mail( $admin_email, $subject_ref, $body, $headers );
-    if ( $b['city_staff_email'] ) wp_mail( $b['city_staff_email'], $subject_ref, $body, $headers );
+    if ( $admin_email ) wp_mail( $admin_email, $subject_ref, $body, $headers, $cx['attach'] );
+    if ( $b['city_staff_email'] ) wp_mail( $b['city_staff_email'], $subject_ref, $body, $headers, $cx['attach'] );
 
     $customer_body = "<p>Hi " . esc_html( $b['full_name'] ) . ",</p>"
         . "<p>Thanks for booking your vaccination appointment with Vaccine.Pk. Here's a summary:</p><ul>"
         . '<li>Vaccines: ' . esc_html( $b['selected_vaccines'] ) . '</li>'
         . '<li>Location: ' . esc_html( $location_label ) . '</li>'
-        . '</ul><p>Our team will contact you shortly to confirm your appointment slot.</p>';
+        . '</ul>' . $cx['customer'] . '<p>Our team will contact you shortly to confirm your appointment slot.</p>';
     wp_mail( $b['email'], 'Your Adult Vaccine Booking — Vaccine.Pk', $customer_body, $headers );
 }
 
@@ -1899,11 +1922,13 @@ function vaccinepk_submit_travel_booking_ajax() {
     $home_address   = isset( $_POST['home_address'] ) ? sanitize_text_field( wp_unslash( $_POST['home_address'] ) ) : '';
     $prev_vaccines  = isset( $_POST['previous_vaccines'] ) ? sanitize_text_field( wp_unslash( $_POST['previous_vaccines'] ) ) : '';
     $notes          = isset( $_POST['notes'] ) ? sanitize_textarea_field( wp_unslash( $_POST['notes'] ) ) : '';
-    $vaccines       = vaccinepk_booking_selected_vaccines_text( 'travel' );
+    $vac          = vaccinepk_booking_vaccines_from_post();
 
     if ( ! $full_name || ! $phone || ! $email || ! $destination || ! $city_id ) {
         wp_send_json_error( [ 'message' => 'Please fill in all required fields.' ] );
     }
+    $vaccines = $vac['text'];
+    $cards_in = vaccinepk_booking_require_vaccines_or_card( $vac );
 
     $city = vaccinepk_booking_city( $city_id );
     if ( ! $city ) {
@@ -1911,7 +1936,7 @@ function vaccinepk_submit_travel_booking_ajax() {
     }
 
     global $wpdb;
-    $wpdb->insert(
+    $inserted = $wpdb->insert(
         $wpdb->prefix . 'travel_bookings',
         [
             'full_name'         => $full_name,
@@ -1940,7 +1965,15 @@ function vaccinepk_submit_travel_booking_ajax() {
         [ '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' ]
     );
 
+    $booking_id = $inserted ? (int) $wpdb->insert_id : 0;
+    if ( ! $booking_id ) {
+        wp_send_json_error( [ 'message' => 'Booking could not be saved. Please call or WhatsApp us instead.' ] );
+    }
+    $cards = vaccinepk_booking_cards_save( 'travel', $booking_id, $cards_in );
+    vaccinepk_booking_log_typed( $vac );
+
     vaccinepk_send_travel_booking_emails( [
+        'cards'            => $cards,
         'full_name'         => $full_name,
         'phone'             => $phone,
         'email'             => $email,
@@ -1978,15 +2011,17 @@ function vaccinepk_send_travel_booking_emails( $b ) {
         . '</ul>';
 
     $headers = [ 'Content-Type: text/html; charset=UTF-8' ];
+    $cx      = vaccinepk_booking_cards_email( $b['cards'] ?? null );
+    $body   .= $cx['staff'];
 
-    if ( $admin_email ) wp_mail( $admin_email, $subject_ref, $body, $headers );
-    if ( $b['city_staff_email'] ) wp_mail( $b['city_staff_email'], $subject_ref, $body, $headers );
+    if ( $admin_email ) wp_mail( $admin_email, $subject_ref, $body, $headers, $cx['attach'] );
+    if ( $b['city_staff_email'] ) wp_mail( $b['city_staff_email'], $subject_ref, $body, $headers, $cx['attach'] );
 
     $customer_body = "<p>Hi " . esc_html( $b['full_name'] ) . ",</p>"
         . "<p>Thanks for booking your travel vaccination with Vaccine.Pk. Here's a summary:</p><ul>"
         . '<li>Destination: ' . esc_html( $b['destination'] ) . '</li>'
         . '<li>Vaccines: ' . esc_html( $b['selected_vaccines'] ) . '</li>'
         . '<li>Location: ' . esc_html( $location_label ) . '</li>'
-        . '</ul><p>Our team will contact you shortly to confirm your appointment slot.</p>';
+        . '</ul>' . $cx['customer'] . '<p>Our team will contact you shortly to confirm your appointment slot.</p>';
     wp_mail( $b['email'], 'Your Travel Vaccine Booking — Vaccine.Pk', $customer_body, $headers );
 }
