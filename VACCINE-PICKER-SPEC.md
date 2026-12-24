@@ -15,7 +15,7 @@ Make the vaccine part of `/book-child-vaccination/`, `/book-adult-vaccination/` 
 
 ## 2. What changes on the page
 
-Template: `templates/template-vaccination-booking.php`. Everything else on the form (city, visit type, date, time slot, address, notes) stays as it is.
+Template: `templates/template-vaccination-booking.php`. Everything else on the form (city, visit type, date, address, notes) stays as it is. Time slot removed from child, adult and travel on owner request 2026-12-24; handlers still accept an empty time_slot (column is NULL-able).
 
 ### 2.1 Patient type (required)
 

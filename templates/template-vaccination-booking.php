@@ -146,15 +146,9 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
                                 <textarea name="home_address" class="address-box form-control" rows="3" placeholder="House, Street, Area..."></textarea>
                                 <p class="home-address-hint">🏠 Our staff will visit this address.</p>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label>Preferred Appointment Date <span class="vb-opt">(optional)</span></label>
-                                    <input type="date" name="appointment_date" class="form-control" data-native="1" min="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label>Preferred Time Slot*</label>
-                                    <?php echo vaccinepk_render_time_slot_select(); ?>
-                                </div>
+                            <div class="mb-3">
+                                <label>Preferred Appointment Date <span class="vb-opt">(optional)</span></label>
+                                <input type="date" name="appointment_date" class="form-control" data-native="1" min="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>">
                             </div>
                             <div class="mb-3">
                                 <label>Additional Notes <span class="vb-opt">(optional)</span></label>
@@ -228,10 +222,6 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
                                 <label>Delivery Address <span style="color:#ef4444;">*</span></label>
                                 <textarea name="home_address" class="address-box form-control" rows="3" placeholder="House, Street, City..."></textarea>
                                 <p class="home-address-hint">📍 Our staff will provide services at this address.</p>
-                            </div>
-                            <div class="mb-3">
-                                <label>Preferred Time Slot*</label>
-                                <?php echo vaccinepk_render_time_slot_select(); ?>
                             </div>
                             <div class="mb-3">
                                 <label>Additional Notes</label>
@@ -332,10 +322,6 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
                                 <label>Delivery Address <span style="color:#ef4444;">*</span></label>
                                 <textarea name="home_address" class="address-box form-control" rows="3" placeholder="House, Street, City..."></textarea>
                                 <p class="home-address-hint">📍 Our staff will provide services at this address.</p>
-                            </div>
-                            <div class="mb-3">
-                                <label>Preferred Time Slot*</label>
-                                <?php echo vaccinepk_render_time_slot_select(); ?>
                             </div>
                             <div class="mb-3">
                                 <label>Additional Notes</label>

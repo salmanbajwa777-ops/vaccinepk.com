@@ -638,8 +638,8 @@ add_action( 'wpcf7_init', function () {
 } );
 
 // Small shared field-group renderers for the native child/adult/travel
-// booking forms (template-vaccination-booking.php) — the same three field
-// shapes (location toggle, yes/no radio, time slot select) repeat across
+// booking forms (template-vaccination-booking.php) — the same field
+// shapes (location toggle, yes/no radio) repeat across
 // all three category templates, so they're built once here.
 // The .wpcf7-list-item wrapper below isn't decorative — it's what the
 // existing "Home Service -> reveal address textarea" script (functions.php
@@ -663,16 +663,6 @@ function vaccinepk_render_yes_no_radio( $field_name, $no_label, $yes_label ) {
         . '<label style="display:inline-flex;align-items:center;gap:6px;font-weight:normal;">'
         . '<input type="radio" name="' . $field_name . '" value="' . esc_attr( $yes_label ) . '"> ' . esc_html( $yes_label ) . '</label>'
         . '</span>';
-}
-
-function vaccinepk_render_time_slot_select() {
-    $slots = [ 'Morning (9AM - 12PM)', 'Afternoon (12PM - 3PM)', 'Evening (3PM - 6PM)' ];
-    $html  = '<select name="time_slot" class="form-control" required><option value="">Select time</option>';
-    foreach ( $slots as $slot ) {
-        $html .= '<option>' . esc_html( $slot ) . '</option>';
-    }
-    $html .= '</select>';
-    return $html;
 }
 
 /* ==========================================================================
@@ -1678,9 +1668,6 @@ function vaccinepk_submit_child_booking_ajax() {
     }
     if ( $location === 'home' && $home_address === '' ) {
         wp_send_json_error( [ 'message' => 'Please enter the home address for the visit.' ] );
-    }
-    if ( $time_slot === '' ) {
-        wp_send_json_error( [ 'message' => 'Please select a preferred time slot.' ] );
     }
     if ( $appt_date !== '' && ( ! $valid_date( $appt_date ) || $appt_date < $today ) ) {
         wp_send_json_error( [ 'message' => 'Preferred appointment date cannot be in the past.' ] );
