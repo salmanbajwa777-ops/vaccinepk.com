@@ -260,10 +260,6 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
                                     <input type="text" name="destination" class="form-control" placeholder="e.g., Saudi Arabia, UK, USA" required>
                                 </div>
                             </div>
-                            <div class="mb-3">
-                                <label>Travel Date*</label>
-                                <input type="date" name="travel_date" class="form-control" data-native="1" min="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>" required>
-                            </div>
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <label>Purpose of Travel*</label>
