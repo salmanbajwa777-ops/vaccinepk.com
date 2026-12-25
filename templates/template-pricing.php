@@ -8,9 +8,6 @@ $site_settings = pods( 'site_contact_settings' );
 $whatsapp      = $site_settings->field( 'whatsapp_number' );
 $whatsapp_link = preg_replace( '/[^0-9]/', '', (string) $whatsapp );
 
-// Flat charge added to every quote, same figure used across the site's booking flow.
-$vaccination_charge = 1800;
-
 $category_tabs = [
     'all'                   => 'All',
     'child-vaccines'        => 'Child Vaccines',
@@ -157,94 +154,29 @@ $category_tabs = [
 .avail-yes { background: #eaf3e4; color: #5a9c34; }
 .avail-no  { background: #fde8e8; color: #c0392b; }
 
-/* SELECT CHECKBOX ON CARD */
+/* ADD TO CALCULATOR */
 .vc-select-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   padding: 12px 18px;
   border-top: 1px solid #e7e0d3;
   background: #fafaf8;
-}
-.vc-select-row input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  accent-color: #0b5c87;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.vc-select-row label {
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: #4a575e;
-  cursor: pointer;
-  user-select: none;
 }
-.vc-card.vc-card-selected {
-  box-shadow: 0 0 0 2px #0b5c87, 0 12px 35px rgba(0,0,0,0.15);
-}
-.vc-card-unavailable .vc-select-row { opacity: 0.5; }
-.vc-card-unavailable input[type="checkbox"] { cursor: not-allowed; }
-
-/* ===== STICKY QUOTE BAR ===== */
-.vc-quote-bar {
-  position: sticky;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #0a2a38;
-  color: #fff;
-  z-index: 500;
-  transform: translateY(100%);
-  transition: transform 0.3s ease;
-  box-shadow: 0 -8px 30px rgba(0,0,0,0.2);
-}
-.vc-quote-bar.visible { transform: translateY(0); }
-.vc-quote-bar-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.vc-quote-left { font-size: 0.85rem; line-height: 1.5; }
-.vc-quote-left .vc-quote-count { font-weight: 800; font-size: 0.95rem; }
-.vc-quote-left .vc-quote-charge { opacity: 0.72; font-size: 0.76rem; }
-.vc-quote-total {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: #c9a24b;
-  white-space: nowrap;
-}
-.vc-quote-actions { display: flex; gap: 10px; }
-.vc-quote-btn {
-  background: #c9a24b;
-  color: #0a2a38;
+.vc-select-row:has(.vc-add-calc[style*="none"]) { display: none; }
+.vc-add-calc {
+  width: 100%;
+  min-height: 44px;
+  border: 2px solid #0b5c87;
+  border-radius: 10px;
+  background: #fff;
+  color: #0b5c87;
   font-weight: 700;
-  font-size: 0.85rem;
-  border: none;
-  border-radius: 50px;
-  padding: 12px 24px;
-  cursor: pointer;
-  white-space: nowrap;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.vc-quote-clear {
-  background: transparent;
-  color: rgba(255,255,255,0.75);
-  border: 1px solid rgba(255,255,255,0.3);
-  font-size: 0.8rem;
-  font-weight: 600;
-  border-radius: 50px;
-  padding: 12px 16px;
   cursor: pointer;
 }
+.vc-add-calc[aria-pressed="true"] { background: #0b5c87; color: #fff; }
+.vc-card.vc-card-selected { box-shadow: 0 0 0 2px #0b5c87, 0 12px 35px rgba(0,0,0,0.15); }
+.vc-card-unavailable .vc-select-row { opacity: 0.6; }
 
 /* ===== MODAL ===== */
 .vc-modal-overlay {
@@ -392,13 +324,15 @@ $category_tabs = [
                     </ol>
                 </nav>
                 <h1 class="display-4 fw-bold mb-3" style="color: #0b5c87;">Vaccine Pricing &amp; Availability</h1>
-                <p class="lead" style="color: #4a575e;">Transparent pricing with no hidden charges. Select vaccines below to calculate your total.</p>
+                <p class="lead" style="color: #4a575e;">Transparent pricing with no hidden charges. Get one total for the whole family, or browse every price below.</p>
             </div>
         </div>
     </div>
 </section>
 
 <div class="vc-pricing-wrap">
+
+  <?php vaccinepk_render_pricing_calculator( $whatsapp_link ); ?>
 
   <!-- ================= CATEGORY TABS ================= -->
   <div class="vc-cat-tabs" id="vcCatTabs">
@@ -516,11 +450,11 @@ $category_tabs = [
         </div>
 
         <div class="vc-select-row">
-          <input type="checkbox" id="vc-select-<?php echo esc_attr( $card->ID ); ?>" class="vc-select-checkbox"
-                 <?php disabled( ! $avail_bool ); ?>>
-          <label for="vc-select-<?php echo esc_attr( $card->ID ); ?>">
-            <?php echo $avail_bool ? 'Add to quote' : 'Currently unavailable'; ?>
-          </label>
+          <?php if ( $avail_bool ) : ?>
+          <button type="button" class="vc-add-calc" data-brand="<?php echo esc_attr( $card->ID ); ?>" style="display:none">+ Add to calculator</button>
+          <?php else : ?>
+          Currently unavailable
+          <?php endif; ?>
         </div>
       </div>
       <?php endforeach; ?>
@@ -534,22 +468,7 @@ $category_tabs = [
 
 </div><!-- .vc-pricing-wrap -->
 
-<!-- ===== STICKY QUOTE BAR ===== -->
-<div class="vc-quote-bar" id="vcQuoteBar">
-  <div class="vc-quote-bar-inner">
-    <div class="vc-quote-left">
-      <div class="vc-quote-count"><span id="vcQuoteCount">0</span> vaccine<span id="vcQuotePlural">s</span> selected</div>
-      <div class="vc-quote-charge">+ PKR <?php echo esc_html( number_format( $vaccination_charge ) ); ?> home vaccination charge</div>
-    </div>
-    <div class="vc-quote-total">PKR <span id="vcQuoteTotal">0</span></div>
-    <div class="vc-quote-actions">
-      <button type="button" class="vc-quote-clear" id="vcQuoteClear">Clear</button>
-      <a href="#" target="_blank" class="vc-quote-btn" id="vcQuoteBookBtn">
-        <i class="bi bi-whatsapp"></i> Book Selected Vaccines
-      </a>
-    </div>
-  </div>
-</div>
+<?php vaccinepk_render_pricing_calculator_bar(); ?>
 
 <!-- ===== MODAL ===== -->
 <div class="vc-modal-overlay" id="vcModal" onclick="vcCloseModal(event)">
@@ -574,9 +493,6 @@ $category_tabs = [
 </div>
 
 <script>
-var VC_VACCINATION_CHARGE = <?php echo (int) $vaccination_charge; ?>;
-var VC_WHATSAPP           = '<?php echo esc_js( $whatsapp_link ); ?>';
-
 function vcOpenModal(el) {
   var title        = el.getAttribute('data-title');
   var vaccine      = el.getAttribute('data-vaccine');
@@ -657,69 +573,6 @@ document.addEventListener('DOMContentLoaded', function () {
       tab.classList.add('active');
       applyFilter(tab.getAttribute('data-cat'));
     });
-  });
-
-  /* ================= QUOTE BUILDER ================= */
-  var quoteBar   = document.getElementById('vcQuoteBar');
-  var countEl    = document.getElementById('vcQuoteCount');
-  var pluralEl   = document.getElementById('vcQuotePlural');
-  var totalEl    = document.getElementById('vcQuoteTotal');
-  var clearBtn   = document.getElementById('vcQuoteClear');
-  var bookBtn    = document.getElementById('vcQuoteBookBtn');
-  var checkboxes = document.querySelectorAll('.vc-select-checkbox');
-
-  function selectedCards() {
-    var selected = [];
-    checkboxes.forEach(function (cb) {
-      if (cb.checked) selected.push(cb.closest('.vc-card'));
-    });
-    return selected;
-  }
-
-  function updateQuote() {
-    var selected = selectedCards();
-    var total = 0;
-
-    selected.forEach(function (card) {
-      var price = parseFloat(card.getAttribute('data-price'));
-      if (!isNaN(price)) total += price;
-      card.classList.add('vc-card-selected');
-    });
-    cards.forEach(function (card) {
-      if (selected.indexOf(card) === -1) card.classList.remove('vc-card-selected');
-    });
-
-    if (selected.length > 0) total += VC_VACCINATION_CHARGE;
-
-    countEl.textContent = selected.length;
-    pluralEl.textContent = selected.length === 1 ? '' : 's';
-    totalEl.textContent = total.toLocaleString();
-
-    quoteBar.classList.toggle('visible', selected.length > 0);
-
-    if (selected.length > 0) {
-      var lines = selected.map(function (card) {
-        var price = parseFloat(card.getAttribute('data-price'));
-        var priceText = !isNaN(price) ? 'PKR ' + price.toLocaleString() : 'Contact for price';
-        return '- ' + card.getAttribute('data-title') + ' (' + card.getAttribute('data-vaccine') + ') - ' + priceText;
-      });
-      var message = 'Hi! I would like to book the following vaccines:\n\n' +
-        lines.join('\n') +
-        '\n\n+ PKR ' + VC_VACCINATION_CHARGE.toLocaleString() + ' home vaccination charge' +
-        '\nTotal: PKR ' + total.toLocaleString();
-      bookBtn.href = 'https://wa.me/' + VC_WHATSAPP + '?text=' + encodeURIComponent(message);
-    } else {
-      bookBtn.href = '#';
-    }
-  }
-
-  checkboxes.forEach(function (cb) {
-    cb.addEventListener('change', updateQuote);
-  });
-
-  clearBtn.addEventListener('click', function () {
-    checkboxes.forEach(function (cb) { cb.checked = false; });
-    updateQuote();
   });
 });
 </script>

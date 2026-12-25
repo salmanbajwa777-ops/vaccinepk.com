@@ -625,6 +625,7 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
 .vb-bar { position: sticky; bottom: 0; z-index: 20; display: flex; gap: 12px; align-items: center; background: #fff; border-top: 1px solid #e7e0d3; margin: 24px -32px -32px; padding: 12px 32px calc(12px + env(safe-area-inset-bottom)); border-radius: 0 0 16px 16px; box-shadow: 0 -6px 18px rgba(0,0,0,.06); }
 .vb-sum { flex: 1; font-size: 14px; line-height: 1.3; color: #4a575e; }
 .vb-sum b { display: block; font-size: 17px; color: #a8852f; }
+.vb-sum small { font-size: 13px; }
 .vb-book { flex: none; min-height: 52px; padding: 0 26px; border: 0; border-radius: 50px; background: #c9a24b; color: #0a2a38; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
 .vb-book:disabled { opacity: .6; cursor: default; }
 .vb-book:focus-visible { outline: 3px solid #0b5c87; outline-offset: 2px; }
@@ -985,6 +986,7 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
 <!-- Vaccine finder (VACCINE-PICKER-SPEC.md §2): searches the embedded catalogue in the
      browser, keeps the chosen list, shrinks card photos, carries everything over when the
      patient type changes. The submit script below reads it through window.vpkFinder. -->
+<?php vaccinepk_search_js(); $vb_fees = vaccinepk_visit_fees(); ?>
 <script>
 (function () {
     var root = document.getElementById('vf');
@@ -996,59 +998,22 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
     var V = D.v || [], TYPE = D.type || 'child';
     var byId = {};
     var TYPE_LABEL = { child: 'children', adult: 'adults', travel: 'travel' };
-    var CARRY = 'vpkBookCarry';
+    var CARRY = 'vpkBookCarry'; // also written by the /pricing calculator
+    var FEE = <?php echo wp_json_encode( $category === 'travel' ? '+ about PKR ' . number_format( $vb_fees['travel'] ) . ' travel fee' : '+ PKR ' . number_format( $vb_fees['one'] ) . ' visit fee' ); ?>;
     var MAX_CARDS = 3, MAX_BYTES = 5 * 1024 * 1024;
 
-    function key(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+    var key = vpkSearch.key;
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function pkr(n) { return 'PKR ' + Number(n || 0).toLocaleString('en-US'); }
 
-    V.forEach(function (v) {
-        byId[v.id] = v;
-        var names = [[v.n, '']];
-        v.a.forEach(function (a) { names.push([a[0], a[1]]); });
-        v.b.forEach(function (b) { names.push([b[1], 'Brand']); });
-        v._n = names.map(function (x) { return [key(x[0]), x[0], x[1]]; }).filter(function (x) { return x[0]; });
-    });
+    V.forEach(function (v) { byId[v.id] = v; });
+    vpkSearch.prepare(V);
 
     var S = { items: [], adding: false };   // items: {vid, b: brand id | 0} or {text}
     var cards = [];                          // {blob, name, url}
     var mob = window.matchMedia('(max-width: 700px)');
 
-    function lev(a, b) {
-        var prev = [], cur, i, j;
-        for (j = 0; j <= b.length; j++) prev[j] = j;
-        for (i = 1; i <= a.length; i++) {
-            cur = [i];
-            for (j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-            prev = cur;
-        }
-        return prev[b.length];
-    }
-
-    function search(q) {
-        var k = key(q);
-        if (k.length < 2) return [];
-        var digit = /\d/.test(k), out = [];
-        V.forEach(function (v) {
-            var best = null;
-            v._n.forEach(function (x) {
-                var nk = x[0], s = 0, kind = x[2];
-                if (nk === k) s = 100;
-                else if (nk.indexOf(k) === 0) s = 80;
-                else if (k.length >= 3 && nk.indexOf(k) > 0) s = 60;
-                else if (!digit && k.length >= 5 && (Math.abs(nk.length - k.length) <= 1 && lev(k, nk) <= 1 || k.length >= 6 && lev(k, nk.slice(0, k.length)) <= 1)) { s = 40; kind = 'Close spelling'; }
-                if (s && kind === '') s += 1; // the vaccine's own name wins a tie
-                if (s && (!best || s > best.s)) best = { s: s, n: x[1], kind: kind };
-            });
-            if (best) {
-                if (v.c.indexOf(TYPE) < 0) best.s -= 15;
-                best.v = v;
-                out.push(best);
-            }
-        });
-        return out.sort(function (a, b) { return b.s - a.s; }).slice(0, 6);
-    }
+    function search(q) { return vpkSearch.search(V, q, TYPE); }
 
     function find(vid) { for (var i = 0; i < S.items.length; i++) if (S.items[i].vid === vid) return S.items[i]; return null; }
 
@@ -1103,7 +1068,7 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
         S.items.forEach(function (it) { var b = it.vid && brandOf(it); if (b && b[3]) total += b[3]; else toConfirm++; });
         var sum = $('vfSum');
         if (sum) sum.innerHTML = has
-            ? S.items.length + ' vaccine' + (S.items.length > 1 ? 's' : '') + (toConfirm ? ' · ' + toConfirm + ' to confirm' : '') + '<b>' + pkr(total) + (toConfirm ? '+' : '') + '</b>'
+            ? S.items.length + ' vaccine' + (S.items.length > 1 ? 's' : '') + (toConfirm ? ' · ' + toConfirm + ' to confirm' : '') + '<b>' + pkr(total) + (toConfirm ? '+' : '') + '</b><small>' + FEE + '</small>'
             : (unsure ? 'We\'ll check the card' : 'No vaccine added yet');
     }
 

@@ -11,7 +11,7 @@ add_filter( 'wp_robots', 'wp_robots_no_robots' ); // noindex, follow
 
 // Campaign constants (D5): one price everywhere.
 $mmr_vaccine_price = 3997;
-$mmr_service_price = 1800;
+$mmr_service_price = vaccinepk_visit_fees()['one']; // Settings > Visit fees
 $mmr_total_price   = $mmr_vaccine_price + $mmr_service_price;
 $mmr_hero_image_id = 412; // team photo; swap for a vial close-up when available
 

@@ -6,6 +6,10 @@ require_once get_template_directory() . '/inc/vaccine-alias-search.php';
 // Booking form vaccine finder + old vaccine card photos (VACCINE-PICKER-SPEC.md).
 require_once get_template_directory() . '/inc/booking-vaccine-finder.php';
 
+// Visit/travel fees (Settings > Visit fees) and the /pricing calculator
+require_once get_template_directory() . '/inc/visit-fee.php';
+require_once get_template_directory() . '/inc/pricing-calculator.php';
+
 /* ==========================================================================
    1. ENQUEUE STYLES & SCRIPTS
    ========================================================================== */
