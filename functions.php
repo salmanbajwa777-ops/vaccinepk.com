@@ -1622,8 +1622,8 @@ function vaccinepk_submit_child_booking_ajax() {
         wp_send_json_error( [ 'message' => 'Booking is temporarily unavailable. Please call or WhatsApp us instead.' ] );
     }
 
-    // Father/Husband name is no longer collected on the child form (the
-    // f_h_name column is nullable and stays for old rows / adult+travel).
+    // The child form asks for the father's name (required) and stores it in
+    // parent_name. Adult and travel use f_h_name (father / husband), also required.
     $parent_name  = isset( $_POST['parent_name'] ) ? sanitize_text_field( wp_unslash( $_POST['parent_name'] ) ) : '';
     $phone        = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
     $gender       = isset( $_POST['gender'] ) ? sanitize_text_field( wp_unslash( $_POST['gender'] ) ) : '';
@@ -1722,6 +1722,7 @@ function vaccinepk_submit_child_booking_ajax() {
         'time_slot'        => $time_slot,
         'location'         => $location,
         'home_address'     => $home_address,
+        'notes'            => $notes,
     ] );
 
     wp_send_json_success();
@@ -1736,13 +1737,14 @@ function vaccinepk_send_child_booking_emails( $b ) {
 
     $body = "<p><strong>New child vaccine booking</strong></p><ul>"
         . '<li>Child: ' . esc_html( $b['child_name'] ) . ' (' . esc_html( $b['gender'] ) . ', born ' . esc_html( $b['child_dob'] ) . ')</li>'
-        . '<li>Parent/Guardian: ' . esc_html( $b['parent_name'] ) . '</li>'
+        . '<li>Father: ' . esc_html( $b['parent_name'] ) . '</li>'
         . '<li>Phone: ' . esc_html( $b['phone'] ) . '</li>'
         . '<li>Email: ' . esc_html( $b['email'] ) . '</li>'
         . '<li>City: ' . esc_html( $b['city_name'] ) . '</li>'
         . '<li>Vaccines: ' . esc_html( $b['selected_vaccines'] ) . '</li>'
         . '<li>Location: ' . esc_html( $location_label ) . '</li>'
         . ( $b['home_address'] ? '<li>Address: ' . esc_html( $b['home_address'] ) . '</li>' : '' )
+        . ( $b['notes'] ? '<li>Notes: ' . nl2br( esc_html( $b['notes'] ) ) . '</li>' : '' )
         . '</ul>';
 
     $headers = [ 'Content-Type: text/html; charset=UTF-8' ];
@@ -1784,7 +1786,7 @@ function vaccinepk_submit_adult_booking_ajax() {
     $notes        = isset( $_POST['notes'] ) ? sanitize_textarea_field( wp_unslash( $_POST['notes'] ) ) : '';
     $vac          = vaccinepk_booking_vaccines_from_post();
 
-    if ( ! $full_name || ! $phone || ! $email || ! $city_id ) {
+    if ( ! $full_name || ! $f_h_name || ! $phone || ! $email || ! $city_id ) {
         wp_send_json_error( [ 'message' => 'Please fill in all required fields.' ] );
     }
     $vaccines = $vac['text'];
@@ -1831,6 +1833,7 @@ function vaccinepk_submit_adult_booking_ajax() {
     vaccinepk_send_adult_booking_emails( [
         'cards'            => $cards,
         'full_name'         => $full_name,
+        'f_h_name'          => $f_h_name,
         'phone'             => $phone,
         'email'             => $email,
         'city_name'         => $city->post_title,
@@ -1840,6 +1843,9 @@ function vaccinepk_submit_adult_booking_ajax() {
         'time_slot'         => $time_slot,
         'location'          => $location,
         'home_address'      => $home_address,
+        'gender'            => $gender,
+        'age'               => $age,
+        'notes'             => $notes,
     ] );
 
     wp_send_json_success();
@@ -1854,12 +1860,16 @@ function vaccinepk_send_adult_booking_emails( $b ) {
 
     $body = "<p><strong>New adult vaccine booking</strong></p><ul>"
         . '<li>Name: ' . esc_html( $b['full_name'] ) . '</li>'
+        . '<li>Father / Husband: ' . esc_html( $b['f_h_name'] ) . '</li>'
+        . ( $b['gender'] ? '<li>Gender: ' . esc_html( $b['gender'] ) . '</li>' : '' )
+        . ( $b['age'] ? '<li>Age: ' . esc_html( $b['age'] ) . '</li>' : '' )
         . '<li>Phone: ' . esc_html( $b['phone'] ) . '</li>'
         . '<li>Email: ' . esc_html( $b['email'] ) . '</li>'
         . '<li>City: ' . esc_html( $b['city_name'] ) . '</li>'
         . '<li>Vaccines: ' . esc_html( $b['selected_vaccines'] ) . '</li>'
         . '<li>Location: ' . esc_html( $location_label ) . '</li>'
         . ( $b['home_address'] ? '<li>Address: ' . esc_html( $b['home_address'] ) . '</li>' : '' )
+        . ( $b['notes'] ? '<li>Notes: ' . nl2br( esc_html( $b['notes'] ) ) . '</li>' : '' )
         . '</ul>';
 
     $headers = [ 'Content-Type: text/html; charset=UTF-8' ];
@@ -1905,7 +1915,7 @@ function vaccinepk_submit_travel_booking_ajax() {
     $notes          = isset( $_POST['notes'] ) ? sanitize_textarea_field( wp_unslash( $_POST['notes'] ) ) : '';
     $vac          = vaccinepk_booking_vaccines_from_post();
 
-    if ( ! $full_name || ! $phone || ! $email || ! $destination || ! $city_id ) {
+    if ( ! $full_name || ! $f_h_name || ! $phone || ! $email || ! $destination || ! $city_id ) {
         wp_send_json_error( [ 'message' => 'Please fill in all required fields.' ] );
     }
     $vaccines = $vac['text'];
@@ -1956,6 +1966,7 @@ function vaccinepk_submit_travel_booking_ajax() {
     vaccinepk_send_travel_booking_emails( [
         'cards'            => $cards,
         'full_name'         => $full_name,
+        'f_h_name'          => $f_h_name,
         'phone'             => $phone,
         'email'             => $email,
         'destination'       => $destination,
@@ -1966,6 +1977,10 @@ function vaccinepk_submit_travel_booking_ajax() {
         'time_slot'         => $time_slot,
         'location'          => $location,
         'home_address'      => $home_address,
+        'gender'            => $gender,
+        'dob'               => $dob,
+        'travel_purpose'    => $travel_purpose,
+        'notes'             => $notes,
     ] );
 
     wp_send_json_success();
@@ -1980,13 +1995,18 @@ function vaccinepk_send_travel_booking_emails( $b ) {
 
     $body = "<p><strong>New travel vaccine booking</strong></p><ul>"
         . '<li>Name: ' . esc_html( $b['full_name'] ) . '</li>'
+        . '<li>Father / Husband: ' . esc_html( $b['f_h_name'] ) . '</li>'
+        . ( $b['gender'] ? '<li>Gender: ' . esc_html( $b['gender'] ) . '</li>' : '' )
+        . ( $b['dob'] ? '<li>Date of birth: ' . esc_html( $b['dob'] ) . '</li>' : '' )
         . '<li>Phone: ' . esc_html( $b['phone'] ) . '</li>'
         . '<li>Email: ' . esc_html( $b['email'] ) . '</li>'
         . '<li>Destination: ' . esc_html( $b['destination'] ) . '</li>'
+        . ( $b['travel_purpose'] ? '<li>Purpose: ' . esc_html( $b['travel_purpose'] ) . '</li>' : '' )
         . '<li>City: ' . esc_html( $b['city_name'] ) . '</li>'
         . '<li>Vaccines: ' . esc_html( $b['selected_vaccines'] ) . '</li>'
         . '<li>Location: ' . esc_html( $location_label ) . '</li>'
         . ( $b['home_address'] ? '<li>Address: ' . esc_html( $b['home_address'] ) . '</li>' : '' )
+        . ( $b['notes'] ? '<li>Notes: ' . nl2br( esc_html( $b['notes'] ) ) . '</li>' : '' )
         . '</ul>';
 
     $headers = [ 'Content-Type: text/html; charset=UTF-8' ];

@@ -110,8 +110,8 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
                             <div class="vb-sec">Parent</div>
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label>Parent Name*</label>
-                                    <input type="text" name="parent_name" class="form-control" placeholder="Enter full name" autocomplete="name" required>
+                                    <label>Father's Name*</label>
+                                    <input type="text" name="parent_name" class="form-control" placeholder="Enter father's full name" autocomplete="off" required>
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label>Phone Number*</label>
