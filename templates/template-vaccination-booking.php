@@ -962,11 +962,14 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
         trigger.addEventListener('click', openDialog);
 
         // Pre-fill the trigger if the field already had a value (e.g. browser autofill).
-        var pre = parseExisting();
-        if (pre) {
+        function showExisting() {
+            var pre = parseExisting();
+            if (!pre) return;
             triggerText.textContent = pad(pre.d) + '/' + pad(pre.m + 1) + '/' + pre.y;
             triggerText.classList.remove('dob-trigger-ph');
         }
+        showExisting();
+        nativeInput.addEventListener('vpkprefill', showExisting); // filled by the hand-off after this ran
     }
 
     function enhanceAll() {
@@ -998,7 +1001,7 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
     var V = D.v || [], TYPE = D.type || 'child';
     var byId = {};
     var TYPE_LABEL = { child: 'children', adult: 'adults', travel: 'travel' };
-    var CARRY = 'vpkBookCarry'; // also written by the /pricing calculator
+    var CARRY = 'vpkBookCarry'; // also written by the /pricing calculator and /vaccine-check
     var FEE = <?php echo wp_json_encode( $category === 'travel' ? '+ about PKR ' . number_format( $vb_fees['travel'] ) . ' travel fee' : '+ PKR ' . number_format( $vb_fees['one'] ) . ' visit fee' ); ?>;
     var MAX_CARDS = 3, MAX_BYTES = 5 * 1024 * 1024;
 
@@ -1185,7 +1188,7 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
         if (!t || t.name !== 'vb_type' || t.value === TYPE) return;
         var nf = nameField(), ph = field('phone'), em = field('email');
         Promise.all(cards.map(function (c) { return toDataUrl(c.blob); })).then(function (urls) {
-            var data = { items: S.items, unsure: $('vfUnsure').checked, name: nf ? nf.value : '', phone: ph ? ph.value : '', email: em ? em.value : '', cards: urls.filter(Boolean) };
+            var data = { items: S.items, unsure: $('vfUnsure').checked, name: nf ? nf.value : '', phone: ph ? ph.value : '', email: em ? em.value : '', cards: urls.filter(Boolean), check: S.check };
             try { sessionStorage.setItem(CARRY, JSON.stringify(data)); }
             catch (x) { try { data.cards = []; sessionStorage.setItem(CARRY, JSON.stringify(data)); } catch (y) {} }
             window.location.href = t.getAttribute('data-url');
@@ -1194,6 +1197,10 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
     // back/forward cache can bring the page back with the other type ticked
     window.addEventListener('pageshow', function () { var own = $('vbType_' + TYPE); if (own) own.checked = true; });
 
+    function drawCheck() {
+        var p = $('vfCheck');
+        if (p) p.hidden = !S.check || TYPE !== 'child';
+    }
     function restore() {
         var raw = null;
         try { raw = sessionStorage.getItem(CARRY); sessionStorage.removeItem(CARRY); } catch (x) {}
@@ -1208,6 +1215,18 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
         if (nf && !nf.value && d.name) nf.value = d.name;
         if (ph && !ph.value && d.phone) ph.value = d.phone;
         if (em && !em.value && d.email) em.value = d.email;
+        // date of birth and gender come from /vaccine-check (child page only)
+        var dob = field('child_dob');
+        if (dob && !dob.value && /^\d{4}-\d{2}-\d{2}$/.test(d.dob || '') && (!dob.max || d.dob <= dob.max)) {
+            dob.value = d.dob;
+            dob.dispatchEvent(new Event('vpkprefill'));
+        }
+        if (TYPE === 'child' && (d.gender === 'Male' || d.gender === 'Female')) {
+            var g = form.querySelector('input[name="gender"][value="' + d.gender + '"]');
+            if (g) g.checked = true;
+        }
+        if (d.check && typeof d.check === 'object') S.check = d.check; // result of /vaccine-check, goes in the booking emails
+        drawCheck();
         (d.cards || []).slice(0, MAX_CARDS).forEach(function (u) {
             fetch(u).then(function (r) { return r.blob(); }).then(function (b) { addBlob(b); drawThumbs(); }).catch(function () {});
         });
@@ -1226,9 +1245,10 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
                 fd.append('vac[]', it.vid ? 'v:' + it.vid + (it.b ? ':b:' + it.b : ':req') : 't:' + it.text);
             });
             cards.forEach(function (c) { fd.append('card[]', c.blob, c.name); });
+            if (S.check && TYPE === 'child') fd.append('vaccine_check', JSON.stringify(S.check));
         },
         reset: function () {
-            S.items = []; S.adding = false;
+            S.items = []; S.adding = false; S.check = null; drawCheck();
             cards.forEach(function (c) { URL.revokeObjectURL(c.url); });
             cards = [];
             $('vfQ').value = '';
@@ -1289,7 +1309,11 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
         span.textContent = ageText(dob.value);
     }
     var dobInput = form.querySelector('input[name="child_dob"]');
-    if (dobInput) dobInput.addEventListener('change', showAge);
+    if (dobInput) {
+        dobInput.addEventListener('change', showAge);
+        // a date carried over from /vaccine-check: the picker's button is only there once the page is ready
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showAge); else showAge();
+    }
 
     form.addEventListener('reset', function () {
         setTimeout(function () { syncHomeAddress(); showAge(); }, 0);

@@ -9,6 +9,8 @@ require_once get_template_directory() . '/inc/booking-vaccine-finder.php';
 // Visit/travel fees (Settings > Visit fees) and the /pricing calculator
 require_once get_template_directory() . '/inc/visit-fee.php';
 require_once get_template_directory() . '/inc/pricing-calculator.php';
+// Vaccine check (VACCINE-CHECK-SPEC.md): dose ages and gaps from VacAdmin
+require_once get_template_directory() . '/inc/vaccine-check.php';
 
 /* ==========================================================================
    1. ENQUEUE STYLES & SCRIPTS
@@ -1727,6 +1729,7 @@ function vaccinepk_submit_child_booking_ajax() {
         'location'         => $location,
         'home_address'     => $home_address,
         'notes'            => $notes,
+        'check'            => vaccinepk_check_email( $child_dob, $gender ),
     ] );
 
     wp_send_json_success();
@@ -1755,6 +1758,9 @@ function vaccinepk_send_child_booking_emails( $b ) {
     $cx      = vaccinepk_booking_cards_email( $b['cards'] ?? null );
     $body   .= $cx['staff'];
 
+    $check   = $b['check'] ?? [ 'staff' => '', 'customer' => '' ]; // result of /vaccine-check, if they came from there
+    $body   .= $check['staff'];
+
     if ( $admin_email ) wp_mail( $admin_email, $subject_ref, $body, $headers, $cx['attach'] );
     if ( $b['city_staff_email'] ) wp_mail( $b['city_staff_email'], $subject_ref, $body, $headers, $cx['attach'] );
 
@@ -1762,7 +1768,7 @@ function vaccinepk_send_child_booking_emails( $b ) {
         . "<p>Thanks for booking a vaccination appointment for " . esc_html( $b['child_name'] ) . " with Vaccine.Pk. Here's a summary:</p><ul>"
         . '<li>Vaccines: ' . esc_html( $b['selected_vaccines'] ) . '</li>'
         . '<li>Location: ' . esc_html( $location_label ) . '</li>'
-        . '</ul>' . $cx['customer'] . '<p>Our team will contact you shortly to confirm your appointment slot.</p>';
+        . '</ul>' . $cx['customer'] . '<p>Our team will contact you shortly to confirm your appointment slot.</p>' . $check['customer'];
     wp_mail( $b['email'], 'Your Child Vaccine Booking — Vaccine.Pk', $customer_body, $headers );
 }
 

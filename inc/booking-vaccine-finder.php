@@ -331,6 +331,7 @@ function vaccinepk_render_vaccine_finder( $category ) {
         <div id="vfRes" role="listbox" aria-label="Vaccines found"></div>
     </div>
     <div id="vfList"></div>
+    <p id="vfCheck" style="font-size:14px;margin:8px 0 0;" hidden>Your vaccine check result will be sent with this booking.</p>
     <button type="button" class="vf-more" id="vfMore">+ Add another vaccine</button>
     <label class="vf-unsure"><input type="checkbox" id="vfUnsure" name="not_sure" value="1"> <span>Not sure which vaccines are due? Tick this and upload the old card below. We'll tell you what's due.</span></label>
     <div class="vf-err" id="vfErr">Add at least one vaccine, or tick "Not sure" and upload the card.</div>
