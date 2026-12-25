@@ -1133,3 +1133,36 @@ footer {
 }
 .btn-phone { background: var(--color-blue); color: white; }
 .btn-whatsapp { background: var(--color-green); color: white; }
+
+/* Header on phones: logo, search and Book button fit without sideways scroll */
+@media (max-width: 576px) {
+  #mainHeader > .container { padding-left: 12px; padding-right: 12px; }
+  #mainHeader .site-title { font-size: 22px; white-space: nowrap; }
+  #mainHeader .d-flex.gap-3 { gap: 8px !important; flex-shrink: 0; }
+  #mainHeader #searchToggleBtn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  #mainHeader a.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 14px;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 389px) {
+  #mainHeader .site-title { font-size: 19px; }
+  #mainHeader a.btn-primary { padding: 6px 12px; font-size: 13px; }
+}
+@media (max-width: 359px) {
+  #mainHeader a.btn-primary { width: min-content; white-space: normal; text-align: center; }
+}
+
+/* Bootstrap's g-5 side gutter is wider than the page margin on phones */
+@media (max-width: 576px) {
+  .row.g-5, .row.gx-5 { --bs-gutter-x: 1.5rem; }
+}
