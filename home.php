@@ -139,8 +139,6 @@ $why_vaccinepk = [
 $testimonials = [
     [ 'name' => 'Sana K.',  'loc' => 'Lahore',     'avatar' => null, 'video_url' => null,
       'text' => "The nurse arrived on time, explained every vaccine on my son's card, and even helped us fill gaps we didn't know existed." ],
-    [ 'name' => 'Ahmed R.', 'loc' => 'Islamabad',  'avatar' => null, 'video_url' => null,
-      'text' => 'Booked our Umrah vaccines two days before travel. Got the official certificate the same visit — completely stress-free.' ],
     [ 'name' => 'Fatima N.','loc' => 'Karachi',    'avatar' => null, 'video_url' => null,
       'text' => 'As a working parent, home vaccination has been a lifesaver. Reminders come right on schedule via SMS.' ],
 ];
@@ -157,7 +155,7 @@ $homepage_faqs = [
     [ 'q' => 'What are your service charges?', 'a' => 'Pricing varies by vaccine and brand. Visit our Prices page or contact us with your child\'s vaccination card for an exact quote.' ],
     [ 'q' => 'Do you provide vaccination cards?', 'a' => 'Yes, we provide official vaccination cards with complete documentation, plus automated SMS and email reminders for upcoming doses.' ],
     [ 'q' => 'Can vaccines be delayed if my child is sick?', 'a' => 'Minor illnesses like a common cold usually don\'t require delaying a vaccine — but always tell our team about any symptoms before the appointment.' ],
-    [ 'q' => 'Do you offer travel and Hajj/Umrah vaccines?', 'a' => 'Yes, including Meningococcal (ACWY), Yellow Fever, Typhoid, and other travel-specific vaccines with certified documentation.' ],
+    [ 'q' => 'Do you offer travel and Hajj/Umrah vaccines?', 'a' => 'Yes. We give meningitis (ACWY), typhoid and other travel vaccines, and issue the yellow card (ICVP) for them. Umrah pilgrims may also need a NADRA-linked certificate, which we don\'t issue, so please check with your airline first.' ],
     [ 'q' => 'Is home vaccination as safe as a clinic visit?', 'a' => 'Yes. Our certified nurses carry WHO-standard cold chain equipment and follow the same safety protocols as an in-clinic visit.' ],
     [ 'q' => 'What age groups do you vaccinate?', 'a' => 'We serve newborns, children, adults, and seniors, with age-specific schedules for each group.' ],
     [ 'q' => 'Do you serve corporate and school vaccination drives?', 'a' => 'Yes, we run on-site immunization drives for businesses, schools, and hospitals with bulk scheduling and reporting.' ],
@@ -568,7 +566,7 @@ $homepage_faqs = [
             <h2>What Families Are Saying</h2>
             <p class="section-subtitle">Real feedback from families we've served across Pakistan — see more on Google Reviews.</p>
         </div>
-        <div class="row g-4">
+        <div class="row g-4 justify-content-center">
             <?php foreach ( $testimonials as $t ) : ?>
                 <div class="col-lg-4 col-md-6">
                     <div class="testimonial-card">
