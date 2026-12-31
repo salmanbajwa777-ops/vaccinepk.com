@@ -173,7 +173,7 @@ foreach ( $linked_brands as $b ) {
         <div class="vd-section-label">Available Brands</div>
         <?php if ( $linked_brands ) : ?>
             <h2>Choose from <?php echo count( $linked_brands ); ?> brand<?php echo count( $linked_brands ) === 1 ? '' : 's'; ?></h2>
-            <p>Prices and availability update as our stock changes — every brand protects against the same disease.</p>
+            <p>Prices and availability update as our stock changes. Brands can differ in what they cover. Ask us if you're not sure.</p>
         <?php endif; ?>
     </div>
 

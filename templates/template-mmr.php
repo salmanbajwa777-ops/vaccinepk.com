@@ -201,8 +201,8 @@ get_header();
       <div class="mmr-card"><h3>Planning pregnancy</h3><p>Get MMR first, then avoid pregnancy for 4 weeks.</p></div>
     </div>
     <div class="mmr-dose">
-      <div><b>Dose 1:</b> from 12 months</div>
-      <div><b>Dose 2:</b> at 4–6 years, or any time ≥ 4 weeks after dose 1</div>
+      <div><b>Dose 1:</b> from 12 months (15 months at our clinic)</div>
+      <div><b>Dose 2:</b> 3 years at our clinic, or any time ≥ 4 weeks after dose 1</div>
       <div><b>Just had MR?</b> Wait 4 weeks, then MMR</div>
     </div>
     <p class="mmr-warn">⚠ Not given during pregnancy, or to people with a severely weakened immune system. Ask our doctor if unsure.</p>
