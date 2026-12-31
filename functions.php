@@ -1370,6 +1370,21 @@ function vaccination_centre_pagination() {
 }
 
 /* ==========================================================================
+   12b. WITHDRAWN PAGES
+        The RSV article is off the site until it is rewritten.
+        302, not 301: the address comes back with the new article.
+        Runs before redirect_canonical(), which would guess another page.
+   ========================================================================== */
+add_action( 'template_redirect', function () {
+    $path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+    if ( $path === 'rsv-in-infants-complete-guide-to-symptoms-prevention-and-latest-treatment-options-2024-2025' ) {
+        wp_safe_redirect( home_url( '/vaccine/rsv/' ), 302 );
+        exit;
+    }
+}, 1 );
+
+
+/* ==========================================================================
    13. SCHEMA.ORG STRUCTURED DATA (MedicalOrganization / MedicalClinic)
    ========================================================================== */
 add_action( 'wp_head', function () {

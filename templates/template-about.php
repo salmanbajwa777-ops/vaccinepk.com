@@ -46,16 +46,8 @@ get_header();
                 </p>
                 <div class="d-flex gap-4 mt-4">
                     <div>
-                        <h3 class="fw-bold mb-0" style="color: var(--color-gold);">800K+</h3>
-                        <p class="text-muted mb-0">Happy Families</p>
-                    </div>
-                    <div>
                         <h3 class="fw-bold mb-0" style="color: var(--color-blue);">800,000+</h3>
                         <p class="text-muted mb-0">Vaccines Administered</p>
-                    </div>
-                    <div>
-                        <h3 class="fw-bold mb-0" style="color: var(--color-green);">100%</h3>
-                        <p class="text-muted mb-0">Safety Record</p>
                     </div>
                 </div>
             </div>
@@ -430,43 +422,6 @@ get_header();
     box-shadow: 0 18px 42px rgba(10,42,56,.22) !important;
 }
 </style>
-
-<!-- ================= CERTIFICATIONS ================= -->
-<section class="py-5" style="background: var(--color-blue-tint);">
-    <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold" style="color: var(--color-navy);">Certifications & Compliance</h2>
-            <p class="text-muted">Recognized and approved by leading health authorities</p>
-        </div>
-
-        <div class="row g-4 align-items-center justify-content-center">
-            <div class="col-lg-3 col-md-4 col-6 text-center">
-                <div class="bg-white p-4 rounded-4 shadow-sm">
-                    <i class="bi bi-shield-fill-check" style="font-size: 48px; color: var(--color-green);"></i>
-                    <h6 class="fw-bold mt-3 mb-0">WHO Approved</h6>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-4 col-6 text-center">
-                <div class="bg-white p-4 rounded-4 shadow-sm">
-                    <i class="bi bi-hospital" style="font-size: 48px; color: var(--color-blue);"></i>
-                    <h6 class="fw-bold mt-3 mb-0">Ministry of Health</h6>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-4 col-6 text-center">
-                <div class="bg-white p-4 rounded-4 shadow-sm">
-                    <i class="bi bi-award-fill" style="font-size: 48px; color: var(--color-navy);"></i>
-                    <h6 class="fw-bold mt-3 mb-0">ISO Certified</h6>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-4 col-6 text-center">
-                <div class="bg-white p-4 rounded-4 shadow-sm">
-                    <i class="bi bi-patch-check-fill" style="font-size: 48px; color: var(--color-green);"></i>
-                    <h6 class="fw-bold mt-3 mb-0">EPI Compliant</h6>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
 
 <!-- ================= CTA SECTION ================= -->
 <section class="py-5" style="background: linear-gradient(135deg, var(--color-blue), var(--color-navy));">
