@@ -149,7 +149,7 @@ $city_posts_query = new WP_Query( [ 'post_type' => 'city', 'post_status' => 'pub
 
 // ---- Section 12: FAQs (12 to start; architecture is just a foreach, scales to hundreds via a future faq CPT) ----
 $homepage_faqs = [
-    [ 'q' => 'What vaccines do you provide?', 'a' => 'We provide all childhood vaccines as per the EPI schedule including BCG, Hepatitis B, DPT, Polio, Measles, MMR, plus Pneumococcal, Rotavirus, and Flu vaccines for adults and children.' ],
+    [ 'q' => 'What vaccines do you provide?', 'a' => 'We provide all childhood vaccines as per the EPI schedule, including BCG, Hepatitis B, DPT, Polio, Measles, Pneumococcal and Rotavirus. We also give MMR, which is not part of EPI, and Flu vaccines for adults and children.' ],
     [ 'q' => 'Are vaccines safe for my child?', 'a' => 'Yes. All our vaccines are sourced from trusted multinational manufacturers, with proper cold chain maintained from arrival to administration.' ],
     [ 'q' => 'How quickly can you provide home vaccination?', 'a' => 'We typically provide home vaccination within 24-48 hours of booking. Emergency appointments can be arranged the same day, subject to availability.' ],
     [ 'q' => 'What are your service charges?', 'a' => 'Pricing varies by vaccine and brand. Visit our Prices page or contact us with your child\'s vaccination card for an exact quote.' ],
