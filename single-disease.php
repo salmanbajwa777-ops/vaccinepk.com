@@ -44,7 +44,7 @@ $related_vaccines = get_posts( [
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb" style="background: transparent;">
                 <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>">Home</a></li>
-                <li class="breadcrumb-item"><a href="<?php echo home_url('/diseases'); ?>">Diseases</a></li>
+                <li class="breadcrumb-item"><a href="<?php echo home_url('/disease/'); ?>">Diseases</a></li>
                 <li class="breadcrumb-item active" aria-current="page"><?php the_title(); ?></li>
             </ol>
         </nav>

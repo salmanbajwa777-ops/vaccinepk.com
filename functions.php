@@ -1035,9 +1035,8 @@ add_action( 'save_post_city', function ( $post_id ) {
        Each vaccine name is matched against the `vaccine` CPT by title
        (see vaccination_centre_find_vaccine_url()) so links point to a
        real single-vaccine page when one exists.
-       Kept separate from vaccinepk_immunization_schedule_data() below (used
-       by templates/template-schedule.php) because home.php's schedule strip
-       still reads this flat shape and links to these #slug anchors.
+       Only home.php's schedule strip reads this: the labels, and the #slugs
+       that open the matching age on the schedule page (9d below).
    ========================================================================== */
 function vaccination_centre_schedule_stages() {
     return [
@@ -1055,138 +1054,122 @@ function vaccination_centre_schedule_stages() {
 
 
 /* ==========================================================================
-   9d. IMMUNIZATION SCHEDULE — EPI vs. private-only breakdown
-       Used by templates/template-schedule.php. Static PHP array (same
-       pattern as vaccination_centre_schedule_stages() above) rather than a
-       CPT or ACF field group — this content rarely changes and the theme
-       doesn't otherwise depend on ACF (Pods is used for CPT-backed data).
-       epi_covered: true = free at govt EPI centers, false = private-only.
-
-       Two rows below are Salman's best guess, NOT confirmed against the
-       official EPI schedule — flagged inline. Confirm and flip if wrong:
-         - 9 Months / TCV (Typhoid)
-         - 18-21 Months / DPT, HBV, Hib boosters
+   9d. VACCINATION SCHEDULE PAGE — free EPI ages and our clinic's ages
+       Used by templates/template-schedule.php.
+       - 'clinic': the ages shown on the vaccine pages. Change both together.
+       - 'epi': the official chart, https://www.epi.gov.pk/immunization-schedule/
+       Row: name, diseases, vaccine page slug ('' = no page), label, note.
+       Label: an age = EPI gives the same protection free at that age,
+       '' = not in EPI, any other text is printed as it is.
+       The homepage strip links to the clinic #slugs: keep those in
+       vaccination_centre_schedule_stages() present here.
    ========================================================================== */
 function vaccinepk_immunization_schedule_data() {
+    $six  = 'Diphtheria, tetanus, whooping cough, polio, Hib, hepatitis B';
+    $five = 'Diphtheria, tetanus, whooping cough, Hib, hepatitis B';
+    $v = function ( $name, $disease, $slug = '', $label = '', $note = '' ) {
+        return [ 'name' => $name, 'disease' => $disease, 'slug' => $slug, 'label' => $label, 'note' => $note ];
+    };
+
     return [
-        [
-            'slug'     => 'birth',
-            'label'    => 'Birth',
-            'vaccines' => [
-                [ 'name' => 'BCG',         'disease' => 'Tuberculosis', 'epi' => true ],
-                [ 'name' => 'OPV',         'disease' => 'Polio', 'epi' => true ],
-                [ 'name' => 'Hepatitis B', 'disease' => 'Hepatitis B', 'epi' => true ],
-            ],
+        'clinic' => [
+            [ 'slug' => 'birth', 'label' => 'Birth', 'vaccines' => [
+                $v( 'BCG', 'Tuberculosis', 'bcg', 'at birth' ),
+                $v( 'Polio drops (OPV)', 'Polio', 'opv-ipv', 'at birth' ),
+                $v( 'Hepatitis B', 'Hepatitis B', 'hepatitis-b', 'at birth' ),
+            ] ],
+            [ 'slug' => '6-weeks', 'label' => '6 weeks', 'vaccines' => [
+                $v( '6-in-1, dose 1', $six, 'dtapipvhibhb', 'at 6 weeks', 'EPI gives the 5-in-1, and polio separately.' ),
+                $v( 'Rotavirus, dose 1', 'Severe diarrhoea', 'rotavirus', 'at 6 weeks' ),
+            ] ],
+            [ 'slug' => '10-weeks', 'label' => '10 weeks', 'vaccines' => [
+                $v( 'Pneumococcal, dose 1', 'Pneumonia, meningitis', 'pneumococcal', 'at 6 weeks' ),
+                $v( 'Rotavirus, dose 2', 'Severe diarrhoea', 'rotavirus', 'at 10 weeks' ),
+            ] ],
+            [ 'slug' => '14-weeks', 'label' => '14 weeks', 'vaccines' => [
+                $v( '6-in-1, dose 2', $six, 'dtapipvhibhb', 'at 10 weeks' ),
+                $v( 'Pneumococcal, dose 2', 'Pneumonia, meningitis', 'pneumococcal', 'at 10 weeks' ),
+            ] ],
+            [ 'slug' => '18-weeks', 'label' => '18 weeks', 'vaccines' => [
+                $v( '6-in-1, dose 3', $six, 'dtapipvhibhb', 'at 14 weeks' ),
+                $v( 'Pneumococcal, dose 3', 'Pneumonia, meningitis', 'pneumococcal', 'at 14 weeks' ),
+            ] ],
+            [ 'slug' => '6-months', 'label' => '6 months', 'vaccines' => [
+                $v( 'Flu, then every year', 'Influenza', 'flu-vaccine' ),
+            ] ],
+            [ 'slug' => '9-months', 'label' => '9 months', 'vaccines' => [
+                $v( 'MR', 'Measles, rubella', '', 'at 9 months' ),
+                $v( 'Typhoid', 'Typhoid', 'typhoid-tcv', 'at 9 months' ),
+                $v( 'Meningitis ACWY, dose 1', 'Meningococcal disease', 'men-acyw135' ),
+            ] ],
+            [ 'slug' => '12-months', 'label' => '1 year', 'vaccines' => [
+                $v( 'Chickenpox, dose 1', 'Chickenpox', 'chicken-pox-vaccine' ),
+                $v( 'Meningitis ACWY, dose 2', 'Meningococcal disease', 'men-acyw135' ),
+                $v( 'Cholera, dose 1', 'Cholera', 'cholera' ),
+            ] ],
+            [ 'slug' => '13-months', 'label' => '13 months', 'vaccines' => [
+                $v( 'Pneumococcal booster', 'Pneumonia, meningitis', 'pneumococcal' ),
+                $v( 'Hepatitis A, dose 1', 'Hepatitis A', 'hepatitis-a' ),
+                $v( 'Cholera, dose 2', 'Cholera', 'cholera' ),
+            ] ],
+            [ 'slug' => '15-months', 'label' => '15 months', 'vaccines' => [
+                $v( 'MMR, dose 1', 'Measles, mumps, rubella', 'mmr', '', 'EPI gives MR at 15 months. It does not cover mumps.' ),
+            ] ],
+            [ 'slug' => '18-months', 'label' => '18 months', 'vaccines' => [
+                $v( '6-in-1 booster', $six, 'dtapipvhibhb' ),
+            ] ],
+            [ 'slug' => '19-months', 'label' => '19 months', 'vaccines' => [
+                $v( 'Hepatitis A, dose 2', 'Hepatitis A', 'hepatitis-a' ),
+            ] ],
+            [ 'slug' => '3-years', 'label' => '3 years', 'vaccines' => [
+                $v( 'MMR, dose 2', 'Measles, mumps, rubella', 'mmr' ),
+                $v( 'Chickenpox, dose 2', 'Chickenpox', 'chicken-pox-vaccine' ),
+            ] ],
+            [ 'slug' => '5-years', 'label' => '5 years', 'vaccines' => [
+                $v( 'DTaP booster', 'Diphtheria, tetanus, whooping cough' ),
+            ] ],
+            [ 'slug' => '9-years', 'label' => '9 years', 'vaccines' => [
+                $v( 'HPV', 'Cervical and other cancers', 'hpv', 'EPI: free for girls in some provinces' ),
+            ] ],
+            [ 'slug' => '10-years', 'label' => '10 years', 'vaccines' => [
+                $v( 'Tdap booster', 'Tetanus, diphtheria, whooping cough', 'tdap', '', '5 years after the DTaP booster.' ),
+            ] ],
         ],
-        [
-            'slug'     => '6-8-weeks',
-            'label'    => '6-8 Weeks',
-            'vaccines' => [
-                [ 'name' => 'OPV/IPV',       'disease' => 'Polio', 'epi' => true ],
-                [ 'name' => 'DPT',           'disease' => 'Diphtheria, pertussis, tetanus', 'epi' => true ],
-                [ 'name' => 'HBV',           'disease' => 'Hepatitis B', 'epi' => true ],
-                [ 'name' => 'Hib',           'disease' => 'Haemophilus influenzae b', 'epi' => true ],
-                [ 'name' => 'PCV',           'disease' => 'Pneumococcal disease', 'epi' => true ],
-                [ 'name' => 'Rotavirus GE',  'disease' => 'Rotavirus gastroenteritis', 'epi' => true ],
-            ],
-        ],
-        [
-            'slug'     => '10-16-weeks',
-            'label'    => '10-16 Weeks',
-            'vaccines' => [
-                [ 'name' => 'OPV/IPV',       'disease' => 'Polio', 'epi' => true ],
-                [ 'name' => 'DPT',           'disease' => 'Diphtheria, pertussis, tetanus', 'epi' => true ],
-                [ 'name' => 'HBV',           'disease' => 'Hepatitis B', 'epi' => true ],
-                [ 'name' => 'Hib',           'disease' => 'Haemophilus influenzae b', 'epi' => true ],
-                [ 'name' => 'PCV',           'disease' => 'Pneumococcal disease', 'epi' => true ],
-                [ 'name' => 'Rotavirus GE',  'disease' => 'Rotavirus gastroenteritis', 'epi' => true ],
-            ],
-        ],
-        [
-            'slug'     => '14-24-weeks',
-            'label'    => '14-24 Weeks',
-            'vaccines' => [
-                [ 'name' => 'OPV/IPV', 'disease' => 'Polio', 'epi' => true ],
-                [ 'name' => 'DPT',     'disease' => 'Diphtheria, pertussis, tetanus', 'epi' => true ],
-                [ 'name' => 'HBV',     'disease' => 'Hepatitis B', 'epi' => true ],
-                [ 'name' => 'Hib',     'disease' => 'Haemophilus influenzae b', 'epi' => true ],
-                [ 'name' => 'PCV',     'disease' => 'Pneumococcal disease', 'epi' => true ],
-            ],
-        ],
-        [
-            'slug'     => '6-7-months',
-            'label'    => '6 & 7 Months',
-            'vaccines' => [
-                [ 'name' => 'Influenza', 'disease' => 'Seasonal flu', 'epi' => false ],
-            ],
-        ],
-        [
-            'slug'     => '9-months',
-            'label'    => '9 Months',
-            'vaccines' => [
-                [ 'name' => 'MR',      'disease' => 'Measles, rubella', 'epi' => true ],
-                // NEEDS CONFIRMATION — best guess only, confirm in wp-admin.
-                [ 'name' => 'TCV',     'disease' => 'Typhoid', 'epi' => true, 'needs_confirmation' => true ],
-                [ 'name' => 'IPV',     'disease' => 'Polio', 'epi' => true ],
-                [ 'name' => 'MenACWY', 'disease' => 'Meningococcal disease', 'epi' => false ],
-            ],
-        ],
-        [
-            'slug'     => '12-15-months',
-            'label'    => '12-15 Months',
-            'vaccines' => [
-                [ 'name' => 'Chickenpox',   'disease' => 'Varicella', 'epi' => false ],
-                [ 'name' => 'Hepatitis A',  'disease' => 'Hepatitis A', 'epi' => false ],
-                [ 'name' => 'MenACWY',      'disease' => 'Meningococcal disease', 'epi' => false ],
-                [ 'name' => 'MMR',          'disease' => 'Measles, mumps, rubella', 'epi' => false ],
-                [ 'name' => 'PCV',          'disease' => 'Pneumococcal disease (booster)', 'epi' => false ],
-                [ 'name' => 'Cholera',      'disease' => 'Cholera', 'epi' => false ],
-            ],
-        ],
-        [
-            'slug'     => '18-21-months',
-            'label'    => '18-21 Months',
-            'vaccines' => [
-                [ 'name' => 'Hepatitis A', 'disease' => 'Hepatitis A', 'epi' => false ],
-                [ 'name' => 'IPV',         'disease' => 'Polio', 'epi' => true ],
-                // NEEDS CONFIRMATION — best guess only, confirm in wp-admin.
-                [ 'name' => 'DPT', 'disease' => 'Diphtheria, pertussis, tetanus (booster)', 'epi' => false, 'needs_confirmation' => true ],
-                // NEEDS CONFIRMATION — best guess only, confirm in wp-admin.
-                [ 'name' => 'HBV', 'disease' => 'Hepatitis B (booster)', 'epi' => false, 'needs_confirmation' => true ],
-                // NEEDS CONFIRMATION — best guess only, confirm in wp-admin.
-                [ 'name' => 'Hib', 'disease' => 'Haemophilus influenzae b (booster)', 'epi' => false, 'needs_confirmation' => true ],
-            ],
-        ],
-        [
-            'slug'     => '3-4-years',
-            'label'    => '3-4 Years',
-            'vaccines' => [
-                [ 'name' => 'MMR',        'disease' => 'Measles, mumps, rubella', 'epi' => false ],
-                [ 'name' => 'Chickenpox', 'disease' => 'Varicella', 'epi' => false ],
-                [ 'name' => 'Typhoid',    'disease' => 'Typhoid (booster)', 'epi' => false ],
-            ],
-        ],
-        [
-            'slug'     => '5-years',
-            'label'    => '5 Years',
-            'vaccines' => [
-                [ 'name' => 'PPSV',    'disease' => 'Pneumococcal disease', 'epi' => false ],
-                [ 'name' => 'Covid19', 'disease' => 'COVID-19', 'epi' => false ],
-            ],
-        ],
-        [
-            'slug'     => '7-years',
-            'label'    => '7 Years',
-            'vaccines' => [
-                [ 'name' => 'Tdap', 'disease' => 'Tetanus, diphtheria, pertussis', 'epi' => false ],
-            ],
-        ],
-        [
-            'slug'     => '9-years',
-            'label'    => '9 Years',
-            'vaccines' => [
-                [ 'name' => 'HPV', 'disease' => 'Human papillomavirus', 'epi' => false ],
-            ],
+        'epi' => [
+            [ 'slug' => 'epi-birth', 'label' => 'Birth', 'vaccines' => [
+                $v( 'BCG', 'Tuberculosis', 'bcg' ),
+                $v( 'Polio drops (OPV)', 'Polio', 'opv-ipv' ),
+                $v( 'Hepatitis B', 'Hepatitis B', 'hepatitis-b' ),
+            ] ],
+            [ 'slug' => 'epi-6-weeks', 'label' => '6 weeks', 'vaccines' => [
+                $v( '5-in-1, dose 1', $five, 'dtwphibhb-vaccine' ),
+                $v( 'Polio drops (OPV)', 'Polio', 'opv-ipv' ),
+                $v( 'Pneumococcal, dose 1', 'Pneumonia, meningitis', 'pneumococcal' ),
+                $v( 'Rotavirus, dose 1', 'Severe diarrhoea', 'rotavirus' ),
+            ] ],
+            [ 'slug' => 'epi-10-weeks', 'label' => '10 weeks', 'vaccines' => [
+                $v( '5-in-1, dose 2', $five, 'dtwphibhb-vaccine' ),
+                $v( 'Polio drops (OPV)', 'Polio', 'opv-ipv' ),
+                $v( 'Pneumococcal, dose 2', 'Pneumonia, meningitis', 'pneumococcal' ),
+                $v( 'Rotavirus, dose 2', 'Severe diarrhoea', 'rotavirus' ),
+            ] ],
+            [ 'slug' => 'epi-14-weeks', 'label' => '14 weeks', 'vaccines' => [
+                $v( '5-in-1, dose 3', $five, 'dtwphibhb-vaccine' ),
+                $v( 'Polio drops (OPV)', 'Polio', 'opv-ipv' ),
+                $v( 'Polio injection (IPV), dose 1', 'Polio', 'ipv-inactivated-polio-vaccine' ),
+                $v( 'Pneumococcal, dose 3', 'Pneumonia, meningitis', 'pneumococcal' ),
+            ] ],
+            [ 'slug' => 'epi-9-months', 'label' => '9 months', 'vaccines' => [
+                $v( 'MR, dose 1', 'Measles, rubella' ),
+                $v( 'Typhoid', 'Typhoid', 'typhoid-tcv' ),
+                $v( 'Polio injection (IPV), dose 2', 'Polio', 'ipv-inactivated-polio-vaccine' ),
+            ] ],
+            [ 'slug' => 'epi-15-months', 'label' => '15 months', 'vaccines' => [
+                $v( 'MR, dose 2', 'Measles, rubella' ),
+            ] ],
+            [ 'slug' => 'epi-9-years', 'label' => '9 years, girls', 'vaccines' => [
+                $v( 'HPV', 'Cervical cancer', 'hpv', '', 'In provinces that have added it. Ask your EPI centre.' ),
+            ] ],
         ],
     ];
 }
@@ -1386,6 +1369,26 @@ add_action( 'template_redirect', function () {
     $path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
     if ( $path === 'rsv-in-infants-complete-guide-to-symptoms-prevention-and-latest-treatment-options-2024-2025' ) {
         wp_safe_redirect( home_url( '/vaccine/rsv/' ), 302 );
+        exit;
+    }
+}, 1 );
+
+/* ==========================================================================
+   12c. OLD AND SHORT ADDRESSES
+        These were linked on the site but had no page. 302 where a page of
+        its own may come later. A real page with the address always wins.
+   ========================================================================== */
+add_action( 'template_redirect', function () {
+    if ( ! is_404() ) return;
+    $to = [
+        'diseases'         => [ '/disease/', 301 ],
+        'book-vaccination' => [ '/booking/', 301 ],
+        'knowledge-centre' => [ '/blog/', 302 ],
+        'vaccine-brands'   => [ '/pricing/', 302 ],
+    ];
+    $path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+    if ( isset( $to[ $path ] ) ) {
+        wp_safe_redirect( home_url( $to[ $path ][0] ), $to[ $path ][1] );
         exit;
     }
 }, 1 );

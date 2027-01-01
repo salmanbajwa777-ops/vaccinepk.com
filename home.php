@@ -39,7 +39,7 @@ $knowledge_categories = [
         'title' => 'Diseases',
         'desc'  => 'Understand diseases and prevention',
         'cta'   => 'Explore',
-        'url'   => home_url( '/diseases' ),
+        'url'   => home_url( '/disease/' ),
     ],
     [
         'tier'  => 'primary',
@@ -95,7 +95,7 @@ $knowledge_categories = [
         'title' => 'Knowledge Centre',
         'desc'  => 'Doctor-reviewed guides and the latest vaccine information',
         'cta'   => 'Explore Guides',
-        'url'   => home_url( '/knowledge-centre' ),
+        'url'   => home_url( '/blog/' ),
     ],
 ];
 $knowledge_categories_primary   = array_values( array_filter( $knowledge_categories, fn( $c ) => 'primary' === $c['tier'] ) );
@@ -430,7 +430,7 @@ $homepage_faqs = [
             <?php endforeach; ?>
         </div>
         <div class="text-center mt-4">
-            <a href="<?php echo esc_url( home_url( '/knowledge-centre' ) ); ?>" class="btn btn-outline-primary">Visit Knowledge Centre</a>
+            <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="btn btn-outline-primary">Visit Knowledge Centre</a>
         </div>
     </div>
 </section>
@@ -484,7 +484,7 @@ $homepage_faqs = [
             else :
                 ?>
                 <div class="col-12 text-center">
-                    <p class="text-muted">Disease guides are being added. <a href="<?php echo esc_url( home_url( '/diseases' ) ); ?>">Visit the Disease Library</a> to check back soon.</p>
+                    <p class="text-muted">Disease guides are being added. <a href="<?php echo esc_url( home_url( '/disease/' ) ); ?>">Visit the Disease Library</a> to check back soon.</p>
                 </div>
                 <?php
             endif;
@@ -532,7 +532,7 @@ $homepage_faqs = [
             ?>
         </div>
         <div class="text-center mt-4">
-            <a href="<?php echo esc_url( home_url( '/vaccine-brands' ) ); ?>" class="btn btn-outline-primary">View All Brands</a>
+            <a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>" class="btn btn-outline-primary">View All Brands</a>
         </div>
     </div>
 </section>

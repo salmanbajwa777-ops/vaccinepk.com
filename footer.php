@@ -84,12 +84,12 @@ $youtube = $site_settings->field( 'youtube_url' );
                             </a>
                         </li>
                         <li class="mb-2">
-                            <a href="<?php echo home_url('/diseases'); ?>" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">
+                            <a href="<?php echo home_url('/disease/'); ?>" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">
                                 <i class="bi bi-virus2"></i> Disease Library
                             </a>
                         </li>
                         <li class="mb-2">
-                            <a href="<?php echo home_url('/knowledge-centre'); ?>" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">
+                            <a href="<?php echo home_url('/blog/'); ?>" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">
                                 <i class="bi bi-book-half"></i> Knowledge Centre
                             </a>
                         </li>
