@@ -58,57 +58,56 @@ function vaccinepk_render_pricing_calculator( $whatsapp_digits ) {
     ];
     ?>
 <style>
-.pc { max-width: 1040px; margin: 0 auto 56px; padding-top: 32px; color: #16232b; font-size: 16px; line-height: 1.5; }
+.pc { max-width: 1040px; margin: 0 auto 56px; padding-top: 32px; color: #1d1d1f; font-size: 16px; line-height: 1.5; }
 .pc *, .pc-dlg * { box-sizing: border-box; min-width: 0; }
-.pc h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; color: #0a2a38; margin: 0 0 6px; }
-.pc-lede { color: #4a575e; margin: 0 0 20px; }
+.pc h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; color: #1d1d1f; margin: 0 0 6px; }
+.pc-lede { color: #515154; margin: 0 0 20px; }
 .pc-cols { display: grid; gap: 16px; align-items: start; }
 /* keep focused controls clear of the sticky header and the bottom bar */
 .pc button, .pc select { scroll-margin: 130px 0 110px; }
-.pc-p, .pc-sum { background: #fff; border: 1px solid #e7e0d3; border-radius: 16px; padding: 16px; box-shadow: 0 4px 20px rgba(0,0,0,.05); }
+.pc-p, .pc-sum { background: #f5f5f7; border-radius: 18px; padding: 16px; }
 #pcPeople { display: grid; gap: 14px; }
 .pc-ph { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
-.pc h3, .pc-dlg h3 { font-size: 1.15rem; font-weight: 700; color: #0a2a38; margin: 0; }
+.pc h3, .pc-dlg h3 { font-size: 1.15rem; font-weight: 700; color: #1d1d1f; margin: 0; }
 .pc-x { border: 0; background: none; color: #c62828; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 4px; cursor: pointer; }
-.pc select { width: 100%; min-height: 48px; padding: 8px 10px; border: 2px solid #e7e0d3; border-radius: 10px; background: #fff; color: #16232b; font-size: 16px; }
+.pc select { width: 100%; min-height: 48px; padding: 8px 10px; border: 1px solid #d2d2d7; border-radius: 10px; background: #fff; color: #1d1d1f; font-size: 16px; }
 .pc select.bad { border-color: #c62828; }
 .pc-err { color: #c62828; font-size: 14px; margin: 6px 0 0; }
-.pc-tip { font-size: 14px; color: #4a575e; margin: 12px 0 0; }
-.pc-it { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid #e7e0d3; align-items: center; }
+.pc-tip { font-size: 14px; color: #515154; margin: 12px 0 0; }
+.pc-it { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid #e3e3e6; align-items: center; }
 .pc-it b { overflow-wrap: anywhere; }
 .pc-pr { font-weight: 700; text-align: right; white-space: nowrap; }
-.pc-br { font-size: 14px; color: #4a575e; }
-.pc-br select { width: auto; max-width: 100%; min-height: 44px; margin-top: 4px; border-width: 1px; }
+.pc-br { font-size: 14px; color: #515154; }
+.pc-br select { width: auto; max-width: 100%; min-height: 44px; margin-top: 4px; }
 .pc-it .pc-x { justify-self: end; }
-.pc-warn { font-size: 14px; background: #fbf3e0; color: #7a5e14; border-radius: 10px; padding: 10px 12px; margin: 12px 0 0; }
+.pc-warn { font-size: 14px; background: #fff; color: #515154; border-radius: 10px; padding: 10px 12px; margin: 12px 0 0; }
 .pc-pf { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-.pc-btn { min-height: 46px; padding: 8px 16px; border-radius: 10px; border: 2px solid #0b5c87; background: #fff; color: #0b5c87; font-weight: 700; cursor: pointer; }
-.pc-btn:hover { background: #eaf2f6; }
+.pc-btn { min-height: 46px; padding: 8px 16px; border-radius: 999px; border: 1px solid #006ca8; background: transparent; color: #006ca8; font-weight: 600; cursor: pointer; }
+.pc-btn:hover { background: #fff; }
 .pc-btn:disabled { opacity: .5; cursor: default; }
 #pcAdd { width: 100%; margin-top: 14px; min-height: 54px; border-style: dashed; }
 .pc-sum dl { margin: 10px 0 0; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px 12px; }
-.pc-sum dt { color: #4a575e; font-weight: 400; }
+.pc-sum dt { color: #515154; font-weight: 400; }
 .pc-sum dd { margin: 0; text-align: right; font-weight: 600; }
-.pc-sum dt.t, .pc-sum dd.t { border-top: 2px solid #e7e0d3; padding-top: 10px; font-size: 1.15rem; font-weight: 700; color: #0a2a38; }
-.pc-sum p { font-size: 14px; color: #4a575e; margin: 12px 0 0; }
-.pc-bar { position: sticky; bottom: 0; z-index: 500; background: #0a2a38; color: #fff; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 30px rgba(0,0,0,.2); }
+.pc-sum dt.t, .pc-sum dd.t { border-top: 2px solid #e3e3e6; padding-top: 10px; font-size: 1.15rem; font-weight: 700; color: #1d1d1f; }
+.pc-sum p { font-size: 14px; color: #515154; margin: 12px 0 0; }
+.pc-bar { position: sticky; bottom: 0; z-index: 500; background: #fff; color: #515154; border-top: 1px solid #d2d2d7; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); }
 .pc-bar > div { max-width: 1040px; margin: 0 auto; display: flex; gap: 12px; align-items: center; }
 .pc-bt { flex: 1; font-size: 14px; line-height: 1.3; }
-.pc-bt b { display: block; font-size: 1.25rem; color: #e6c479; }
-#pcBook { border: 0; border-radius: 50px; background: #c9a24b; color: #0a2a38; font-weight: 800; font-size: 15px; min-height: 50px; padding: 0 20px; cursor: pointer; }
-#pcBook:disabled { opacity: .5; cursor: default; }
-.pc-dlg { margin: auto; border: 0; padding: 16px; background: #fff; color: #16232b; width: min(620px, 100%); height: min(680px, 90vh); border-radius: 16px; overflow-y: auto; }
+.pc-bt b { display: block; font-size: 1.25rem; color: #1d1d1f; }
+#pcBook { border: 0; border-radius: 50px; background: #006ca8; color: #fff; font-weight: 600; font-size: 15px; min-height: 50px; padding: 0 20px; cursor: pointer; }
+#pcBook:disabled { background: #e3e3e6; color: #6e6e73; cursor: default; }
+.pc-dlg { margin: auto; border: 0; padding: 16px; background: #fff; color: #1d1d1f; width: min(620px, 100%); height: min(680px, 90vh); border-radius: 16px; overflow-y: auto; }
 .pc-dlg::backdrop { background: rgba(0,0,0,.6); }
 .pc-dh { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.pc-dh button { border: 0; background: none; color: #0b5c87; font-weight: 700; min-height: 44px; padding: 0 8px 0 0; cursor: pointer; }
-#pcQ { width: 100%; min-height: 50px; padding: 10px 14px; border: 2px solid #0b5c87; border-radius: 10px; background: #fff; color: #16232b; font-size: 16px; }
-.pc-r { padding: 14px 0; border-bottom: 1px solid #e7e0d3; }
-.pc-r small { font-size: 12px; font-weight: 600; background: #fbf3e0; color: #7a5e14; padding: 2px 8px; border-radius: 20px; margin-left: 6px; }
-.pc-opt { display: flex; justify-content: space-between; gap: 12px; align-items: center; width: 100%; min-height: 50px; margin-top: 8px; padding: 8px 12px; text-align: left; border: 2px solid #e7e0d3; border-radius: 10px; background: #fafafa; color: #16232b; cursor: pointer; }
-.pc-opt:hover { border-color: #0b5c87; background: #eaf2f6; }
-.pc-opt em { font-style: normal; font-weight: 700; color: #7a5e14; white-space: nowrap; }
-.pc :focus-visible, .pc-dlg :focus-visible, #pcBook:focus-visible { outline: 3px solid #0b5c87; outline-offset: 2px; }
-#pcBook:focus-visible { outline-color: #fff; }
+.pc-dh button { border: 0; background: none; color: #006ca8; font-weight: 700; min-height: 44px; padding: 0 8px 0 0; cursor: pointer; }
+#pcQ { width: 100%; min-height: 50px; padding: 10px 14px; border: 1px solid #86868b; border-radius: 10px; background: #fff; color: #1d1d1f; font-size: 16px; }
+.pc-r { padding: 14px 0; border-bottom: 1px solid #e3e3e6; }
+.pc-r small { font-size: 12px; font-weight: 600; background: #f5f5f7; color: #515154; padding: 2px 8px; border-radius: 20px; margin-left: 6px; }
+.pc-opt { display: flex; justify-content: space-between; gap: 12px; align-items: center; width: 100%; min-height: 50px; margin-top: 8px; padding: 8px 12px; text-align: left; border: 1px solid #d2d2d7; border-radius: 10px; background: #fff; color: #1d1d1f; cursor: pointer; }
+.pc-opt:hover { border-color: #1d1d1f; background: #f5f5f7; }
+.pc-opt em { font-style: normal; font-weight: 700; color: #515154; white-space: nowrap; }
+.pc :focus-visible, .pc-dlg :focus-visible, #pcBook:focus-visible { outline: 3px solid #006ca8; outline-offset: 2px; }
 @media (min-width: 860px) { .pc-cols { grid-template-columns: minmax(0,1fr) 330px; } .pc-sum { position: sticky; top: 110px; } }
 /* lift the floating WhatsApp + back-to-top buttons above the bottom bar; hide them on phones, as the booking form does */
 .floating-whatsapp, #backToTop { bottom: 96px !important; }

@@ -113,6 +113,35 @@ function vaccinepk_finder_catalogue_by_id() {
     return $by;
 }
 
+/** Published vaccine a brand belongs to, or 0. */
+function vaccinepk_brand_vaccine_id( $brand_id ) {
+    $related = function_exists( 'pods' ) ? pods( 'brand', $brand_id )->field( 'parent_vaccine' ) : null;
+    if ( ! is_array( $related ) || empty( $related ) ) return 0;
+    $first = reset( $related );
+    $id    = is_array( $first ) ? (int) ( $first['ID'] ?? 0 ) : (int) $first;
+    return $id && get_post_status( $id ) === 'publish' ? $id : 0;
+}
+
+/**
+ * Where the Book button of one vaccine goes (COLOUR-RULE-SPEC.md §3). A vaccine given to one
+ * group opens that group's form; otherwise /booking/ asks who it is for and passes it on.
+ */
+function vaccinepk_book_url( $vaccine_id, $brand_id = 0 ) {
+    $by = vaccinepk_finder_catalogue_by_id();
+    $v  = $by[ (int) $vaccine_id ] ?? null;
+    if ( ! $v ) return home_url( '/booking/' );
+    $path = count( $v['c'] ) === 1 ? '/book-' . $v['c'][0] . '-vaccination/' : '/booking/';
+    return add_query_arg( 'pick', $v['id'] . ( $brand_id ? '-' . (int) $brand_id : '' ), home_url( $path ) );
+}
+
+/** The vaccine named in ?pick=ID or ?pick=ID-BRANDID: [ pick, name ], or null if it is not in our list. */
+function vaccinepk_picked_vaccine() {
+    $raw = $_GET['pick'] ?? '';
+    if ( ! is_string( $raw ) || ! preg_match( '/^(\d{1,9})(?:-\d{1,9})?$/D', $raw, $m ) ) return null;
+    $by = vaccinepk_finder_catalogue_by_id();
+    return isset( $by[ (int) $m[1] ] ) ? [ 'pick' => $raw, 'name' => $by[ (int) $m[1] ]['n'] ] : null;
+}
+
 /* --------------------------------------------------------------------------
    2. Chosen vaccines from the POST
    -------------------------------------------------------------------------- */

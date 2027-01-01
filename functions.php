@@ -483,47 +483,47 @@ function vaccinepk_render_vaccine_picker( $category_key, $field_name ) {
     if ( ! $css_done ) {
         $css_done = true;
         $html .= '<style>
-        .dv-group{border:2px solid #e7e0d3;border-radius:12px;padding:14px 16px;margin-bottom:12px;background:#fff}
-        .dv-group-name{font-weight:700;color:#16232b;font-size:15px;display:block;margin-bottom:2px}
-        .dv-group-age{font-size:11px;color:#4a575e;background:#e7e0d3;padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:10px}
+        .dv-group{border:2px solid #e3e3e6;border-radius:12px;padding:14px 16px;margin-bottom:12px;background:#fff}
+        .dv-group-name{font-weight:700;color:#1d1d1f;font-size:15px;display:block;margin-bottom:2px}
+        .dv-group-age{font-size:11px;color:#515154;background:#e3e3e6;padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:10px}
         .dv-brand-list{display:flex;flex-direction:column;gap:8px}
         .dv-brand-item{position:relative}
         .dv-brand-item input[type="radio"]{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
         .dv-brand-label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;
-            border:2px solid #e7e0d3;border-radius:10px;cursor:pointer;background:#fafafa;transition:all .2s ease;user-select:none}
-        .dv-brand-label:hover{border-color:#0b5c87;background:#eaf2f6}
-        .dv-brand-item input[type="radio"]:checked+.dv-brand-label{border-color:#0b5c87;background:#eaf2f6;box-shadow:0 3px 16px rgba(11,92,135,.15)}
+            border:2px solid #e3e3e6;border-radius:10px;cursor:pointer;background:#fafafa;transition:all .2s ease;user-select:none}
+        .dv-brand-label:hover{border-color:#006ca8;background:#f5f5f7}
+        .dv-brand-item input[type="radio"]:checked+.dv-brand-label{border-color:#1d1d1f;background:#f5f5f7}
         .dv-radio-box{width:18px;height:18px;min-width:18px;border:2px solid #d1d5db;border-radius:50%;background:#fff;
             position:relative;transition:all .2s ease}
-        .dv-brand-item input[type="radio"]:checked+.dv-brand-label .dv-radio-box{border-color:#0b5c87}
+        .dv-brand-item input[type="radio"]:checked+.dv-brand-label .dv-radio-box{border-color:#1d1d1f}
         .dv-brand-item input[type="radio"]:checked+.dv-brand-label .dv-radio-box::after{content:"";position:absolute;
-            inset:3px;border-radius:50%;background:#0b5c87}
+            inset:3px;border-radius:50%;background:#1d1d1f}
         .dv-brand-main{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
-        .dv-brand-name{font-weight:600;color:#16232b;font-size:14px}
-        .dv-brand-mfr{font-size:12px;color:#8a959a;display:block}
-        .dv-brand-price{font-size:13px;font-weight:700;color:#c9a24b;white-space:nowrap}
-        .dv-waiting-note{font-size:12px;color:#8a6d1f;background:#fbf3e0;border:1px solid #eadfc0;
+        .dv-brand-name{font-weight:600;color:#1d1d1f;font-size:14px}
+        .dv-brand-mfr{font-size:12px;color:#6e6e73;display:block}
+        .dv-brand-price{font-size:13px;font-weight:700;color:#1d1d1f;white-space:nowrap}
+        .dv-waiting-note{font-size:12px;color:#515154;background:#f5f5f7;border:1px solid #e3e3e6;
             border-radius:8px;padding:8px 10px;margin:6px 0 0}
-        .dv-hint{font-size:12px;color:#8a959a;margin-bottom:10px;display:block}
+        .dv-hint{font-size:12px;color:#6e6e73;margin-bottom:10px;display:block}
         .dv-other-input-wrap{display:none;margin-top:10px}
-        .dv-other-input-wrap input[type="text"]{width:100%;padding:12px 15px;border:2px solid #0b5c87;
-            border-radius:8px;font-size:14px;background:#eaf2f6;box-sizing:border-box;font-family:inherit}
+        .dv-other-input-wrap input[type="text"]{width:100%;padding:12px 15px;border:2px solid #006ca8;
+            border-radius:8px;font-size:14px;background:#f5f5f7;box-sizing:border-box;font-family:inherit}
         .dv-item{position:relative}
         .dv-item input[type="checkbox"]{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
-        .dv-label{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:2px solid #e7e0d3;
+        .dv-label{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:2px solid #e3e3e6;
             border-radius:12px;cursor:pointer;background:#fff;transition:all .2s ease;user-select:none}
-        .dv-item input[type="checkbox"]:checked+.dv-label{border-color:#0b5c87;background:#eaf2f6;box-shadow:0 3px 16px rgba(11,92,135,.18)}
+        .dv-item input[type="checkbox"]:checked+.dv-label{border-color:#1d1d1f;background:#f5f5f7}
         .dv-checkbox-box{width:22px;height:22px;min-width:22px;border:2px solid #d1d5db;border-radius:6px;
             background:#fff;display:flex;align-items:center;justify-content:center;margin-top:1px;
             transition:all .2s ease;font-size:13px;color:transparent;font-weight:700}
-        .dv-item input[type="checkbox"]:checked+.dv-label .dv-checkbox-box{background:#0b5c87;border-color:#0b5c87;color:#fff}
+        .dv-item input[type="checkbox"]:checked+.dv-label .dv-checkbox-box{background:#1d1d1f;border-color:#1d1d1f;color:#fff}
         @keyframes fadeInDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
         </style>';
     }
 
     if ( empty( $vaccine_brand_map ) ) {
         $html .= '<span class="wpcf7-form-control-wrap" data-name="' . $field_name . '">';
-        $html .= '<p style="color:#4a575e;font-size:14px;">No vaccines available yet (slug: ' . esc_html( $tax_slug ) . ')</p>';
+        $html .= '<p style="color:#515154;font-size:14px;">No vaccines available yet (slug: ' . esc_html( $tax_slug ) . ')</p>';
         $html .= '</span>';
         return $html;
     }
@@ -593,15 +593,15 @@ function vaccinepk_render_vaccine_picker( $category_key, $field_name ) {
     $html .= '<div class="dv-other-wrap" style="margin-top:10px;">';
     $html .= '<div class="dv-item">';
     $html .= '<input type="checkbox" name="' . $field_name . '[]" id="' . $other_cb_id . '" value="Other" class="dv-other-trigger" data-target="' . $other_wrap_id . '">';
-    $html .= '<label class="dv-label" for="' . $other_cb_id . '" style="border-style:dashed;border-color:#8a959a;background:#fafafa;">';
-    $html .= '<span class="dv-checkbox-box" style="border-color:#8a959a;">&#10003;</span>';
-    $html .= '<span class="dv-info"><span class="dv-vaccine-name" style="color:#4a575e;">&#43; Other Vaccine</span>';
-    $html .= '<span style="font-size:12px;color:#8a959a;display:block;">Not in the list? Specify here</span></span>';
+    $html .= '<label class="dv-label" for="' . $other_cb_id . '" style="border-style:dashed;border-color:#6e6e73;background:#fafafa;">';
+    $html .= '<span class="dv-checkbox-box" style="border-color:#6e6e73;">&#10003;</span>';
+    $html .= '<span class="dv-info"><span class="dv-vaccine-name" style="color:#515154;">&#43; Other Vaccine</span>';
+    $html .= '<span style="font-size:12px;color:#6e6e73;display:block;">Not in the list? Specify here</span></span>';
     $html .= '</label></div>';
 
     $html .= '<div id="' . $other_wrap_id . '" class="dv-other-input-wrap">';
     $html .= '<input type="text" name="' . $field_name . '_other_text" placeholder="e.g. Rabies, Yellow Fever, Meningitis...">';
-    $html .= '<p style="font-size:12px;color:#4a575e;margin-top:5px;">&#9432; Write the vaccine name — we will confirm availability</p>';
+    $html .= '<p style="font-size:12px;color:#515154;margin-top:5px;">&#9432; Write the vaccine name — we will confirm availability</p>';
     $html .= '</div>';
     $html .= '</div>'; // end dv-other-wrap
 
@@ -680,15 +680,15 @@ add_action( 'wp_footer', function () { ?>
 /* Home address conditional wrap */
 .home-address-wrap{display:none;margin-top:14px;animation:fadeInDown .3s ease}
 .home-address-wrap.visible{display:block}
-.home-address-wrap label{display:block;font-weight:600;color:#16232b;margin-bottom:8px}
-.home-address-wrap .address-box{width:100%;padding:12px 15px;border:2px solid #0b5c87;border-radius:8px;
-    font-size:15px;font-family:inherit;resize:vertical;background:#eaf2f6;transition:all .3s;box-sizing:border-box}
+.home-address-wrap label{display:block;font-weight:600;color:#1d1d1f;margin-bottom:8px}
+.home-address-wrap .address-box{width:100%;padding:12px 15px;border:2px solid #006ca8;border-radius:8px;
+    font-size:15px;font-family:inherit;resize:vertical;background:#f5f5f7;transition:all .3s;box-sizing:border-box}
 .home-address-wrap .address-box:focus{outline:none;box-shadow:0 0 0 3px rgba(16,127,160,.15)}
-.home-address-hint{font-size:12px;color:#4a575e;margin-top:5px}
+.home-address-hint{font-size:12px;color:#515154;margin-top:5px}
 /* File upload */
 .wpcf7 input[type="file"]{width:100%;padding:10px 14px;border:2px dashed #d1d5db;border-radius:8px;
     background:#fafafa;cursor:pointer;font-size:14px;transition:all .3s;box-sizing:border-box}
-.wpcf7 input[type="file"]:hover{border-color:#0b5c87;background:#eaf2f6}
+.wpcf7 input[type="file"]:hover{border-color:#006ca8;background:#f5f5f7}
 </style>
 
 <script>
@@ -1306,6 +1306,13 @@ function vaccination_centre_reading_time() {
 // Same as above but takes an explicit post ID, for use outside the loop
 // (e.g. the homepage's Featured Knowledge section, which resolves posts
 // by title match rather than iterating a WP_Query loop).
+// Product photos fill a black tile. A square photo would be cropped by that, so it
+// gets the class "sq" and is shown whole instead (main.css).
+function vaccinepk_photo_class( $post_id ) {
+    $src = wp_get_attachment_image_src( get_post_thumbnail_id( $post_id ), 'medium' );
+    return $src && $src[2] && $src[1] / $src[2] < 1.2 ? 'sq' : '';
+}
+
 function vaccination_centre_reading_time_for( $post_id ) {
     return ceil( str_word_count( strip_tags( get_post_field( 'post_content', $post_id ) ) ) / 200 );
 }
