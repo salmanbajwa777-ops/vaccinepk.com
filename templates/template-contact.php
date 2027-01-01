@@ -52,7 +52,7 @@ get_header();
                         <i class="bi bi-telephone-fill" style="font-size: 36px; color: white;"></i>
                     </div>
                     <h5 class="fw-bold mb-3" style="color: var(--color-ink-strong, #1d1d1f);">Call Us</h5>
-                    <p class="text-muted mb-3">Mon - Sun: 9:00 AM - 8:00 PM</p>
+                    <p class="text-muted mb-3">Every day: 9:00 AM - 9:00 PM</p>
                     <a href="tel:<?php echo esc_attr($phone_link); ?>" class="d-block fw-bold mb-2" style="color: var(--color-blue, #006ca8); text-decoration: none; font-size: 20px;">
                         <?php echo esc_html($phone); ?>
                     </a>
@@ -69,7 +69,7 @@ get_header();
                         <i class="bi bi-whatsapp" style="font-size: 36px; color: white;"></i>
                     </div>
                     <h5 class="fw-bold mb-3" style="color: var(--color-ink-strong, #1d1d1f);">WhatsApp</h5>
-                    <p class="text-muted mb-3">Quick response, 24/7 available</p>
+                    <p class="text-muted mb-3">Quick response, 9:00 AM - 9:00 PM</p>
                     <a href="https://wa.me/<?php echo esc_attr($whatsapp_link); ?>" target="_blank" class="d-block fw-bold mb-2" style="color: var(--color-ink-strong, #1d1d1f); text-decoration: none; font-size: 20px;">
                         <?php echo esc_html($whatsapp); ?>
                     </a>
@@ -130,26 +130,14 @@ get_header();
                     <h5 class="fw-bold mb-4" style="color: var(--color-ink-strong, #1d1d1f);">
                         <i class="bi bi-clock-fill"></i> Office Hours
                     </h5>
-                    <div class="mb-3 pb-3 border-bottom">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="fw-bold">Monday - Friday</span>
-                            <span class="text-muted">9:00 AM - 8:00 PM</span>
-                        </div>
-                    </div>
-                    <div class="mb-3 pb-3 border-bottom">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="fw-bold">Saturday</span>
-                            <span class="text-muted">10:00 AM - 6:00 PM</span>
-                        </div>
-                    </div>
                     <div>
                         <div class="d-flex justify-content-between align-items-center">
-                            <span class="fw-bold">Sunday</span>
-                            <span class="text-muted">10:00 AM - 4:00 PM</span>
+                            <span class="fw-bold">Every day</span>
+                            <span class="text-muted">9:00 AM - 9:00 PM</span>
                         </div>
                     </div>
                     <div class="alert mt-4 mb-0" style="border-radius: 12px; font-size: 14px; background: var(--color-ivory);">
-                        <i class="bi bi-info-circle-fill"></i> <strong>Emergency?</strong> Call us anytime for urgent vaccination needs.
+                        <i class="bi bi-info-circle-fill"></i> <strong>Urgent?</strong> Call or WhatsApp us, 9 AM to 9 PM every day.
                     </div>
                 </div>
                 
@@ -297,7 +285,7 @@ get_header();
                         </h2>
                         <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#contactFAQ">
                             <div class="accordion-body">
-                                We currently serve Islamabad, Rawalpindi, Lahore, Multan, Faisalabad, Wah Cantt, and Karachi. We're expanding to more cities soon!
+                                We currently serve Islamabad, Rawalpindi, Peshawar, Lahore, Multan, Faisalabad, Wah Cantt, and Karachi. We're expanding to more cities soon!
                             </div>
                         </div>
                     </div>

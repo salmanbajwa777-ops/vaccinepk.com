@@ -158,7 +158,7 @@ $youtube = $site_settings->field( 'youtube_url' );
                             <i class="bi bi-geo-alt-fill"></i> <?php echo esc_html($address); ?>
                         </li>
                         <li class="mb-3">
-                            <i class="bi bi-clock-fill"></i> 24/7 Service Available
+                            <i class="bi bi-clock-fill"></i> 9 AM to 9 PM, every day
                         </li>
                     </ul>
                 </div>

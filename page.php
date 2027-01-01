@@ -11,7 +11,9 @@ the_post();
 .pg-top h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.15; margin: 0; }
 .pg-text { padding-top: 36px; padding-bottom: 72px; line-height: 1.7; }
 .pg-text h2 { font-size: 1.35rem; margin: 36px 0 10px; }
+.pg-text h3 { font-size: 1.1rem; margin: 24px 0 10px; }
 .pg-text li { margin-bottom: 8px; }
+.pg-text table { margin-bottom: 18px; }
 .pg-text td, .pg-text th { overflow-wrap: break-word; }
 </style>
 <section class="pg-top page-top">
