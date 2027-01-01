@@ -1223,6 +1223,14 @@ header .contact-btn:first-child {
   transform: none;
 }
 
+/* Article pages on phones: long web addresses wrap, tables and comment fields stay inside the page */
+article.type-post { overflow-wrap: break-word; }
+article.type-post .comment-respond input:not([type="checkbox"]):not([type="submit"]),
+article.type-post .comment-respond textarea { max-width: 100%; box-sizing: border-box; }
+@media (max-width: 575.98px) {
+  article.type-post :not(figure) > table { display: block; max-width: 100%; overflow-x: auto; }
+}
+
 /* Phone and tablet menu */
 .menu-toggle {
   display: inline-flex;
