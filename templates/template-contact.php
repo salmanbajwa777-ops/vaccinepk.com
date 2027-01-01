@@ -417,6 +417,14 @@ get_header();
     background: #000;
 }
 
+/* Agree row of Contact Form 7 form 65. The tick is set on :checked so the focus style above cannot remove it. */
+.cf-agree { margin-bottom: 8px; }
+.cf-agree p { margin: 0; }
+.cf-agree .wpcf7-list-item { margin: 0; }
+.cf-agree label { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.cf-agree .form-check-input { flex: none; width: 22px; height: 22px; margin: 0; border: 1.5px solid var(--color-label-muted); }
+.cf-agree .form-check-input:checked { background-color: var(--color-ink-strong); border-color: var(--color-ink-strong); background-image: var(--bs-form-check-bg-image); background-size: contain; background-position: center; background-repeat: no-repeat; }
+
 .wpcf7-response-output {
     border-radius: 12px;
     padding: 15px 20px;
