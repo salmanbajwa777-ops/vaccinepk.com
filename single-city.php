@@ -15,23 +15,22 @@ $whatsapp      = $site_settings->field( 'whatsapp_number' );
 
 <style>
 .city-hero {
-    background: var(--color-navy);
-    color: white; padding: 60px 0; margin-bottom: 50px;
+    padding: 60px 0; margin-bottom: 50px;
 }
 .city-detail-card {
-    background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(10,42,56,0.08);
+    background: white; border: 1px solid var(--color-sand); border-radius: 18px;
     padding: 40px; margin-bottom: 30px;
 }
-.city-detail-card h2 { color: var(--color-blue); font-weight: 700; margin-bottom: 16px; }
+.city-detail-card h2 { color: var(--color-ink-strong); font-weight: 700; margin-bottom: 16px; }
 </style>
 
-<section class="city-hero">
+<section class="city-hero page-top">
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb" style="background: transparent;">
-                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>" style="color:rgba(255,255,255,0.8);text-decoration:none;">Home</a></li>
-                <li class="breadcrumb-item"><a href="<?php echo home_url('/cities'); ?>" style="color:rgba(255,255,255,0.8);text-decoration:none;">Cities</a></li>
-                <li class="breadcrumb-item active" aria-current="page" style="color:white;"><?php the_title(); ?></li>
+                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>">Home</a></li>
+                <li class="breadcrumb-item"><a href="<?php echo home_url('/cities'); ?>">Cities</a></li>
+                <li class="breadcrumb-item active" aria-current="page"><?php the_title(); ?></li>
             </ol>
         </nav>
         <h1 class="display-4 fw-bold mb-2"><i class="bi bi-geo-alt-fill me-3"></i>Vaccination Services in <?php the_title(); ?></h1>

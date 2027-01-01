@@ -22,7 +22,6 @@ $articles_query = new WP_Query( [
 
 <style>
 .knowledge-hero {
-    background: linear-gradient(135deg, #f6f3ec 0%, #efe9db 100%);
     padding: 80px 0 60px;
 }
 .kc-card {
@@ -37,20 +36,20 @@ $articles_query = new WP_Query( [
 .kc-card-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-light); margin-bottom: 10px; }
 .kc-reviewed-badge {
     display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700;
-    color: var(--color-blue); background: var(--color-blue-tint); padding: 4px 10px; border-radius: 50px;
+    color: var(--color-ink); background: var(--color-ivory); padding: 4px 10px; border-radius: 50px;
 }
 </style>
 
-<section class="knowledge-hero">
+<section class="knowledge-hero page-top">
     <div class="container">
         <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb" style="background: transparent;">
-                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>" style="color:#0b5c87;text-decoration:none;"><i class="bi bi-house-fill"></i> Home</a></li>
+                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>"><i class="bi bi-house-fill"></i> Home</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Knowledge Centre</li>
             </ol>
         </nav>
-        <h1 class="display-4 fw-bold mb-3" style="color:#0b5c87;">Vaccine Knowledge Centre</h1>
-        <p class="lead" style="color:#4a575e;max-width:680px;">Evidence-based, doctor-reviewed guidance on vaccines, diseases, and immunization — Pakistan's largest vaccine knowledge resource.</p>
+        <h1 class="display-4 fw-bold mb-3">Vaccine Knowledge Centre</h1>
+        <p class="lead" style="max-width:680px;">Evidence-based, doctor-reviewed guidance on vaccines, diseases, and immunization — Pakistan's largest vaccine knowledge resource.</p>
     </div>
 </section>
 
@@ -76,7 +75,7 @@ $articles_query = new WP_Query( [
                                     <span><i class="bi bi-calendar3"></i> Updated <?php echo get_the_modified_date( 'M j, Y' ); ?></span>
                                 </div>
                                 <span class="kc-reviewed-badge mb-2 d-inline-flex"><i class="bi bi-patch-check-fill"></i> Doctor Reviewed</span>
-                                <h3><a href="<?php the_permalink(); ?>" style="color:#16232b;text-decoration:none;"><?php the_title(); ?></a></h3>
+                                <h3><a href="<?php the_permalink(); ?>" style="color:#1d1d1f;text-decoration:none;"><?php the_title(); ?></a></h3>
                                 <p class="text-muted small mb-0"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 16 ) ); ?></p>
                             </div>
                         </div>

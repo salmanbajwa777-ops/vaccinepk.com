@@ -7,16 +7,9 @@ get_header();
 
 <style>
 .diseases-hero {
-    background: linear-gradient(135deg, #f6f3ec 0%, #efe9db 100%);
     padding: 80px 0 60px;
     position: relative;
     overflow: hidden;
-}
-.diseases-hero::before {
-    content: "";
-    position: absolute; top: -50%; right: -10%; width: 500px; height: 500px;
-    background: radial-gradient(circle, rgba(11,92,135,0.1) 0%, transparent 70%);
-    border-radius: 50%;
 }
 .disease-card {
     background: #fff; border: 1px solid var(--color-sand); border-radius: 18px;
@@ -27,22 +20,22 @@ get_header();
 .disease-card-icon {
     width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center;
     justify-content: center; font-size: 1.6rem; margin-bottom: 16px;
-    background: var(--color-blue-tint); color: var(--color-blue);
+    background: var(--color-ivory); color: var(--color-ink-strong);
 }
 .disease-card h3 { font-weight: 700; font-size: 1.2rem; margin-bottom: 10px; }
 .disease-card p { color: var(--text-light); font-size: 0.92rem; margin-bottom: 0; }
 </style>
 
-<section class="diseases-hero">
+<section class="diseases-hero page-top">
     <div class="container" style="position: relative; z-index: 1;">
         <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb" style="background: transparent;">
-                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>" style="color:#0b5c87;text-decoration:none;"><i class="bi bi-house-fill"></i> Home</a></li>
+                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>"><i class="bi bi-house-fill"></i> Home</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Diseases</li>
             </ol>
         </nav>
-        <h1 class="display-4 fw-bold mb-3" style="color:#0b5c87;">Disease Library</h1>
-        <p class="lead" style="color:#4a575e;max-width:640px;">Evidence-based guidance on symptoms, complications, prevention, and vaccination for diseases common in Pakistan.</p>
+        <h1 class="display-4 fw-bold mb-3">Disease Library</h1>
+        <p class="lead" style="max-width:640px;">Evidence-based guidance on symptoms, complications, prevention, and vaccination for diseases common in Pakistan.</p>
     </div>
 </section>
 

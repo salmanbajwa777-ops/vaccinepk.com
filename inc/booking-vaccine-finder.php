@@ -123,7 +123,7 @@ function vaccinepk_brand_vaccine_id( $brand_id ) {
 }
 
 /**
- * Where the Book button of one vaccine goes (COLOUR-RULE-SPEC.md §3). A vaccine given to one
+ * Where the Book button of one vaccine goes. A vaccine given to one
  * group opens that group's form; otherwise /booking/ asks who it is for and passes it on.
  */
 function vaccinepk_book_url( $vaccine_id, $brand_id = 0 ) {

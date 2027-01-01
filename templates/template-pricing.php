@@ -24,7 +24,6 @@ $category_tabs = [
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px 40px;
-  font-family: 'Segoe UI', sans-serif;
 }
 
 /* CATEGORY TABS */
@@ -37,28 +36,25 @@ $category_tabs = [
 }
 .vc-cat-tab {
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 9px 18px;
   border-radius: 50px;
-  border: 1.5px solid #e7e0d3;
+  border: 1px solid #d2d2d7;
   background: #fff;
-  color: #4a575e;
+  color: #515154;
   cursor: pointer;
   transition: all .2s ease;
 }
-.vc-cat-tab:hover { border-color: #0b5c87; color: #0b5c87; }
-.vc-cat-tab.active { background: #0a2a38; border-color: #0a2a38; color: #fff; }
+.vc-cat-tab:hover { border-color: #1d1d1f; color: #1d1d1f; }
+.vc-cat-tab.active { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
 
 /* GROUP HEADING */
 .vaccine-group-title {
+  font-family: var(--font-display);
   font-size: 1.7rem;
-  color: #fff;
-  background: linear-gradient(135deg, #0a2a38, #0b5c87);
-  padding: 12px 25px;
-  border-radius: 10px;
+  font-weight: 700;
+  color: #1d1d1f;
   margin: 50px 0 20px;
-  display: inline-block;
-  letter-spacing: 0.5px;
 }
 .vaccine-group:first-of-type .vaccine-group-title { margin-top: 0; }
 
@@ -74,23 +70,21 @@ $category_tabs = [
 
 /* CARD */
 .vc-card {
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  background: #f5f5f7;
+  border-radius: 20px;
   overflow: hidden;
-  transition: transform 0.3s, box-shadow 0.3s;
+  transition: transform 0.3s;
   position: relative;
 }
 .vc-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+  transform: translateY(-4px);
 }
 .vc-card-img {
   width: 100%;
-  height: 180px;
+  height: 200px;
   object-fit: cover;
   object-position: center;
-  background: linear-gradient(135deg, #eaf2f6, #cfe0e8);
+  background: #000;
   box-sizing: border-box;
   cursor: pointer;
   display: block;
@@ -98,7 +92,7 @@ $category_tabs = [
 .vc-card-img-placeholder {
   width: 100%;
   height: 160px;
-  background: linear-gradient(135deg, #eaf2f6, #cfe0e8);
+  background: #e3e3e6;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -110,7 +104,7 @@ $category_tabs = [
 }
 .vc-card-body h3 {
   font-size: 1.1rem;
-  color: #0a2a38;
+  color: #1d1d1f;
   margin: 0 0 10px;
   font-weight: 700;
   cursor: pointer;
@@ -120,63 +114,48 @@ $category_tabs = [
   padding: 0;
   margin: 0 0 12px;
   font-size: 0.85rem;
-  color: #4a575e;
+  color: #515154;
 }
 .vc-card-meta li {
   padding: 3px 0;
-  border-bottom: 1px dashed #e7e0d3;
+  border-bottom: 1px solid #e3e3e6;
 }
 .vc-card-meta li:last-child { border: none; }
 .vc-card-meta li span.label {
   font-weight: 600;
-  color: #0b5c87;
+  color: #515154;
   min-width: 90px;
   display: inline-block;
 }
 .vc-price-tag {
   font-size: 1.4rem;
-  font-weight: 800;
-  color: #c9a24b;
+  font-weight: 700;
+  color: #1d1d1f;
   margin-top: 10px;
 }
 .vc-price-tag .currency { font-size: 0.9rem; font-weight: 500; }
-.vc-availability {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 4px 12px;
-  border-radius: 50px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.avail-yes { background: #eaf3e4; color: #5a9c34; }
-.avail-no  { background: #fde8e8; color: #c0392b; }
 
 /* ADD TO CALCULATOR */
 .vc-select-row {
-  padding: 12px 18px;
-  border-top: 1px solid #e7e0d3;
-  background: #fafaf8;
+  padding: 0 18px 18px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #4a575e;
+  color: #515154;
 }
 .vc-select-row:has(.vc-add-calc[style*="none"]) { display: none; }
 .vc-add-calc {
   width: 100%;
   min-height: 44px;
-  border: 2px solid #0b5c87;
-  border-radius: 10px;
-  background: #fff;
-  color: #0b5c87;
-  font-weight: 700;
+  border: 1px solid #006ca8;
+  border-radius: 999px;
+  background: transparent;
+  color: #006ca8;
+  font-weight: 600;
   cursor: pointer;
 }
-.vc-add-calc[aria-pressed="true"] { background: #0b5c87; color: #fff; }
-.vc-card.vc-card-selected { box-shadow: 0 0 0 2px #0b5c87, 0 12px 35px rgba(0,0,0,0.15); }
-.vc-card-unavailable .vc-select-row { opacity: 0.6; }
+.vc-add-calc[aria-pressed="true"] { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
+.vc-card.vc-card-selected { box-shadow: 0 0 0 2px #1d1d1f; }
+.vc-card-unavailable .vc-select-row { color: #6e6e73; }
 
 /* ===== MODAL ===== */
 .vc-modal-overlay {
@@ -203,13 +182,12 @@ $category_tabs = [
 
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #0b5c87 #eaf2f6;
+  scrollbar-color: #86868b #f5f5f7;
 }
 
 .vc-modal-box::-webkit-scrollbar { width: 7px; }
-.vc-modal-box::-webkit-scrollbar-track { background: #eaf2f6; border-radius: 0 20px 20px 0; }
-.vc-modal-box::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #0a2a38, #0b5c87); border-radius: 10px; border: 1px solid #eaf2f6; }
-.vc-modal-box::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #0b5c87, #6bb63f); }
+.vc-modal-box::-webkit-scrollbar-track { background: #f5f5f7; border-radius: 0 20px 20px 0; }
+.vc-modal-box::-webkit-scrollbar-thumb { background: #86868b; border-radius: 10px; border: 1px solid #f5f5f7; }
 
 @keyframes modalSlide {
   from { transform: translateY(40px); opacity: 0; }
@@ -226,7 +204,7 @@ $category_tabs = [
   border: none;
   border-radius: 50%;
   cursor: pointer;
-  color: #4a575e;
+  color: #515154;
   font-size: 1.4rem;
   line-height: 1;
   display: flex;
@@ -236,13 +214,13 @@ $category_tabs = [
   z-index: 10;
   transition: background 0.2s, color 0.2s;
 }
-.vc-modal-close:hover { background: #e74c3c; color: #fff; }
+.vc-modal-close:hover { background: #1d1d1f; color: #fff; }
 .vc-modal-image {
   width: 100%;
   height: 280px;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
-  background: linear-gradient(135deg, #eaf2f6, #cfe0e8);
+  background: #000;
   box-sizing: border-box;
   display: block;
   margin-top: -46px;
@@ -250,7 +228,7 @@ $category_tabs = [
 .vc-modal-image-placeholder {
   width: 100%;
   height: 220px;
-  background: linear-gradient(135deg, #eaf2f6, #cfe0e8);
+  background: #e3e3e6;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -258,11 +236,11 @@ $category_tabs = [
   margin-top: -46px;
 }
 .vc-modal-content { padding: 24px 28px 32px; }
-.vc-modal-content h2 { font-size: 1.7rem; color: #0a2a38; margin: 0 0 6px; }
+.vc-modal-content h2 { font-size: 1.7rem; color: #1d1d1f; margin: 0 0 6px; }
 .vc-modal-vaccine-badge {
   display: inline-block;
-  background: #eaf2f6;
-  color: #0b5c87;
+  background: #f5f5f7;
+  color: #515154;
   padding: 4px 14px;
   border-radius: 20px;
   font-size: 0.85rem;
@@ -276,55 +254,52 @@ $category_tabs = [
   margin-bottom: 20px;
 }
 .vc-modal-detail-item {
-  background: #f8fafc;
+  background: #f5f5f7;
   border-radius: 10px;
   padding: 12px 15px;
-  border-left: 4px solid #0b5c87;
 }
 .vc-modal-detail-item .d-label {
   font-size: 0.78rem;
-  color: #8a959a;
+  color: #6e6e73;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 4px;
 }
-.vc-modal-detail-item .d-value { font-size: 1rem; font-weight: 700; color: #0a2a38; }
+.vc-modal-detail-item .d-value { font-size: 1rem; font-weight: 700; color: #1d1d1f; }
 .vc-modal-price-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(135deg, #eaf3e4, #dcedd0);
+  background: #f5f5f7;
   border-radius: 12px;
   padding: 16px 20px;
   margin-bottom: 20px;
 }
-.vc-modal-price-row .mp-label { font-size: 0.95rem; color: #4a575e; }
-.vc-modal-price-row .mp-price { font-size: 2rem; font-weight: 800; color: #c9a24b; }
+.vc-modal-price-row .mp-label { font-size: 0.95rem; color: #515154; }
+.vc-modal-price-row .mp-price { font-size: 2rem; font-weight: 700; color: #1d1d1f; }
 .vc-modal-description {
-  color: #4a575e;
+  color: #515154;
   line-height: 1.7;
   font-size: 0.95rem;
-  border-top: 1px solid #e7e0d3;
+  border-top: 1px solid #e3e3e6;
   padding-top: 18px;
 }
 </style>
 
 <!-- ================= PAGE HEADER ================= -->
-<section class="page-header" style="background: linear-gradient(135deg, #f6f3ec 0%, #efe9db 100%); padding: 80px 0 60px; position: relative; overflow: hidden;">
-    <div style="position: absolute; top: -50%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(201, 162, 75, 0.12) 0%, transparent 70%); border-radius: 50%;"></div>
-    <div style="position: absolute; bottom: -30%; left: -5%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(11, 92, 135, 0.1) 0%, transparent 70%); border-radius: 50%;"></div>
+<section class="page-header" style="padding: 80px 0 60px;">
 
     <div class="container" style="position: relative; z-index: 1;">
         <div class="row">
             <div class="col-lg-10 mx-auto text-center">
                 <nav aria-label="breadcrumb" class="mb-4">
                     <ol class="breadcrumb justify-content-center" style="background: transparent;">
-                        <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>" style="color: #0b5c87; text-decoration: none;"><i class="bi bi-house-fill"></i> Home</a></li>
+                        <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>"><i class="bi bi-house-fill"></i> Home</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Pricing</li>
                     </ol>
                 </nav>
-                <h1 class="display-4 fw-bold mb-3" style="color: #0b5c87;">Vaccine Pricing &amp; Availability</h1>
-                <p class="lead" style="color: #4a575e;">Transparent pricing with no hidden charges. Get one total for the whole family, or browse every price below.</p>
+                <h1 class="display-4 fw-bold mb-3">Vaccine Pricing &amp; Availability</h1>
+                <p class="lead">Transparent pricing with no hidden charges. Get one total for the whole family, or browse every price below.</p>
             </div>
         </div>
     </div>
@@ -353,7 +328,7 @@ $category_tabs = [
   ] );
 
   if ( ! $brands ) {
-      echo '<p style="text-align:center;color:#8a959a;">No vaccine data found. Please add brands from the dashboard.</p>';
+      echo '<p style="text-align:center;color:#6e6e73;">No vaccine data found. Please add brands from the dashboard.</p>';
   } else {
       // Group brands by their parent vaccine's title so cards for the same
       // disease (e.g. two Hepatitis B doses) sit under one heading, same as
@@ -397,12 +372,12 @@ $category_tabs = [
   ?>
 
   <div class="vaccine-group" data-group="<?php echo esc_attr( sanitize_title( $group_label ) ); ?>">
-    <div class="vaccine-group-title">💉 <?php echo esc_html( $group_label ); ?></div>
+    <div class="vaccine-group-title"><?php echo esc_html( $group_label ); ?></div>
     <div class="vaccine-grid">
       <?php foreach ( $cards as $entry ) :
           $card         = $entry['post'];
           $cats         = $entry['categories'];
-          $thumb        = get_the_post_thumbnail_url( $card->ID, 'medium' );
+          $thumb        = get_the_post_thumbnail_url( $card->ID, 'medium_large' );
           $disease      = get_post_meta( $card->ID, 'disease', true );
           $manufacturer = get_post_meta( $card->ID, 'manufacturer_name', true );
           $price        = get_post_meta( $card->ID, 'price', true );
@@ -422,12 +397,10 @@ $category_tabs = [
            data-thumb="<?php echo esc_attr( $thumb ); ?>"
            data-content="<?php echo esc_attr( $full_content ); ?>"
       >
-        <span class="vc-availability <?php echo $avail_bool ? 'avail-yes' : 'avail-no'; ?>">
-          <?php echo $avail_bool ? '✓ Available' : '✗ Unavailable'; ?>
-        </span>
+        <span class="stock-label on-photo<?php echo $avail_bool ? '' : ' is-out'; ?>"><?php echo $avail_bool ? 'Available' : 'Unavailable'; ?></span>
 
         <?php if ( $thumb ) : ?>
-          <img class="vc-card-img" src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( $card->post_title ); ?>" onclick="vcOpenModal(this.closest('.vc-card'))">
+          <img class="vc-card-img <?php echo esc_attr( vaccinepk_photo_class( $card->ID ) ); ?>" loading="lazy" src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( $card->post_title ); ?>" onclick="vcOpenModal(this.closest('.vc-card'))">
         <?php else : ?>
           <div class="vc-card-img-placeholder" onclick="vcOpenModal(this.closest('.vc-card'))">💉</div>
         <?php endif; ?>
@@ -514,13 +487,13 @@ function vcOpenModal(el) {
   }
 
   var availHtml = avail === 'yes'
-    ? '<span style="color:#5a9c34;font-weight:700;">✓ Available</span>'
-    : '<span style="color:#c0392b;font-weight:700;">✗ Not Available</span>';
+    ? '<span class="stock-label">Available</span>'
+    : '<span class="stock-label is-out">Unavailable</span>';
 
   document.getElementById('vcModalDetails').innerHTML =
     '<div class="vc-modal-detail-item"><div class="d-label">Disease</div><div class="d-value">' + (disease||'—') + '</div></div>' +
     '<div class="vc-modal-detail-item"><div class="d-label">Manufacturer</div><div class="d-value">' + (manufacturer||'—') + '</div></div>' +
-    '<div class="vc-modal-detail-item" style="border-left-color:#6bb63f"><div class="d-label">Availability</div><div class="d-value">' + availHtml + '</div></div>' +
+    '<div class="vc-modal-detail-item"><div class="d-label">Availability</div><div class="d-value">' + availHtml + '</div></div>' +
     '<div class="vc-modal-detail-item"><div class="d-label">Vaccine</div><div class="d-value">' + vaccine + '</div></div>';
 
   var priceNum = parseFloat(price);

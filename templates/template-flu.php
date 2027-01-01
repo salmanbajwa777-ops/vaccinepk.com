@@ -48,40 +48,32 @@ $cities = get_posts( [ 'post_type' => 'city', 'post_status' => 'publish', 'posts
 
 <style>
 .flu-hero {
-    background: linear-gradient(160deg, var(--color-navy) 0%, #0e3446 55%, var(--color-navy) 100%);
-    padding: 60px 0 50px; position: relative; overflow: hidden; color: #fff;
+    padding: 60px 0 50px;
 }
-.flu-hero::before {
-    content: ""; position: absolute; top: -50%; right: -10%; width: 500px; height: 500px;
-    background: radial-gradient(circle, rgba(201,162,75,0.14) 0%, transparent 70%); border-radius: 50%;
-}
-.flu-hero h1 { font-family: var(--font-display); font-size: 2.3rem; font-weight: 700; color: var(--color-ivory); margin-bottom: 10px; position: relative; z-index: 1; }
-.flu-hero .lead { color: var(--color-sub-on-blue); font-size: 16px; max-width: 55ch; position: relative; z-index: 1; margin-bottom: 20px; }
-.flu-hero-badges { display: flex; gap: 8px; flex-wrap: wrap; position: relative; z-index: 1; }
-.flu-hero-badge { font-size: 12px; font-weight: 700; padding: 5px 13px; border-radius: 100px; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+.flu-hero h1 { font-family: var(--font-display); font-size: 2.3rem; margin-bottom: 14px; }
+.flu-hero .lead { font-size: 16px; max-width: 55ch; margin-bottom: 20px; }
+.flu-hero-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.flu-hero-badge { font-size: 12px; font-weight: 600; padding: 5px 13px; border-radius: 100px; background: #fff; color: var(--color-ink-strong); border: 1px solid #d2d2d7; }
 
 .flu-section { padding: 32px 0; }
-.flu-section-label { font-size: 15px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; color: var(--color-blue); margin-bottom: 6px; }
+.flu-section-label { font-size: 15px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--color-label-muted); margin-bottom: 6px; }
 .flu-section h2 { font-family: var(--font-display); font-size: 1.55rem; color: var(--color-ink-strong); margin-bottom: 6px; }
 .flu-section > p { color: var(--color-ink); font-size: 14.5px; margin: 0 0 26px; max-width: 62ch; }
 
 .flu-brand-list { display: flex; flex-direction: column; gap: 10px; }
 .flu-brand-row {
     display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px;
-    background: #fff; border: 2px solid var(--color-sand); border-radius: 12px; padding: 13px 16px;
+    background: #fff; border: 1px solid #c7c7cc; border-radius: 12px; padding: 13px 16px;
     cursor: pointer; transition: border-color .15s, background .15s;
 }
-.flu-brand-row.is-selected { border-color: var(--color-blue); background: var(--color-blue-tint); }
+.flu-brand-row.is-selected { border-color: var(--color-ink-strong); background: var(--color-ivory); box-shadow: inset 0 0 0 1px var(--color-ink-strong); }
 .flu-brand-row.is-unavailable { opacity: .55; cursor: not-allowed; }
 .flu-brand-row-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .flu-brand-row-name { font-weight: 700; font-size: 14.5px; color: var(--color-ink-strong); }
 .flu-brand-row-meta { font-size: 12px; color: var(--color-label-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .flu-brand-row-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
-.flu-brand-row-price { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--color-gold); }
+.flu-brand-row-price { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--color-ink-strong); }
 .flu-brand-row-price .cur { font-size: .68rem; font-weight: 600; color: var(--color-ink); }
-.flu-brand-avail { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 9px; border-radius: 100px; }
-.avail-yes { background: var(--color-green-tint); color: #3f6b26; }
-.avail-no { background: #fde8e8; color: #c0392b; }
 .flu-empty-brands { background: var(--color-blue-tint); border-radius: 16px; padding: 30px; text-align: center; color: var(--color-ink); }
 
 .flu-field-group { margin-bottom: 24px; }
@@ -90,40 +82,40 @@ $cities = get_posts( [ 'post_type' => 'city', 'post_status' => 'publish', 'posts
 .flu-field-hint { font-weight: 400; color: var(--color-label-muted); font-size: 12.5px; }
 
 .flu-stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--color-sand); border-radius: 10px; overflow: hidden; }
-.flu-stepper button { width: 42px; height: 42px; border: none; background: var(--color-blue-tint); color: var(--color-navy); font-size: 19px; font-weight: 700; cursor: pointer; }
+.flu-stepper button { width: 42px; height: 42px; border: none; background: var(--color-blue-tint); color: var(--color-ink-strong); font-size: 19px; font-weight: 700; cursor: pointer; }
 .flu-stepper button:hover { background: var(--color-sand); }
 .flu-stepper input { width: 60px; text-align: center; border: none; font-size: 16px; font-weight: 700; color: var(--color-ink-strong); background: #fff; height: 42px; }
 
-.flu-total-bar { background: var(--color-ivory); border: 1px solid var(--color-sand); border-radius: 14px; padding: 20px 22px; margin: 20px 0 26px; }
-.flu-total-bar-row { display: flex; justify-content: space-between; font-size: 14px; padding: 8px 0; border-bottom: 1px dashed var(--color-sand); color: var(--color-ink); }
+.flu-total-bar { background: var(--color-ivory); border-radius: 14px; padding: 20px 22px; margin: 20px 0 26px; }
+.flu-total-bar-row { display: flex; justify-content: space-between; font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--color-sand); color: var(--color-ink); }
 .flu-total-bar-row .v { font-weight: 700; color: var(--color-ink-strong); }
 .flu-total-bar-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; padding-top: 12px; border-top: 2px solid var(--color-sand); }
 .flu-total-bar-total .label { font-size: 12.5px; color: var(--color-ink); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
-.flu-total-bar-total .amount { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--color-gold); display: inline-block; }
+.flu-total-bar-total .amount { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--color-ink-strong); display: inline-block; }
 .flu-total-bar-total .amount.flu-pulse { animation: fluTotalPulse .4s ease-out; }
 @keyframes fluTotalPulse {
-    0% { transform: scale(1.12); color: var(--color-green); }
-    100% { transform: scale(1); color: var(--color-gold); }
+    0% { transform: scale(1.12); }
+    100% { transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
     .flu-total-bar-total .amount.flu-pulse { animation: none; }
 }
 
-.flu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 14.5px; padding: 13px 24px; border-radius: 100px; text-decoration: none; white-space: nowrap; border: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
-.flu-btn-gold { background: var(--color-gold); color: var(--color-navy); }
-.flu-btn-gold:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(201,162,75,.35); color: var(--color-navy); }
+.flu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 14.5px; padding: 13px 24px; border-radius: 100px; text-decoration: none; white-space: nowrap; border: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.flu-btn-book { background: var(--color-blue); color: #fff; }
+.flu-btn-book:hover { background: #005a8c; color: #fff; }
 .flu-fine-print { font-size: 11.5px; color: var(--color-label-muted); text-align: center; margin-top: 10px; }
 
 .flu-booking-form { padding-top: 4px; }
 .flu-bf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 22px; }
 @media (max-width: 768px) { .flu-bf-grid { grid-template-columns: 1fr; } }
-.flu-bf-input { width: 100%; padding: 12px 14px; border: 2px solid var(--color-sand); border-radius: 8px; font-size: 14.5px; color: var(--color-ink-strong); background: #fff; }
-.flu-bf-input:focus-visible { outline: none; border-color: var(--color-blue); box-shadow: 0 0 0 3px rgba(11,92,135,.1); }
+.flu-bf-input { width: 100%; padding: 12px 14px; border: 1px solid #c7c7cc; border-radius: 10px; font-size: 14.5px; color: var(--color-ink-strong); background: #fff; }
+.flu-bf-input:focus-visible { outline: none; border-color: var(--color-blue); box-shadow: 0 0 0 3px rgba(0,108,168,.1); }
 .flu-bf-checkbox { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--color-ink); margin-bottom: 22px; }
 .flu-bf-checkbox input { margin-top: 3px; }
 .flu-location-toggle { display: flex; gap: 10px; }
-.flu-loc-opt { flex: 1; padding: 12px 16px; border: 2px solid var(--color-sand); border-radius: 8px; background: #fff; color: var(--color-ink-strong); font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; }
-.flu-loc-opt.is-selected { border-color: var(--color-blue); background: var(--color-blue-tint); }
+.flu-loc-opt { flex: 1; padding: 12px 16px; border: 1px solid #c7c7cc; border-radius: 10px; background: #fff; color: var(--color-ink-strong); font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; }
+.flu-loc-opt.is-selected { border-color: var(--color-ink-strong); background: var(--color-ink-strong); color: #fff; }
 
 .flu-form-msg { padding: 14px 18px; border-radius: 10px; font-size: 14px; margin-top: 16px; display: none; }
 .flu-form-msg.is-success { display: block; background: var(--color-green-tint); color: #3f6b26; }
@@ -136,11 +128,15 @@ $cities = get_posts( [ 'post_type' => 'city', 'post_status' => 'publish', 'posts
 .flu-faq-item[open] summary::after { content: "\2212"; }
 .flu-faq-item p { padding: 0 20px 18px; margin: 0; color: var(--color-ink); font-size: 14px; max-width: 68ch; }
 
-.flu-sticky-cta { display: none; position: sticky; bottom: 0; z-index: 20; background: var(--color-navy); padding: 14px 18px; box-shadow: 0 -8px 24px rgba(0,0,0,.2); }
+.flu-sticky-cta { display: none; position: sticky; bottom: 0; z-index: 20; background: #fff; border-top: 1px solid #d2d2d7; padding: 14px 18px; }
 .flu-sticky-cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 1100px; margin: 0 auto; }
-.flu-sticky-cta .amount { font-family: var(--font-display); font-weight: 800; font-size: 19px; color: #fff; }
-.flu-sticky-cta .amount-label { font-size: 11px; color: var(--color-sub-on-blue); }
-@media (max-width: 860px) { .flu-sticky-cta { display: block; } }
+.flu-sticky-cta .amount { font-family: var(--font-display); font-weight: 700; font-size: 19px; color: var(--color-ink-strong); }
+.flu-sticky-cta .amount-label { font-size: 12px; color: var(--color-ink); }
+@media (max-width: 860px) {
+    .flu-sticky-cta { display: block; }
+    /* they sit on top of the bar's Book Now button */
+    .floating-whatsapp, #backToTop { display: none !important; }
+}
 
 /* ===== Small phones (mid-range Samsung etc., ~360-412px) =====
    The breakpoints above only reflow columns; below this width the
@@ -191,14 +187,14 @@ $cities = get_posts( [ 'post_type' => 'city', 'post_status' => 'publish', 'posts
 }
 
 /* ===== Unified single-flow layout (no more anchor-jump steps) ===== */
-.flu-flow-card { background: #fff; border-radius: 20px; box-shadow: var(--shadow-md); overflow: hidden; }
+.flu-flow-card { background: #fff; border: 1px solid var(--color-sand); border-radius: 20px; overflow: hidden; }
 .flu-flow-section { padding: 30px; border-bottom: 1px solid var(--color-sand); }
 .flu-flow-section:last-child { border-bottom: none; }
 .flu-flow-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
 .flu-flow-num {
-    width: 28px; height: 28px; border-radius: 50%; background: var(--color-blue-tint); color: var(--color-blue);
+    width: 28px; height: 28px; border-radius: 50%; background: var(--color-ink-strong); color: #fff;
     display: flex; align-items: center; justify-content: center; font-family: var(--font-display);
-    font-weight: 800; font-size: 13px; flex-shrink: 0;
+    font-weight: 700; font-size: 13px; flex-shrink: 0;
 }
 .flu-flow-kicker h2 { font-family: var(--font-display); font-size: 1.25rem; color: var(--color-ink-strong); margin: 0; }
 .flu-flow-sub { color: var(--color-ink); font-size: 13.5px; margin: 6px 0 18px; max-width: 62ch; }
@@ -210,12 +206,12 @@ $cities = get_posts( [ 'post_type' => 'city', 'post_status' => 'publish', 'posts
 </style>
 
 <!-- ================= HERO ================= -->
-<section class="flu-hero">
+<section class="flu-hero page-top">
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb" style="background:transparent;">
-                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>" style="color:var(--color-sub-on-blue);text-decoration:none;">Home</a></li>
-                <li class="breadcrumb-item active" aria-current="page" style="color:#fff;">Flu Vaccine</li>
+                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Flu Vaccine</li>
             </ol>
         </nav>
         <h1>Flu Vaccine Booking &amp; Pricing</h1>
@@ -265,7 +261,7 @@ $cities = get_posts( [ 'post_type' => 'city', 'post_status' => 'publish', 'posts
                     <?php else : ?>
                         <span class="flu-brand-row-price" style="font-size:.85rem;">Contact Us</span>
                     <?php endif; ?>
-                    <span class="flu-brand-avail <?php echo $avail_bool ? 'avail-yes' : 'avail-no'; ?>"><?php echo $avail_bool ? 'Available' : 'Sold out'; ?></span>
+                    <span class="stock-label<?php echo $avail_bool ? '' : ' is-out'; ?>"><?php echo $avail_bool ? 'Available' : 'Sold out'; ?></span>
                 </div>
             </div>
             <?php endforeach; ?>
@@ -351,7 +347,7 @@ $cities = get_posts( [ 'post_type' => 'city', 'post_status' => 'publish', 'posts
                     <span>I agree to the <a href="<?php echo esc_url( home_url( '/terms' ) ); ?>">terms &amp; conditions</a> and <a href="<?php echo esc_url( home_url( '/privacy' ) ); ?>">privacy policy</a>*</span>
                 </label>
 
-                <button type="submit" class="flu-btn flu-btn-gold" style="width:100%;padding:16px;font-size:16px;" id="fluSubmitBtn">
+                <button type="submit" class="flu-btn flu-btn-book" style="width:100%;padding:16px;font-size:16px;" id="fluSubmitBtn">
                     Confirm Booking — <span id="fluSubmitTotal">PKR 0</span> <i class="bi bi-arrow-right-circle-fill"></i>
                 </button>
                 <div class="flu-form-msg" id="fluFormMsg"></div>
@@ -394,7 +390,7 @@ $cities = get_posts( [ 'post_type' => 'city', 'post_status' => 'publish', 'posts
             <div class="amount-label">Estimated total</div>
             <div class="amount" id="fluStickyTotal">PKR 0</div>
         </div>
-        <a href="#your-details" class="flu-btn flu-btn-gold">Book Now</a>
+        <a href="#your-details" class="flu-btn flu-btn-book">Book Now</a>
     </div>
 </div>
 

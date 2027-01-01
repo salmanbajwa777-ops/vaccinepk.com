@@ -20,42 +20,34 @@ $related_vaccines = get_posts( [
 
 <style>
 .disease-hero {
-    background: var(--color-navy);
-    color: white; padding: 60px 0; margin-bottom: 50px;
-}
-.disease-hero h1 { color: var(--color-ivory); }
-.disease-hero h1 i { color: var(--color-gold); }
-.disease-hero .accent-bar {
-    width: 56px; height: 4px; background: var(--color-gold);
-    border-radius: 2px; margin: 0 0 16px;
+    padding: 60px 0; margin-bottom: 50px;
 }
 .disease-detail-card {
-    background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(10,42,56,0.08);
+    background: white; border: 1px solid var(--color-sand); border-radius: 18px;
     padding: 40px; margin-bottom: 30px;
 }
-.disease-detail-card h2 { color: var(--color-blue); font-weight: 700; margin-bottom: 16px; }
+.disease-detail-card h2 { color: var(--color-ink-strong); font-weight: 700; margin-bottom: 16px; }
 .disease-detail-card p { line-height: 1.8; color: var(--color-ink); white-space: pre-line; }
 .vaccine-chip-link {
     display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
-    border-radius: 50px; background: var(--color-blue-tint); border: 1.5px solid var(--color-blue);
+    border-radius: 50px; background: transparent; border: 1px solid var(--color-blue);
     color: var(--color-blue); font-weight: 600; text-decoration: none; margin: 0 8px 8px 0;
 }
-.vaccine-chip-link:hover { background: var(--color-blue); color: white; }
-.disease-detail-card :where(h2,h3,h4) { color: var(--color-blue); font-weight: 700; }
+.vaccine-chip-link:hover { background: var(--color-ivory); }
+.disease-detail-card :where(h2,h3,h4) { color: var(--color-ink-strong); font-weight: 700; }
 .disease-detail-card p { margin-bottom: 1em; }
-.disease-byline { color: rgba(255,255,255,0.85); font-size: 0.95rem; margin-top: 10px; }
+.disease-byline { font-size: 0.95rem; margin-top: 10px; }
 </style>
 
-<section class="disease-hero">
+<section class="disease-hero page-top">
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb" style="background: transparent;">
-                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>" style="color:rgba(255,255,255,0.8);text-decoration:none;">Home</a></li>
-                <li class="breadcrumb-item"><a href="<?php echo home_url('/diseases'); ?>" style="color:rgba(255,255,255,0.8);text-decoration:none;">Diseases</a></li>
-                <li class="breadcrumb-item active" aria-current="page" style="color:white;"><?php the_title(); ?></li>
+                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>">Home</a></li>
+                <li class="breadcrumb-item"><a href="<?php echo home_url('/diseases'); ?>">Diseases</a></li>
+                <li class="breadcrumb-item active" aria-current="page"><?php the_title(); ?></li>
             </ol>
         </nav>
-        <div class="accent-bar"></div>
         <h1 class="display-4 fw-bold mb-2"><i class="bi bi-virus2 me-3"></i><?php the_title(); ?></h1>
         <p class="lead mb-0">Vaccination guidance and disease information.</p>
         <?php $disease_byline = vaccination_centre_byline(); ?>

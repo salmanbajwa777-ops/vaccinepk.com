@@ -172,6 +172,7 @@
         var n = S.step === 2 ? left() : 0, d = S.step === 3 ? due(result()).length : 0, nx = $('vkNext');
         $('vkBack').hidden = S.step === 1;
         nx.disabled = S.step === 1 ? !S.dob || tooOld() || S.girl === null : n > 0;
+        nx.classList.toggle('book', S.step === 3 && d > 0); // gold means booking
         nx.textContent = S.step === 1 ? 'Start' : S.step === 2 ? (n ? pl(n, 'answer') + ' left' : 'See the result') : d ? 'Book ' + (d === 1 ? 'this vaccine' : 'these ' + Math.min(d, MAX_BOOK) + ' vaccines') : 'Start again';
         var el = id && $(id);
         if (!el && id && S.cal) el = box.querySelector('.vk-cal .on:not(:disabled)') || box.querySelector('.vk-g button:not(:disabled)');

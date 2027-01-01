@@ -71,20 +71,20 @@ $hero_sub   = $view === 'invoice' ? 'Invoice' : ($view === 'vaccination' ? 'Pati
 ?>
 
 <style>
-.vc-vhero { background: linear-gradient(rgba(11,31,42,.86), rgba(11,31,42,.86)), #24485a; color: #fff; text-align: center; padding: 64px 16px 56px; }
-.vc-vhero h1 { margin: 0; font-size: clamp(40px, 8vw, 80px); letter-spacing: .02em; color: #fff; }
-.vc-vhero p { margin: 10px 0 0; color: #3d8fb0; font-weight: 700; font-size: clamp(18px, 3vw, 30px); }
+.vc-vhero { background: var(--color-ivory); text-align: center; padding: 64px 16px 56px; }
+.vc-vhero h1 { margin: 0; font-size: clamp(40px, 8vw, 80px); letter-spacing: .02em; color: var(--color-ink-strong); font-weight: 600; }
+.vc-vhero p { margin: 10px 0 0; color: var(--color-ink); font-weight: 700; font-size: clamp(18px, 3vw, 30px); }
 .vc-vwrap { max-width: 900px; margin: 48px auto; padding: 0 16px; font-family: inherit; color: #111827; }
 .vc-vbar { border: 1px solid #e5e7eb; background: #fafafa; border-radius: 6px 6px 0 0; padding: 18px 20px; }
 .vc-vbar.solo { border-radius: 6px; }
 .vc-vbar p { margin: 0 0 12px; color: #374151; }
 .vc-vform { display: flex; gap: 10px; flex-wrap: wrap; margin: 0; }
 .vc-vinput { flex: 1; min-width: 200px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; background: #fff; }
-.vc-vbtn { padding: 12px 22px; border: 0; border-radius: 8px; background: #3d8fb0; color: #fff; font-weight: 700; font-size: 16px; cursor: pointer; }
+.vc-vbtn { padding: 12px 22px; border: 0; border-radius: 999px; background: #1d1d1f; color: #fff; font-weight: 700; font-size: 16px; cursor: pointer; }
 .vc-vchoices { display: flex; gap: 12px; flex-wrap: wrap; }
-.vc-vchoice { flex: 1; min-width: 200px; padding: 22px 16px; text-align: center; text-decoration: none; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #0b4f6c; font-weight: 700; }
+.vc-vchoice { flex: 1; min-width: 200px; padding: 22px 16px; text-align: center; text-decoration: none; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #1d1d1f; font-weight: 700; }
 .vc-vback { margin: 0 0 10px; font-size: 14px; }
-.vc-vback a { color: #3d8fb0; text-decoration: none; }
+.vc-vback a { color: #006ca8; text-decoration: none; }
 .vc-verr { border: 1px solid #e5e7eb; border-top: 0; padding: 20px; color: #7f1d1d; background: #fef2f2; border-radius: 0 0 6px 6px; }
 table.vc-rec { width: 100%; border-collapse: collapse; border: 1px solid #e5e7eb; border-top: 0; }
 .vc-rec > tbody > tr > th, .vc-rec > tbody > tr > td { padding: 14px; border-top: 1px solid #e5e7eb; text-align: left; vertical-align: top; font-size: 15px; background: transparent; }
@@ -96,11 +96,11 @@ table.vc-rec { width: 100%; border-collapse: collapse; border: 1px solid #e5e7eb
 table.vc-vt { border-collapse: collapse; width: 100%; min-width: 640px; }
 .vc-vt th, .vc-vt td { border: 1px solid #d1d5db; padding: 10px 12px; font-size: 14px; background: #fff; text-align: left; }
 .vc-r { text-align: right !important; }
-.vc-vt tfoot td { font-weight: 700; background: #f3f8fb; }
-.vc-vpdf { display: inline-block; margin: 14px 0 0; padding: 11px 18px; border-radius: 8px; border: 1px solid #3d8fb0; color: #3d8fb0; font-weight: 700; text-decoration: none; }
+.vc-vt tfoot td { font-weight: 700; background: #f5f5f7; }
+.vc-vpdf { display: inline-block; margin: 14px 0 0; padding: 11px 18px; border-radius: 8px; border: 1px solid #006ca8; color: #006ca8; font-weight: 700; text-decoration: none; }
 .vc-vvoid { margin: 0; padding: 12px 14px; background: #fff1f1; border: 1px solid #f8b4b4; border-top: 0; font-size: 14px; color: #7f1d1d; }
 .vc-vfoot { color: #6b7280; font-size: 14px; margin: 12px 0; }
-.vc-vfoot a { color: #3d8fb0; }
+.vc-vfoot a { color: #006ca8; }
 .vc-vresult { margin-top: 18px; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; }
 .vc-vresult iframe { width: 100%; height: 860px; border: 0; }
 
@@ -120,13 +120,13 @@ table.vc-vt { border-collapse: collapse; width: 100%; min-width: 640px; }
     .vc-vt tr { border: 1px solid #d1d5db; border-radius: 8px; margin-bottom: 10px; overflow: hidden; background: #fff; }
     .vc-vt td { border: 0; border-top: 1px solid #f0f0f0; padding: 8px 12px; display: flex; justify-content: space-between; gap: 12px; text-align: right; }
     .vc-vt td::before { content: attr(data-label); color: #6b7280; text-align: left; flex: 0 0 40%; }
-    .vc-vt td:first-child { border-top: 0; background: #f3f8fb; font-weight: 700; text-align: left; }
+    .vc-vt td:first-child { border-top: 0; background: #f5f5f7; font-weight: 700; text-align: left; }
     .vc-vt td:first-child::before { display: none; }
     .vc-vt tfoot, .vc-vt tfoot tr { display: block; }
     .vc-vt tfoot tr { display: flex; justify-content: space-between; border: 0; padding: 8px 12px; background: transparent; }
     .vc-vt tfoot td { display: block; width: auto; border: 0; padding: 0; background: transparent; }
     .vc-vpdf { display: block; text-align: center; }
-    .vc-vt td.vc-given { font-weight: 700; color: #0b4f6c; }
+    .vc-vt td.vc-given { font-weight: 700; color: #1d1d1f; }
 }
 </style>
 

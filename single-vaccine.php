@@ -56,88 +56,89 @@ foreach ( $linked_brands as $b ) {
 
 <style>
 .vd-hero {
-    background: var(--color-navy, #0a2a38);
-    color: #fff;
+    background: var(--color-ivory, #f5f5f7);
     padding: 50px 0 44px;
 }
 .vd-hero .breadcrumb { background: transparent; padding: 0 0 20px; margin: 0; }
-.vd-hero .breadcrumb-item a { color: var(--color-sub-on-blue, #b9d2de); text-decoration: none; }
-.vd-hero .breadcrumb-item.active { color: #fff; }
-.vd-hero h1 { font-family: var(--font-display, "Saira", system-ui, sans-serif); font-size: 2.1rem; font-weight: 700; color: #fff; margin: 0 0 8px; }
-.vd-hero p { margin: 0; color: var(--color-sub-on-blue, #b9d2de); max-width: 60ch; font-size: 15px; }
+.vd-hero .breadcrumb-item a { color: var(--color-label-muted, #6e6e73); text-decoration: none; }
+.vd-hero .breadcrumb-item.active { color: var(--color-ink-strong, #1d1d1f); }
+.vd-hero h1 { font-family: var(--font-display, "Saira", system-ui, sans-serif); font-size: 2.8rem; font-weight: 600; color: var(--color-ink-strong, #1d1d1f); margin: 0; }
+.vd-hero h1::after { content: ""; display: block; width: 44px; height: 1px; background: var(--color-gold-line, #b8902f); margin: 16px 0 14px; }
+.vd-hero p { margin: 0; color: var(--color-ink, #515154); max-width: 60ch; font-size: 15px; }
 .vd-hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .vd-hero-badge {
-    font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 100px;
-    background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.18);
+    font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 100px;
+    background: #fff; color: var(--color-ink-strong, #1d1d1f); border: 1px solid #d2d2d7;
 }
 
 .vd-section-label {
     font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--color-blue, #0b5c87); margin-bottom: 8px;
+    color: var(--color-label-muted, #6e6e73); margin-bottom: 8px;
 }
-.vd-section-head h2 { font-family: var(--font-display, "Saira", system-ui, sans-serif); font-size: 1.5rem; margin: 0 0 6px; color: var(--color-ink-strong, #16232b); }
-.vd-section-head p { margin: 0 0 26px; color: var(--color-ink, #4a575e); font-size: 14.5px; }
+.vd-section-head h2 { font-family: var(--font-display, "Saira", system-ui, sans-serif); font-size: 1.5rem; margin: 0 0 6px; color: var(--color-ink-strong, #1d1d1f); }
+.vd-section-head p { margin: 0 0 26px; color: var(--color-ink, #515154); font-size: 14.5px; }
 
 .vd-brand-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 56px; }
 @media (max-width: 700px) { .vd-brand-grid { grid-template-columns: 1fr; } }
 
 .vd-brand-card {
-    background: #fff; border: 1px solid var(--color-sand, #e7e0d3); border-radius: 16px;
-    overflow: hidden; display: flex; box-shadow: 0 6px 16px -10px rgba(10,42,56,0.35);
+    background: var(--color-ivory, #f5f5f7); border-radius: 20px; overflow: hidden; display: flex;
 }
 .vd-brand-img {
-    width: 160px; flex-shrink: 0; background: linear-gradient(135deg, var(--color-blue-tint, #eaf2f6), #cfe0e8);
-    display: flex; align-items: center; justify-content: center; padding: 12px;
+    width: 160px; flex-shrink: 0; background: #000;
+    display: flex; align-items: center; justify-content: center;
 }
-.vd-brand-img img { width: 100%; height: 100%; object-fit: contain; max-height: 130px; }
-.vd-brand-img i { font-size: 2rem; color: var(--color-blue, #0b5c87); }
+.vd-brand-img img { width: 100%; height: 100%; object-fit: cover; }
+.vd-brand-img i { font-size: 2rem; color: #f5f5f7; }
 .vd-brand-info { flex: 1; padding: 18px 20px; display: flex; flex-direction: column; min-width: 0; }
-.vd-brand-info h3 { font-size: 1.05rem; margin: 0 0 4px; color: var(--color-ink-strong, #16232b); }
-.vd-brand-meta { font-size: 12.5px; color: var(--color-label-muted, #8a959a); margin-bottom: 10px; }
+.vd-brand-info h3 { font-size: 1.05rem; margin: 0 0 4px; color: var(--color-ink-strong, #1d1d1f); }
+.vd-brand-meta { font-size: 12.5px; color: var(--color-ink, #515154); margin-bottom: 10px; }
 .vd-brand-bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.vd-brand-price { font-size: 1.2rem; font-weight: 800; color: var(--color-gold, #c9a24b); font-family: var(--font-display, "Saira", system-ui, sans-serif); }
-.vd-brand-price .cur { font-size: 0.7rem; font-weight: 600; color: var(--color-ink, #4a575e); }
-.vd-avail { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 100px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-.vd-avail.yes { background: var(--color-green-tint, #eaf3e4); color: #4a7d2e; }
-.vd-avail.no { background: #fde8e8; color: #c0392b; }
-.vd-brand-card.is-unavailable { opacity: 0.72; }
-.vd-brand-card.is-unavailable .vd-brand-img img { filter: grayscale(1); }
+.vd-brand-price { font-size: 1.35rem; font-weight: 700; color: var(--color-ink-strong, #1d1d1f); font-family: var(--font-display, "Saira", system-ui, sans-serif); }
+.vd-brand-price .cur { font-size: 0.7rem; font-weight: 600; color: var(--color-ink, #515154); }
+.vd-brand-bottom .vd-btn { min-height: 48px; padding: 10px 26px; justify-content: center; }
+/* phones: Book gets its own row, clear of the floating WhatsApp button */
+@media (max-width: 700px) { .vd-brand-bottom .vd-btn { flex: 1 0 100%; margin-top: 6px; } }
+.vd-brand-card.is-unavailable .vd-brand-img img { filter: grayscale(1) brightness(0.6); }
+.vd-brand-card.is-unavailable h3, .vd-brand-card.is-unavailable .vd-brand-price, .vd-brand-card.is-unavailable .stock-label { color: var(--color-label-muted, #6e6e73); }
 
 .vd-content {
-    background: #fff; border: 1px solid var(--color-sand, #e7e0d3); border-radius: 16px;
-    padding: 36px 40px; box-shadow: 0 6px 16px -10px rgba(10,42,56,0.35); margin-bottom: 40px;
+    padding: 36px 0; margin-bottom: 40px;
 }
-.vd-content h2 { font-family: var(--font-display, "Saira", system-ui, sans-serif); font-size: 1.4rem; margin: 0 0 22px; color: var(--color-ink-strong, #16232b); }
-.vd-content-body { max-width: 68ch; line-height: 1.8; color: var(--color-ink, #4a575e); }
-.vd-content-body h2, .vd-content-body h3 { color: var(--color-blue, #0b5c87); margin-top: 26px; margin-bottom: 12px; }
+.vd-content h2 { font-family: var(--font-display, "Saira", system-ui, sans-serif); font-size: 1.4rem; margin: 0 0 22px; color: var(--color-ink-strong, #1d1d1f); }
+.vd-content-body { max-width: 68ch; line-height: 1.8; color: var(--color-ink, #515154); }
+.vd-content-body a { color: var(--color-blue, #006ca8); }
+.vd-content-body h2, .vd-content-body h3 { color: var(--color-ink-strong, #1d1d1f); margin-top: 26px; margin-bottom: 12px; }
 .vd-content-body p { margin: 0 0 14px; font-size: 15px; }
 .vd-content-body ul, .vd-content-body ol { margin: 0 0 14px; padding-left: 20px; }
 .vd-content-body li { margin-bottom: 6px; font-size: 15px; }
 
 .vd-cta {
-    background: var(--color-navy, #0a2a38); border-radius: 18px; padding: 32px 36px;
+    background: var(--color-ivory, #f5f5f7); border-radius: 18px; padding: 32px 36px;
     display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
     margin-bottom: 40px;
 }
-.vd-cta-text h3 { font-family: var(--font-display, "Saira", system-ui, sans-serif); color: #fff; font-size: 1.2rem; margin: 0 0 4px; }
-.vd-cta-text p { color: var(--color-sub-on-blue, #b9d2de); margin: 0; font-size: 13.5px; }
+.vd-cta-text h3 { font-family: var(--font-display, "Saira", system-ui, sans-serif); color: var(--color-ink-strong, #1d1d1f); font-size: 1.2rem; margin: 0 0 4px; }
+.vd-cta-text p { color: var(--color-ink, #515154); margin: 0; font-size: 13.5px; }
 .vd-cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .vd-btn {
-    display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px;
+    display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px;
     padding: 12px 22px; border-radius: 100px; text-decoration: none; white-space: nowrap; border: none; cursor: pointer;
 }
-.vd-btn-gold { background: var(--color-gold, #c9a24b); color: var(--color-navy, #0a2a38); }
-.vd-btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.35); }
+.vd-btn-book { background: var(--color-blue, #006ca8); color: #fff; }
+.vd-btn-book:hover { background: #005a8c; color: #fff; }
+.vd-btn-outline { background: transparent; color: var(--color-ink-strong, #1d1d1f); border: 1px solid #86868b; }
 
 .vd-empty-brands {
-    background: var(--color-blue-tint, #eaf2f6); border-radius: 16px; padding: 30px; text-align: center;
-    color: var(--color-ink, #4a575e); margin-bottom: 40px;
+    background: var(--color-blue-tint, #f5f5f7); border-radius: 16px; padding: 30px; text-align: center;
+    color: var(--color-ink, #515154); margin-bottom: 40px;
 }
 
 @media (max-width: 560px) {
     .vd-brand-card { flex-direction: column; }
-    .vd-brand-img { width: 100%; height: 140px; }
-    .vd-content { padding: 26px 22px; }
+    .vd-brand-img { width: 100%; height: 190px; }
+    .vd-hero h1 { font-size: 2.2rem; }
+    .vd-content { padding: 26px 0; }
     .vd-cta { flex-direction: column; align-items: flex-start; }
 }
 </style>
@@ -180,7 +181,7 @@ foreach ( $linked_brands as $b ) {
     <?php if ( $linked_brands ) : ?>
     <div class="vd-brand-grid">
         <?php foreach ( $linked_brands as $brand ) :
-            $thumb        = get_the_post_thumbnail_url( $brand->ID, 'medium' );
+            $thumb        = get_the_post_thumbnail_url( $brand->ID, 'medium_large' );
             $manufacturer = get_post_meta( $brand->ID, 'manufacturer_name', true );
             $price        = get_post_meta( $brand->ID, 'price', true );
             $avail        = get_post_meta( $brand->ID, 'availability', true );
@@ -189,7 +190,7 @@ foreach ( $linked_brands as $b ) {
         <div class="vd-brand-card<?php echo $avail_bool ? '' : ' is-unavailable'; ?>">
             <div class="vd-brand-img">
                 <?php if ( $thumb ) : ?>
-                    <img src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( $brand->post_title ); ?>">
+                    <img src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( $brand->post_title ); ?>" class="<?php echo esc_attr( vaccinepk_photo_class( $brand->ID ) ); ?>" loading="lazy">
                 <?php else : ?>
                     <i class="bi bi-shield-fill-check"></i>
                 <?php endif; ?>
@@ -203,9 +204,10 @@ foreach ( $linked_brands as $b ) {
                     <?php else : ?>
                         <div class="vd-brand-price" style="font-size:0.95rem;">Contact Us</div>
                     <?php endif; ?>
-                    <span class="vd-avail <?php echo $avail_bool ? 'yes' : 'no'; ?>">
-                        <?php echo $avail_bool ? '✓ Available' : '✗ Unavailable'; ?>
-                    </span>
+                    <span class="stock-label<?php echo $avail_bool ? '' : ' is-out'; ?>"><?php echo $avail_bool ? 'Available' : 'Unavailable'; ?></span>
+                    <?php if ( $avail_bool ) : ?>
+                        <a href="<?php echo esc_url( vaccinepk_book_url( get_the_ID(), $brand->ID ) ); ?>" class="vd-btn vd-btn-book" aria-label="<?php echo esc_attr( 'Book ' . $brand->post_title ); ?>">Book</a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -246,7 +248,7 @@ foreach ( $linked_brands as $b ) {
             </a>
             <?php endif; ?>
             <?php if ( $any_brand_available ) : ?>
-            <a href="<?php echo esc_url( site_url( '/booking' ) ); ?>" class="vd-btn vd-btn-gold">
+            <a href="<?php echo esc_url( vaccinepk_book_url( get_the_ID() ) ); ?>" class="vd-btn vd-btn-book">
                 <i class="bi bi-calendar-check-fill"></i> Book This Vaccine
             </a>
             <?php endif; ?>

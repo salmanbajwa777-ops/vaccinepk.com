@@ -14,21 +14,6 @@ $pod = pods('service', get_the_ID());
 .single-service-header {
     position: relative;
     padding: 100px 0 60px;
-    background: #0a2a38;
-    color: white;
-    overflow: hidden;
-}
-
-.single-service-header::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,224L48,197.3C96,171,192,117,288,112C384,107,480,149,576,154.7C672,160,768,128,864,128C960,128,1056,160,1152,165.3C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
-    background-size: cover;
-    opacity: 0.3;
 }
 
 .service-header-content {
@@ -39,15 +24,14 @@ $pod = pods('service', get_the_ID());
 .service-icon-large {
     width: 100px;
     height: 100px;
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);
+    background: #fff;
+    color: #1d1d1f;
     border-radius: 20px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 48px;
     margin-bottom: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .service-content-wrapper {
@@ -60,7 +44,7 @@ $pod = pods('service', get_the_ID());
     margin: 0 auto;
     font-size: 18px;
     line-height: 1.8;
-    color: #16232b;
+    color: #1d1d1f;
 }
 
 .service-content h1,
@@ -69,7 +53,7 @@ $pod = pods('service', get_the_ID());
 .service-content h4,
 .service-content h5,
 .service-content h6 {
-    color: #0b5c87;
+    color: #1d1d1f;
     margin-top: 40px;
     margin-bottom: 20px;
     font-weight: 700;
@@ -77,14 +61,14 @@ $pod = pods('service', get_the_ID());
 
 .service-content h2 {
     font-size: 32px;
-    border-bottom: 3px solid #0b5c87;
+    border-bottom: 1px solid #e3e3e6;
     padding-bottom: 10px;
     margin-bottom: 25px;
 }
 
 .service-content h3 {
     font-size: 26px;
-    color: #0b5c87;
+    color: #1d1d1f;
 }
 
 .service-content p {
@@ -103,12 +87,12 @@ $pod = pods('service', get_the_ID());
 }
 
 .service-content ul li::marker {
-    color: #0b5c87;
+    color: #86868b;
     font-size: 1.2em;
 }
 
 .service-content ol li::marker {
-    color: #0b5c87;
+    color: #86868b;
     font-weight: bold;
 }
 
@@ -116,29 +100,27 @@ $pod = pods('service', get_the_ID());
     max-width: 100%;
     height: auto;
     border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     margin: 30px 0;
 }
 
 .service-content blockquote {
-    background: #f6f3ec;
-    border-left: 5px solid #0b5c87;
+    background: #f5f5f7;
     padding: 20px 30px;
     margin: 30px 0;
     font-style: italic;
-    color: #4a575e;
-    border-radius: 0 10px 10px 0;
+    color: #515154;
+    border-radius: 10px;
 }
 
 .service-content a {
-    color: #0b5c87;
+    color: #006ca8;
     text-decoration: none;
     font-weight: 600;
     transition: color 0.3s ease;
 }
 
 .service-content a:hover {
-    color: #0b5c87;
+    color: #006ca8;
     text-decoration: underline;
 }
 
@@ -151,18 +133,18 @@ $pod = pods('service', get_the_ID());
 .service-content table th,
 .service-content table td {
     padding: 12px 15px;
-    border: 1px solid #e7e0d3;
+    border: 1px solid #e3e3e6;
     text-align: left;
 }
 
 .service-content table th {
-    background: #0b5c87;
+    background: #1d1d1f;
     color: white;
     font-weight: 600;
 }
 
 .service-content table tr:nth-child(even) {
-    background: #f6f3ec;
+    background: #f5f5f7;
 }
 
 .back-to-home {
@@ -170,41 +152,36 @@ $pod = pods('service', get_the_ID());
     align-items: center;
     gap: 8px;
     background: white;
-    color: #0b5c87;
+    color: #006ca8;
     padding: 12px 30px;
     border-radius: 50px;
     text-decoration: none;
     font-weight: 600;
     margin-top: 30px;
+    border: 1px solid #006ca8;
     transition: all 0.3s ease;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
 .back-to-home:hover {
-    background: #0b5c87;
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    background: #f5f5f7;
+    color: #006ca8;
 }
 
 .cta-box {
-    background: #0a2a38;
-    color: white;
+    background: #f5f5f7;
     padding: 40px;
     border-radius: 20px;
     text-align: center;
     margin-top: 50px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
 }
 
 .cta-box h3 {
-    color: white !important;
     margin: 0 0 15px 0;
 }
 
 .cta-box .btn {
-    background: white;
-    color: #0b5c87;
+    background: #006ca8;
+    color: #fff;
     padding: 12px 35px;
     border-radius: 50px;
     text-decoration: none;
@@ -215,18 +192,18 @@ $pod = pods('service', get_the_ID());
 }
 
 .cta-box .btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    background: #005a8c;
+    color: #fff;
 }
 
 .related-services {
-    background: #f6f3ec;
+    background: #f5f5f7;
     padding: 60px 0;
 }
 
 .related-services h3 {
     text-align: center;
-    color: #0b5c87;
+    color: #1d1d1f;
     margin-bottom: 40px;
     font-weight: 700;
 }
@@ -254,7 +231,7 @@ $pod = pods('service', get_the_ID());
 </style>
 
 <!-- Service Header Section -->
-<section class="single-service-header">
+<section class="single-service-header page-top">
     <div class="container">
         <div class="service-header-content text-center">
             <?php if ($pod->field('service_icon')) : ?>
@@ -268,7 +245,7 @@ $pod = pods('service', get_the_ID());
             </h1>
             
             <?php if ($pod->field('service_description')) : ?>
-                <p class="lead" style="font-size: 20px; max-width: 700px; margin: 0 auto; opacity: 0.95;">
+                <p class="lead" style="font-size: 20px; max-width: 700px; margin: 0 auto;">
                     <?php echo esc_html($pod->field('service_description')); ?>
                 </p>
             <?php endif; ?>

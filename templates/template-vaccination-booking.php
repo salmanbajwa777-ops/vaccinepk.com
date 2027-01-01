@@ -43,25 +43,22 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
 ?>
 
 <!-- ================= PAGE HEADER ================= -->
-<section class="page-header" style="background: linear-gradient(160deg, var(--color-navy) 0%, #0e3446 55%, var(--color-navy) 100%); padding: 60px 0 40px; position: relative; overflow: hidden;">
-    <div style="position: absolute; top: -50%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(201, 162, 75, 0.14) 0%, transparent 70%); border-radius: 50%;"></div>
-    <div style="position: absolute; bottom: -30%; left: -5%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(107, 182, 63, 0.12) 0%, transparent 70%); border-radius: 50%;"></div>
-
+<section class="page-header" style="padding: 60px 0 40px;">
     <div class="container" style="position: relative; z-index: 1;">
         <div class="row">
             <div class="col-lg-8 mx-auto text-center">
                 <nav aria-label="breadcrumb" class="mb-3">
                     <ol class="breadcrumb justify-content-center" style="background: transparent;">
-                        <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>" style="color: var(--color-sub-on-blue); text-decoration: none;"><i class="bi bi-house-fill"></i> Home</a></li>
-                        <li class="breadcrumb-item"><a href="<?php echo home_url( '/booking' ); ?>" style="color: var(--color-sub-on-blue); text-decoration: none;">Book Vaccination</a></li>
-                        <li class="breadcrumb-item active" aria-current="page" style="color: var(--color-ivory);"><?php echo esc_html( $category_labels[ $category ] ); ?></li>
+                        <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>"><i class="bi bi-house-fill"></i> Home</a></li>
+                        <li class="breadcrumb-item"><a href="<?php echo home_url( '/booking' ); ?>">Book Vaccination</a></li>
+                        <li class="breadcrumb-item active" aria-current="page"><?php echo esc_html( $category_labels[ $category ] ); ?></li>
                     </ol>
                 </nav>
                 <div class="mb-3">
-                    <i class="bi bi-<?php echo esc_attr( $category_icons[ $category ] ); ?>" style="font-size: 44px; color: var(--color-gold);"></i>
+                    <i class="bi bi-<?php echo esc_attr( $category_icons[ $category ] ); ?>" style="font-size: 44px; color: var(--color-ink-strong);"></i>
                 </div>
-                <h1 class="fw-bold mb-3" style="font-family: var(--font-display); font-size: 2rem; color: var(--color-ivory);"><?php echo esc_html( $category_labels[ $category ] ); ?> Booking</h1>
-                <p class="mb-0" style="color: var(--color-sub-on-blue); max-width: 56ch; margin-inline: auto;"><?php echo esc_html( $category_subs[ $category ] ); ?></p>
+                <h1 class="fw-bold mb-3" style="font-family: var(--font-display); font-size: 2rem;"><?php echo esc_html( $category_labels[ $category ] ); ?> Booking</h1>
+                <p class="mb-0" style="max-width: 56ch; margin-inline: auto;"><?php echo esc_html( $category_subs[ $category ] ); ?></p>
             </div>
         </div>
     </div>
@@ -281,7 +278,7 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
                             </div>
                             <div class="vb-sec">Vaccines*</div>
                             <div class="mb-4">
-                                <div class="alert alert-info small mb-3">
+                                <div class="alert small mb-3" style="background: #f5f5f7;">
                                     <i class="bi bi-info-circle"></i> Different countries require different vaccines. Add all that apply to your destination.
                                 </div>
                                 <?php echo vaccinepk_render_vaccine_finder( 'travel' ); ?>
@@ -332,8 +329,7 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
 #vb-form-wrap .wpcf7-form {
     background: white;
     padding: 32px;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border-radius: 18px;
 }
 
 #vb-form-wrap .wpcf7-form p {
@@ -344,7 +340,7 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
     display: block;
     margin-bottom: 8px;
     font-weight: 600;
-    color: #16232b;
+    color: #1d1d1f;
 }
 
 #vb-form-wrap .wpcf7-form input[type="text"],
@@ -357,8 +353,8 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
     width: 100%;
     height: 48px;
     padding: 12px 15px;
-    border: 2px solid #e7e0d3;
-    border-radius: 8px;
+    border: 1px solid #c7c7cc;
+    border-radius: 10px;
     font-size: 15px;
     line-height: 1.4;
     font-family: inherit;
@@ -370,7 +366,7 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
 }
 
 #vb-form-wrap .wpcf7-form select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2316232b' d='M4 6l4 4 4-4z'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%231d1d1f' d='M4 6l4 4 4-4z'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 15px center;
     padding-right: 40px;
@@ -393,14 +389,14 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
 #vb-form-wrap .wpcf7-form input[type="number"]:focus,
 #vb-form-wrap .wpcf7-form textarea:focus,
 #vb-form-wrap .wpcf7-form select:focus {
-    border-color: #0b5c87;
+    border-color: #006ca8;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(11, 92, 135, 0.1);
+    box-shadow: 0 0 0 3px rgba(0,108,168, 0.1);
 }
 
 #vb-form-wrap .wpcf7-form input[type="submit"] {
     width: 100%;
-    background: #0a2a38;
+    background: #1d1d1f;
     color: white;
     border: none;
     padding: 15px 40px;
@@ -414,8 +410,7 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
 }
 
 #vb-form-wrap .wpcf7-form input[type="submit"]:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(11, 92, 135, 0.3);
+    background: #000;
 }
 
 #vb-form-wrap .wpcf7-form input[type="submit"]:disabled {
@@ -451,15 +446,15 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
 }
 
 /* ================= Child form: sections + one-click choice buttons ================= */
-#vb-form-wrap .vb-sec { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #0b5c87; margin: 26px 0 14px; padding-bottom: 8px; border-bottom: 1px solid #e7e0d3; }
+#vb-form-wrap .vb-sec { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #515154; margin: 26px 0 14px; padding-bottom: 8px; border-bottom: 1px solid #e3e3e6; }
 #vb-form-wrap .wpcf7-form input[name="nonce"] + .vb-sec { margin-top: 0; }
-#vb-form-wrap .vb-opt { font-weight: 400; color: #8a959a; font-size: 13px; }
+#vb-form-wrap .vb-opt { font-weight: 400; color: #6e6e73; font-size: 13px; }
 #vb-form-wrap .vb-choices { display: flex; flex-wrap: wrap; gap: 10px; }
 #vb-form-wrap .vb-choices input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-#vb-form-wrap .wpcf7-form .vb-choices label { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; margin: 0; border: 2px solid #e7e0d3; border-radius: 10px; background: #fff; font-weight: 600; font-size: 15px; cursor: pointer; transition: .15s; user-select: none; }
-#vb-form-wrap .wpcf7-form .vb-choices label:hover { border-color: #0b5c87; background: #eaf2f6; }
-#vb-form-wrap .vb-choices input[type="radio"]:checked + label { border-color: #0b5c87 !important; background: #0b5c87 !important; color: #fff; box-shadow: 0 3px 14px rgba(11,92,135,.25); }
-#vb-form-wrap .vb-choices input[type="radio"]:focus-visible + label { outline: 3px solid rgba(11,92,135,.35); outline-offset: 2px; }
+#vb-form-wrap .wpcf7-form .vb-choices label { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; margin: 0; border: 1px solid #c7c7cc; border-radius: 10px; background: #fff; font-weight: 600; font-size: 15px; cursor: pointer; transition: .15s; user-select: none; }
+#vb-form-wrap .wpcf7-form .vb-choices label:hover { border-color: #1d1d1f; background: #f5f5f7; }
+#vb-form-wrap .vb-choices input[type="radio"]:checked + label { border-color: #1d1d1f !important; background: #1d1d1f !important; color: #fff; }
+#vb-form-wrap .vb-choices input[type="radio"]:focus-visible + label { outline: 3px solid rgba(0,108,168,.35); outline-offset: 2px; }
 #vb-form-wrap .vb-gender label { flex: 1; min-width: 90px; }
 #vb-form-wrap .vb-two { display: grid; grid-template-columns: 1fr 1fr; }
 #vb-form-wrap .vb-two label { width: 100%; }
@@ -475,19 +470,19 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
 #vb-form-wrap .wpcf7-form label.dv-brand-label { display: flex; margin-bottom: 0; font-weight: inherit; }
 
 /* age shown inside the DOB trigger once a date is picked */
-.dob-trigger .age-in { margin-left: auto; margin-right: 10px; font-size: 13px; font-weight: 600; color: #0b5c87; }
+.dob-trigger .age-in { margin-left: auto; margin-right: 10px; font-size: 13px; font-weight: 600; color: #515154; }
 
 /* ================= DOB picker: trigger field ================= */
 .dob-trigger{
-    width: 100%; height: 48px; padding: 12px 15px; border: 2px solid #e7e0d3; border-radius: 8px;
-    font-size: 15px; font-family: inherit; background: #fff; color: #16232b; cursor: pointer;
+    width: 100%; height: 48px; padding: 12px 15px; border: 1px solid #c7c7cc; border-radius: 10px;
+    font-size: 15px; font-family: inherit; background: #fff; color: #1d1d1f; cursor: pointer;
     display: flex; align-items: center; justify-content: space-between; text-align: left;
     transition: all 0.3s; font-variant-numeric: tabular-nums;
 }
-.dob-trigger:hover { border-color: #0b5c87; }
-.dob-trigger.is-open { border-color: #0b5c87; outline: none; box-shadow: 0 0 0 3px rgba(11,92,135,.1); }
-.dob-trigger .dob-trigger-ph { color: #9aa4ab; }
-.dob-trigger svg { color: #0b5c87; flex-shrink: 0; margin-left: 10px; }
+.dob-trigger:hover { border-color: #006ca8; }
+.dob-trigger.is-open { border-color: #006ca8; outline: none; box-shadow: 0 0 0 3px rgba(0,108,168,.1); }
+.dob-trigger .dob-trigger-ph { color: #6e6e73; }
+.dob-trigger svg { color: #515154; flex-shrink: 0; margin-left: 10px; }
 
 /* ================= DOB picker: dialog ================= */
 .dob-backdrop{
@@ -498,13 +493,13 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
 .dob-backdrop.open { opacity: 1; pointer-events: auto; }
 .dob-dialog{
     width: 340px; max-width: 100%; background: #fff; border-radius: 20px;
-    box-shadow: 0 20px 50px rgba(10,42,56,.28); overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,.28); overflow: hidden;
     transform: scale(.94) translateY(8px); opacity: 0;
     transition: transform .2s cubic-bezier(.2,.9,.3,1.2), opacity .18s;
 }
 .dob-backdrop.open .dob-dialog { transform: scale(1) translateY(0); opacity: 1; }
 .dob-header{
-    background: linear-gradient(155deg, #0a2a38 0%, #0e3446 100%);
+    background: #1d1d1f;
     color: #fff; padding: 18px 20px 16px;
 }
 .dob-header-label{ font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 6px; }
@@ -523,51 +518,51 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
 .dob-toolbar{ display: flex; align-items: center; gap: 6px; padding: 12px 10px 4px; min-height: 44px; }
 .dob-nav-btn{
     width: 34px; height: 34px; border: none; border-radius: 50%; background: transparent;
-    color: #16232b; display: flex; align-items: center; justify-content: center;
+    color: #1d1d1f; display: flex; align-items: center; justify-content: center;
     cursor: pointer; transition: background .15s; flex-shrink: 0;
 }
-.dob-nav-btn:hover { background: #e8f1f5; }
+.dob-nav-btn:hover { background: #f5f5f7; }
 .dob-nav-btn:disabled { opacity: .3; cursor: default; background: none; }
-.dob-toolbar-title{ font-size: 15px; font-weight: 700; color: #16232b; flex: 1; text-align: center; padding-right: 34px; }
+.dob-toolbar-title{ font-size: 15px; font-weight: 700; color: #1d1d1f; flex: 1; text-align: center; padding-right: 34px; }
 .dob-body{ position: relative; min-height: 308px; padding: 0 16px 18px; }
 .dob-grid-3{ display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; padding-top: 6px; }
 .dob-tile{
-    border: none; border-radius: 12px; background: #faf7f0; color: #16232b;
+    border: none; border-radius: 12px; background: #f5f5f7; color: #1d1d1f;
     font-size: 14px; font-weight: 700; padding: 16px 6px; cursor: pointer;
     transition: background .15s, color .15s; font-variant-numeric: tabular-nums; font-family: inherit;
 }
-.dob-tile:hover:not(:disabled) { background: #e8f1f5; }
+.dob-tile:hover:not(:disabled) { background: #e3e3e6; }
 .dob-tile:disabled { opacity: .35; cursor: not-allowed; }
-.dob-tile .sub{ display: block; font-size: 10.5px; font-weight: 600; color: #9aa4ab; margin-top: 2px; }
-.dob-tile.year.is-current-year{ box-shadow: inset 0 0 0 2px #c9a24b; }
+.dob-tile .sub{ display: block; font-size: 10.5px; font-weight: 600; color: #6e6e73; margin-top: 2px; }
+.dob-tile.year.is-current-year{ box-shadow: inset 0 0 0 1px #1d1d1f; }
 .dob-tile.month{ padding: 18px 6px; }
 .dob-cal{ padding-top: 2px; }
 .dob-weekdays{ display: grid; grid-template-columns: repeat(7,1fr); margin-bottom: 4px; }
-.dob-weekdays span{ text-align: center; font-size: 11px; font-weight: 700; color: #9aa4ab; padding: 6px 0; }
+.dob-weekdays span{ text-align: center; font-size: 11px; font-weight: 700; color: #6e6e73; padding: 6px 0; }
 .dob-days{ display: grid; grid-template-columns: repeat(7,1fr); row-gap: 2px; }
 .dob-day{
     aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
-    border: none; background: none; border-radius: 50%; font-size: 13.5px; color: #16232b;
+    border: none; background: none; border-radius: 50%; font-size: 13.5px; color: #1d1d1f;
     cursor: pointer; position: relative; font-variant-numeric: tabular-nums; font-family: inherit;
 }
-.dob-day:hover:not(:disabled):not(.selected) { background: #e8f1f5; }
-.dob-day.outside { color: #9aa4ab; opacity: .45; }
-.dob-day.today { color: #0b5c87; font-weight: 800; }
+.dob-day:hover:not(:disabled):not(.selected) { background: #f5f5f7; }
+.dob-day.outside { color: #6e6e73; opacity: .45; }
+.dob-day.today { color: #006ca8; font-weight: 800; }
 .dob-day.today::after{
     content: ""; position: absolute; bottom: 5px; left: 50%; translate: -50% 0;
-    width: 4px; height: 4px; border-radius: 50%; background: #c9a24b;
+    width: 4px; height: 4px; border-radius: 50%; background: #006ca8;
 }
-.dob-day.selected { background: #0b5c87; color: #fff; font-weight: 700; }
+.dob-day.selected { background: #1d1d1f; color: #fff; font-weight: 700; }
 .dob-day:disabled { opacity: .25; cursor: not-allowed; }
 .dob-level-enter{ animation: dobLevelIn .18s ease-out; }
 @keyframes dobLevelIn{ from{ opacity: 0; transform: translateX(14px); } to{ opacity: 1; transform: translateX(0); } }
-.dob-footer{ display: flex; justify-content: flex-end; gap: 8px; padding: 10px 16px 16px; border-top: 1px solid #e7e0d3; }
+.dob-footer{ display: flex; justify-content: flex-end; gap: 8px; padding: 10px 16px 16px; border-top: 1px solid #e3e3e6; }
 .dob-btn{
     border: none; background: none; font-weight: 700; font-size: 13.5px; padding: 10px 16px;
-    border-radius: 8px; cursor: pointer; transition: background .15s; color: #9aa4ab; font-family: inherit;
+    border-radius: 8px; cursor: pointer; transition: background .15s; color: #6e6e73; font-family: inherit;
 }
-.dob-btn:hover { background: #e7e0d3; }
-.dob-btn.primary { color: #0b5c87; }
+.dob-btn:hover { background: #e3e3e6; }
+.dob-btn.primary { color: #006ca8; }
 .dob-btn.primary:disabled { opacity: .4; cursor: not-allowed; background: none; }
 @media (prefers-reduced-motion: reduce) {
     .dob-dialog, .dob-backdrop, .dob-level-enter { transition: none; animation: none; }
@@ -578,57 +573,57 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
 #vb-form-wrap .wpcf7-form .vb-ptype label { width: 100%; padding: 10px 6px; }
 #vfFinder .vf-sh { display: none; }
 .vf-search { position: relative; }
-.vf-search svg { position: absolute; left: 14px; top: 15px; color: #8a959a; pointer-events: none; }
-#vb-form-wrap .vf-search input { width: 100%; height: 50px; padding: 12px 14px 12px 44px; border: 2px solid #e7e0d3; border-radius: 10px; font: inherit; font-size: 16px; background: #fff; color: #16232b; -webkit-appearance: none; appearance: none; }
-#vb-form-wrap .vf-search input:focus { border-color: #0b5c87; outline: none; box-shadow: 0 0 0 3px rgba(11,92,135,.1); }
-#vfRes { display: none; border: 2px solid #0b5c87; border-top: 0; border-radius: 0 0 10px 10px; margin-top: -6px; padding-top: 6px; background: #fff; max-height: 460px; overflow-y: auto; }
+.vf-search svg { position: absolute; left: 14px; top: 15px; color: #6e6e73; pointer-events: none; }
+#vb-form-wrap .vf-search input { width: 100%; height: 50px; padding: 12px 14px 12px 44px; border: 1px solid #86868b; border-radius: 10px; font: inherit; font-size: 16px; background: #fff; color: #1d1d1f; -webkit-appearance: none; appearance: none; }
+#vb-form-wrap .vf-search input:focus { border-color: #006ca8; outline: none; box-shadow: 0 0 0 3px rgba(0,108,168,.1); }
+#vfRes { display: none; border: 1px solid #006ca8; border-top: 0; border-radius: 0 0 10px 10px; margin-top: -6px; padding-top: 6px; background: #fff; max-height: 460px; overflow-y: auto; }
 #vfRes.on { display: block; }
-.vf-r { padding: 12px 14px; border-top: 1px solid #e7e0d3; }
+.vf-r { padding: 12px 14px; border-top: 1px solid #e3e3e6; }
 .vf-r:first-child { border-top: 0; }
-.vf-r h3 { margin: 0; font-size: 16px; font-weight: 700; color: #16232b; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.vf-why { font-size: 12px; font-weight: 600; background: #fbf3e0; color: #8a6d1f; padding: 2px 8px; border-radius: 20px; }
-.vf-r p { margin: 2px 0 8px; font-size: 13px; color: #4a575e; }
+.vf-r h3 { margin: 0; font-size: 16px; font-weight: 700; color: #1d1d1f; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.vf-why { font-size: 12px; font-weight: 600; background: #f5f5f7; color: #515154; padding: 2px 8px; border-radius: 20px; }
+.vf-r p { margin: 2px 0 8px; font-size: 13px; color: #515154; }
 .vf-opts { display: flex; flex-wrap: wrap; gap: 8px; }
-.vf-opt { display: flex; gap: 10px; align-items: center; min-height: 46px; padding: 8px 12px; border: 2px solid #e7e0d3; border-radius: 10px; background: #fafafa; color: #16232b; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; }
-.vf-opt:hover, .vf-opt:focus-visible { border-color: #0b5c87; background: #eaf2f6; outline: none; }
-.vf-opt small { font-weight: 500; color: #8a959a; font-size: 13px; }
-.vf-opt em { font-style: normal; color: #c9a24b; font-weight: 700; white-space: nowrap; }
+.vf-opt { display: flex; gap: 10px; align-items: center; min-height: 46px; padding: 8px 12px; border: 1px solid #c7c7cc; border-radius: 10px; background: #fff; color: #1d1d1f; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; }
+.vf-opt:hover, .vf-opt:focus-visible { border-color: #1d1d1f; background: #f5f5f7; outline: none; }
+.vf-opt small { font-weight: 500; color: #6e6e73; font-size: 13px; }
+.vf-opt em { font-style: normal; color: #1d1d1f; font-weight: 700; white-space: nowrap; }
 .vf-opt.wait { border-style: dashed; background: #fff; }
-.vf-tag { font-size: 12px; font-weight: 700; color: #8a6d1f; background: #fbf3e0; padding: 1px 8px; border-radius: 20px; }
+.vf-tag { font-size: 12px; font-weight: 700; color: #515154; background: #f5f5f7; padding: 1px 8px; border-radius: 20px; }
 #vfList { display: grid; gap: 10px; }
 #vfList:not(:empty) { margin-top: 4px; }
-.vf-item { border: 2px solid #e7e0d3; border-radius: 12px; padding: 12px 14px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; background: #fff; }
-.vf-item.typed { border-style: dashed; border-color: #c9a24b; }
-.vf-n { width: 30px; height: 30px; border-radius: 50%; background: #0b5c87; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
-.vf-item b { display: block; color: #16232b; }
-.vf-item span.vf-note { font-size: 14px; color: #4a575e; }
+.vf-item { border: 1px solid #c7c7cc; border-radius: 12px; padding: 12px 14px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; background: #fff; }
+.vf-item.typed { border-style: dashed; border-color: #6e6e73; }
+.vf-n { width: 30px; height: 30px; border-radius: 50%; background: #1d1d1f; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.vf-item b { display: block; color: #1d1d1f; }
+.vf-item span.vf-note { font-size: 14px; color: #515154; }
 #vb-form-wrap .wpcf7-form .vf-item select { margin-top: 6px; height: 46px; }
 .vf-x { border: 0; background: none; color: #c62828; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 44px; padding: 0 6px; }
-.vf-more { display: none; margin-top: 12px; min-height: 46px; padding: 10px 18px; border: 2px solid #0b5c87; border-radius: 10px; background: #fff; color: #0b5c87; font: inherit; font-weight: 700; cursor: pointer; }
+.vf-more { display: none; margin-top: 12px; min-height: 46px; padding: 10px 18px; border: 1px solid #006ca8; border-radius: 999px; background: #fff; color: #006ca8; font: inherit; font-weight: 600; cursor: pointer; }
 #vb-form-wrap .wpcf7-form label.vf-unsure { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; font-weight: 500; }
-.vf-unsure input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: #0b5c87; }
+.vf-unsure input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: #1d1d1f; }
 .vf-err { display: none; color: #c62828; font-size: 14px; margin-top: 8px; }
 .vf-err.on { display: block; }
 .vf-cam { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-#vb-form-wrap .wpcf7-form .vf-cam label { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 88px; margin: 0; border: 2px dashed #e7e0d3; border-radius: 12px; cursor: pointer; color: #0b5c87; text-align: center; padding: 10px; background: #fff; }
-#vb-form-wrap .wpcf7-form .vf-cam label:hover { border-color: #0b5c87; background: #eaf2f6; }
+#vb-form-wrap .wpcf7-form .vf-cam label { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 88px; margin: 0; border: 1px dashed #86868b; border-radius: 12px; cursor: pointer; color: #006ca8; text-align: center; padding: 10px; background: #fff; }
+#vb-form-wrap .wpcf7-form .vf-cam label:hover { border-color: #006ca8; background: #f5f5f7; }
 .vf-cam input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-.vf-cam small { color: #8a959a; font-weight: 500; font-size: 13px; }
-.vf-cam label:focus-within { outline: 3px solid rgba(11,92,135,.35); outline-offset: 2px; }
-.vf-hint { font-size: 13px; color: #8a959a; margin: 6px 0 0; }
+.vf-cam small { color: #6e6e73; font-weight: 500; font-size: 13px; }
+.vf-cam label:focus-within { outline: 3px solid rgba(0,108,168,.35); outline-offset: 2px; }
+.vf-hint { font-size: 13px; color: #6e6e73; margin: 6px 0 0; }
 #vfThumbs { display: flex; flex-wrap: wrap; gap: 10px; }
 #vfThumbs:not(:empty) { margin-top: 12px; }
 #vfThumbs figure { margin: 0; position: relative; width: 104px; }
-#vfThumbs img { width: 104px; height: 104px; object-fit: cover; border-radius: 10px; border: 1px solid #e7e0d3; display: block; }
-#vfThumbs figcaption { font-size: 12px; color: #8a959a; }
+#vfThumbs img { width: 104px; height: 104px; object-fit: cover; border-radius: 10px; border: 1px solid #e3e3e6; display: block; }
+#vfThumbs figcaption { font-size: 12px; color: #6e6e73; }
 #vfThumbs button { position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
-.vb-bar { position: sticky; bottom: 0; z-index: 20; display: flex; gap: 12px; align-items: center; background: #fff; border-top: 1px solid #e7e0d3; margin: 24px -32px -32px; padding: 12px 32px calc(12px + env(safe-area-inset-bottom)); border-radius: 0 0 16px 16px; box-shadow: 0 -6px 18px rgba(0,0,0,.06); }
-.vb-sum { flex: 1; font-size: 14px; line-height: 1.3; color: #4a575e; }
-.vb-sum b { display: block; font-size: 17px; color: #a8852f; }
+.vb-bar { position: sticky; bottom: 0; z-index: 20; display: flex; gap: 12px; align-items: center; background: #fff; border-top: 1px solid #e3e3e6; margin: 24px -32px -32px; padding: 12px 32px calc(12px + env(safe-area-inset-bottom)); border-radius: 0 0 18px 18px; }
+.vb-sum { flex: 1; font-size: 14px; line-height: 1.3; color: #515154; }
+.vb-sum b { display: block; font-size: 17px; color: #1d1d1f; }
 .vb-sum small { font-size: 13px; }
-.vb-book { flex: none; min-height: 52px; padding: 0 26px; border: 0; border-radius: 50px; background: #c9a24b; color: #0a2a38; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.vb-book { flex: none; min-height: 52px; padding: 0 26px; border: 0; border-radius: 50px; background: #006ca8; color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
 .vb-book:disabled { opacity: .6; cursor: default; }
-.vb-book:focus-visible { outline: 3px solid #0b5c87; outline-offset: 2px; }
+.vb-book:focus-visible { outline: 3px solid #006ca8; outline-offset: 2px; }
 @media (max-width: 700px) {
     #vb-form-wrap .wpcf7-form input, #vb-form-wrap .wpcf7-form select, #vb-form-wrap .wpcf7-form textarea { font-size: 16px; }
     .vf-opt { width: 100%; justify-content: space-between; min-height: 52px; font-size: 15px; }
@@ -637,8 +632,8 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
     .vf-x { grid-column: 2; justify-self: start; min-height: 36px; padding: 0; }
     #vfFinder.sheet { position: fixed; inset: 0; z-index: 10000; background: #fff; padding: calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom)); overflow-y: auto; }
     #vfFinder.sheet .vf-sh { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    #vfFinder.sheet .vf-sh button { border: 0; background: none; color: #0b5c87; font: inherit; font-size: 16px; font-weight: 700; min-height: 44px; padding: 0 8px; cursor: pointer; }
-    #vfFinder.sheet .vf-sh b { font-size: 17px; color: #16232b; }
+    #vfFinder.sheet .vf-sh button { border: 0; background: none; color: #006ca8; font: inherit; font-size: 16px; font-weight: 700; min-height: 44px; padding: 0 8px; cursor: pointer; }
+    #vfFinder.sheet .vf-sh b { font-size: 17px; color: #1d1d1f; }
     #vfFinder.sheet #vfRes { border: 0; margin: 0; max-height: none; }
     /* the floating WhatsApp + back-to-top buttons sit where the bottom bar goes */
     .floating-whatsapp, #backToTop { display: none !important; }
@@ -650,7 +645,7 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
 
 <!-- Custom date-of-birth picker: replaces the native <input type="date">
      (a raw OS/browser calendar widget) with a decade → year → month → day
-     drill-down dialog matching the site's navy/gold/blue design. Finds the
+     drill-down dialog matching the site's design. Finds the
      date input generically so it keeps working regardless of field name. -->
 <script>
 (function () {
@@ -1201,13 +1196,23 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
         var p = $('vfCheck');
         if (p) p.hidden = !S.check || TYPE !== 'child';
     }
+    // add a vaccine from our list once; a brand not in stock becomes the first one that is
+    function addKnown(vid, b) {
+        var v = byId[vid];
+        if (v && !find(vid)) S.items.push({ vid: vid, b: brandOf({ vid: vid, b: b }) ? b : (v.b.length ? v.b[0][0] : 0) });
+    }
+    // ?pick=VACCINE-BRAND from a vaccine's own Book button
+    function addPicked() {
+        var m = /[?&]pick=(\d+)(?:-(\d+))?(?:&|$)/.exec(window.location.search);
+        if (m) addKnown(+m[1], +m[2] || 0);
+    }
     function restore() {
         var raw = null;
         try { raw = sessionStorage.getItem(CARRY); sessionStorage.removeItem(CARRY); } catch (x) {}
         if (!raw) return;
         var d; try { d = JSON.parse(raw); } catch (x) { return; }
         (d.items || []).forEach(function (it) {
-            if (it.vid && byId[it.vid] && !find(it.vid)) S.items.push({ vid: it.vid, b: brandOf(it) ? it.b : (byId[it.vid].b.length ? byId[it.vid].b[0][0] : 0) });
+            if (it.vid) addKnown(it.vid, it.b);
             else if (!it.vid && it.text) S.items.push({ text: String(it.text).slice(0, 100) });
         });
         $('vfUnsure').checked = !!d.unsure;
@@ -1258,6 +1263,7 @@ $nonce  = wp_create_nonce( 'vaccination_booking_nonce' );
     };
 
     restore();
+    addPicked();
     drawList();
     drawThumbs();
 })();

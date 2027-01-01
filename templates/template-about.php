@@ -7,21 +7,18 @@ get_header();
 ?>
 
 <!-- ================= PAGE HEADER ================= -->
-<section class="page-header" style="background: linear-gradient(160deg, var(--color-navy) 0%, #0e3446 55%, var(--color-navy) 100%); padding: 80px 0 60px; position: relative; overflow: hidden;">
-    <div style="position: absolute; top: -50%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(201, 162, 75, 0.14) 0%, transparent 70%); border-radius: 50%;"></div>
-    <div style="position: absolute; bottom: -30%; left: -5%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(107, 182, 63, 0.12) 0%, transparent 70%); border-radius: 50%;"></div>
-
+<section class="page-header" style="padding: 80px 0 60px;">
     <div class="container" style="position: relative; z-index: 1;">
         <div class="row">
             <div class="col-lg-8 mx-auto text-center">
                 <nav aria-label="breadcrumb" class="mb-4">
                     <ol class="breadcrumb justify-content-center" style="background: transparent;">
-                        <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>" style="color: var(--color-sub-on-blue); text-decoration: none;"><i class="bi bi-house-fill"></i> Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page" style="color: var(--color-ivory);">About Us</li>
+                        <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>"><i class="bi bi-house-fill"></i> Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">About Us</li>
                     </ol>
                 </nav>
-                <h1 class="display-4 fw-bold mb-3" style="color: var(--color-ivory);">About Vaccine.Pk</h1>
-                <p class="lead" style="color: var(--color-sub-on-blue);">Your trusted partner in home vaccination services</p>
+                <h1 class="display-4 fw-bold mb-3">About Vaccine.Pk</h1>
+                <p class="lead">Your trusted partner in home vaccination services</p>
             </div>
         </div>
     </div>
@@ -33,7 +30,7 @@ get_header();
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
                 <span class="badge-custom"><i class="bi bi-heart-pulse-fill"></i> Our Story</span>
-                <h2 class="fw-bold mb-4" style="color: var(--color-navy);">Bringing Healthcare to Your Doorstep</h2>
+                <h2 class="fw-bold mb-4" style="color: var(--color-ink-strong);">Bringing Healthcare to Your Doorstep</h2>
                 <p class="text-muted mb-4" style="line-height: 1.8;">
                     Vaccine.Pk was founded with a simple yet powerful mission: to make vaccination accessible,
                     convenient, and stress-free for families across Pakistan. We understand that visiting hospitals 
@@ -46,7 +43,7 @@ get_header();
                 </p>
                 <div class="d-flex gap-4 mt-4">
                     <div>
-                        <h3 class="fw-bold mb-0" style="color: var(--color-blue);">800,000+</h3>
+                        <h3 class="fw-bold mb-0" style="color: var(--color-ink-strong);">800,000+</h3>
                         <p class="text-muted mb-0">Vaccines Administered</p>
                     </div>
                 </div>
@@ -70,11 +67,11 @@ get_header();
             <div class="col-lg-6">
                 <div class="bg-white p-5 rounded-4 shadow h-100">
                     <div class="mb-4">
-                        <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--color-blue), var(--color-navy)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px;">
+                        <div style="width: 70px; height: 70px; background: var(--color-ink-strong); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px;">
                             <i class="bi bi-bullseye"></i>
                         </div>
                     </div>
-                    <h3 class="fw-bold mb-4" style="color: var(--color-navy);">Our Mission</h3>
+                    <h3 class="fw-bold mb-4" style="color: var(--color-ink-strong);">Our Mission</h3>
                     <p class="text-muted mb-3" style="line-height: 1.8;">
                         To provide accessible, reliable, and high-quality home vaccination services that protect
                         children and adults from preventable diseases, while ensuring convenience and peace of mind
@@ -91,21 +88,21 @@ get_header();
             <div class="col-lg-6">
                 <div class="bg-white p-5 rounded-4 shadow h-100">
                     <div class="mb-4">
-                        <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--color-navy), var(--color-ink-strong)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px;">
+                        <div style="width: 70px; height: 70px; background: var(--color-ink-strong); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px;">
                             <i class="bi bi-eye-fill"></i>
                         </div>
                     </div>
-                    <h3 class="fw-bold mb-4" style="color: var(--color-navy);">Our Vision</h3>
+                    <h3 class="fw-bold mb-4" style="color: var(--color-ink-strong);">Our Vision</h3>
                     <p class="text-muted mb-3" style="line-height: 1.8;">
                         To become Pakistan's leading home healthcare service provider, ensuring every child and
                         adult has access to timely, safe, and professional vaccination services, contributing to
                         a healthier nation.
                     </p>
                     <ul class="list-unstyled">
-                        <li class="mb-2"><i class="bi bi-star-fill" style="color: var(--color-blue);"></i> Expand services nationwide</li>
-                        <li class="mb-2"><i class="bi bi-star-fill" style="color: var(--color-blue);"></i> Partner with healthcare organizations</li>
-                        <li class="mb-2"><i class="bi bi-star-fill" style="color: var(--color-blue);"></i> Innovate healthcare delivery</li>
-                        <li class="mb-2"><i class="bi bi-star-fill" style="color: var(--color-blue);"></i> Raise vaccination awareness</li>
+                        <li class="mb-2"><i class="bi bi-star-fill" style="color: var(--color-gold);"></i> Expand services nationwide</li>
+                        <li class="mb-2"><i class="bi bi-star-fill" style="color: var(--color-gold);"></i> Partner with healthcare organizations</li>
+                        <li class="mb-2"><i class="bi bi-star-fill" style="color: var(--color-gold);"></i> Innovate healthcare delivery</li>
+                        <li class="mb-2"><i class="bi bi-star-fill" style="color: var(--color-gold);"></i> Raise vaccination awareness</li>
                     </ul>
                 </div>
             </div>
@@ -117,7 +114,7 @@ get_header();
 <section class="py-5" style="background: white;">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="fw-bold" style="color: var(--color-navy);">Our Core Values</h2>
+            <h2 class="fw-bold" style="color: var(--color-ink-strong);">Our Core Values</h2>
             <p class="text-muted">The principles that guide everything we do</p>
         </div>
 
@@ -125,7 +122,7 @@ get_header();
             <div class="col-lg-3 col-md-6">
                 <div class="text-center p-4">
                     <div class="mb-3">
-                        <div style="width: 80px; height: 80px; background: var(--color-green-tint); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; color: var(--color-green); font-size: 36px;">
+                        <div style="width: 80px; height: 80px; background: var(--color-green-tint); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; color: var(--color-ink-strong); font-size: 36px;">
                             <i class="bi bi-shield-fill-check"></i>
                         </div>
                     </div>
@@ -137,7 +134,7 @@ get_header();
             <div class="col-lg-3 col-md-6">
                 <div class="text-center p-4">
                     <div class="mb-3">
-                        <div style="width: 80px; height: 80px; background: var(--color-blue-tint); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; color: var(--color-blue); font-size: 36px;">
+                        <div style="width: 80px; height: 80px; background: var(--color-blue-tint); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; color: var(--color-ink-strong); font-size: 36px;">
                             <i class="bi bi-hand-thumbs-up-fill"></i>
                         </div>
                     </div>
@@ -149,7 +146,7 @@ get_header();
             <div class="col-lg-3 col-md-6">
                 <div class="text-center p-4">
                     <div class="mb-3">
-                        <div style="width: 80px; height: 80px; background: var(--color-blue-tint); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; color: var(--color-navy); font-size: 36px;">
+                        <div style="width: 80px; height: 80px; background: var(--color-blue-tint); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; color: var(--color-ink-strong); font-size: 36px;">
                             <i class="bi bi-award-fill"></i>
                         </div>
                     </div>
@@ -161,7 +158,7 @@ get_header();
             <div class="col-lg-3 col-md-6">
                 <div class="text-center p-4">
                     <div class="mb-3">
-                        <div style="width: 80px; height: 80px; background: var(--color-green-tint); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; color: var(--color-green); font-size: 36px;">
+                        <div style="width: 80px; height: 80px; background: var(--color-green-tint); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; color: var(--color-ink-strong); font-size: 36px;">
                             <i class="bi bi-heart-fill"></i>
                         </div>
                     </div>
@@ -177,7 +174,7 @@ get_header();
 <section class="py-5" style="background: var(--color-ivory);">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="fw-bold" style="color: var(--color-navy);">Why Families Trust Vaccine.Pk</h2>
+            <h2 class="fw-bold" style="color: var(--color-ink-strong);">Why Families Trust Vaccine.Pk</h2>
             <p class="text-muted">What makes us different from traditional vaccination services</p>
         </div>
 
@@ -185,7 +182,7 @@ get_header();
             <div class="col-lg-4 col-md-6">
                 <div class="bg-white p-4 rounded-4 shadow-sm h-100">
                     <div class="d-flex align-items-start mb-3">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--color-blue), var(--color-navy)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">
+                        <div style="width: 50px; height: 50px; background: var(--color-ink-strong); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">
                             <i class="bi bi-house-heart-fill"></i>
                         </div>
                         <div class="ms-3">
@@ -199,7 +196,7 @@ get_header();
             <div class="col-lg-4 col-md-6">
                 <div class="bg-white p-4 rounded-4 shadow-sm h-100">
                     <div class="d-flex align-items-start mb-3">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--color-navy), var(--color-ink-strong)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">
+                        <div style="width: 50px; height: 50px; background: var(--color-ink-strong); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">
                             <i class="bi bi-people-fill"></i>
                         </div>
                         <div class="ms-3">
@@ -213,7 +210,7 @@ get_header();
             <div class="col-lg-4 col-md-6">
                 <div class="bg-white p-4 rounded-4 shadow-sm h-100">
                     <div class="d-flex align-items-start mb-3">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--color-green), #57a02e); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">
+                        <div style="width: 50px; height: 50px; background: var(--color-ink-strong); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">
                             <i class="bi bi-shield-check"></i>
                         </div>
                         <div class="ms-3">
@@ -227,7 +224,7 @@ get_header();
             <div class="col-lg-4 col-md-6">
                 <div class="bg-white p-4 rounded-4 shadow-sm h-100">
                     <div class="d-flex align-items-start mb-3">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--color-blue), var(--color-navy)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">
+                        <div style="width: 50px; height: 50px; background: var(--color-ink-strong); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">
                             <i class="bi bi-clock-history"></i>
                         </div>
                         <div class="ms-3">
@@ -241,7 +238,7 @@ get_header();
             <div class="col-lg-4 col-md-6">
                 <div class="bg-white p-4 rounded-4 shadow-sm h-100">
                     <div class="d-flex align-items-start mb-3">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--color-navy), var(--color-ink-strong)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">
+                        <div style="width: 50px; height: 50px; background: var(--color-ink-strong); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">
                             <i class="bi bi-bell-fill"></i>
                         </div>
                         <div class="ms-3">
@@ -255,7 +252,7 @@ get_header();
             <div class="col-lg-4 col-md-6">
                 <div class="bg-white p-4 rounded-4 shadow-sm h-100">
                     <div class="d-flex align-items-start mb-3">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--color-blue), var(--color-navy)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">
+                        <div style="width: 50px; height: 50px; background: var(--color-ink-strong); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">
                             <i class="bi bi-cash-stack"></i>
                         </div>
                         <div class="ms-3">
@@ -273,17 +270,17 @@ get_header();
 <section class="py-5" style="background: white;">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="fw-bold" style="color: var(--color-navy);">Meet Our Team</h2>
+            <h2 class="fw-bold" style="color: var(--color-ink-strong);">Meet Our Team</h2>
             <p class="text-muted">Dedicated healthcare professionals committed to your family's health</p>
         </div>
 
         <?php
         // ── Badge colour cycle (matches site palette) ─────────────────────
         $badge_gradients = [
-            'linear-gradient(135deg, #0B5C87, #0A2A38)',
-            'linear-gradient(135deg, #0A2A38, #16232B)',
-            'linear-gradient(135deg, #0B5C87, #0A2A38)',
-            'linear-gradient(135deg, #0A2A38, #16232B)',
+            '#1d1d1f',
+            '#1d1d1f',
+            '#1d1d1f',
+            '#1d1d1f',
         ];
 
         // ── Placeholder avatar (shown when no featured image is set) ──────
@@ -362,7 +359,7 @@ get_header();
                     </div>
 
                     <!-- Name -->
-                    <h5 class="fw-bold mb-1" style="color: var(--color-navy);">
+                    <h5 class="fw-bold mb-1" style="color: var(--color-ink-strong);">
                         <?php echo esc_html( $doctor_name ); ?>
                     </h5>
 
@@ -419,20 +416,20 @@ get_header();
     transition: box-shadow .25s ease;
 }
 .vc-team-card:hover .vc-team-img-wrap img {
-    box-shadow: 0 18px 42px rgba(10,42,56,.22) !important;
+    box-shadow: 0 18px 42px rgba(0,0,0,.22) !important;
 }
 </style>
 
 <!-- ================= CTA SECTION ================= -->
-<section class="py-5" style="background: linear-gradient(135deg, var(--color-blue), var(--color-navy));">
+<section class="py-5" style="background: var(--color-ivory);">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-lg-8 text-white mb-4 mb-lg-0">
+            <div class="col-lg-8 mb-4 mb-lg-0">
                 <h2 class="fw-bold mb-3">Ready to Experience Vaccine.Pk?</h2>
                 <p class="mb-0" style="font-size: 18px;">Join thousands of families who trust us for their vaccination needs. Book your first appointment today!</p>
             </div>
             <div class="col-lg-4 text-lg-end">
-                <a href="<?php echo home_url('/contact'); ?>" class="btn px-5" style="background: var(--color-gold); color: var(--color-navy); border-radius: 999px; font-weight: 600; padding: 12px 28px; text-decoration: none; display: inline-block;">
+                <a href="<?php echo home_url('/booking'); ?>" class="btn btn-primary px-5">
                     Get Started <i class="bi bi-arrow-right"></i>
                 </a>
             </div>

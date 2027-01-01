@@ -20,7 +20,6 @@ $travel_vaccines = new WP_Query( [
 
 <style>
 .travel-hero {
-    background: linear-gradient(135deg, #f6f3ec 0%, #efe9db 100%);
     padding: 80px 0 60px;
 }
 .travel-vaccine-card {
@@ -34,16 +33,16 @@ $travel_vaccines = new WP_Query( [
 }
 </style>
 
-<section class="travel-hero">
+<section class="travel-hero page-top">
     <div class="container">
         <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb" style="background: transparent;">
-                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>" style="color:#0b5c87;text-decoration:none;"><i class="bi bi-house-fill"></i> Home</a></li>
+                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>"><i class="bi bi-house-fill"></i> Home</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Travel Vaccines</li>
             </ol>
         </nav>
-        <h1 class="display-4 fw-bold mb-3" style="color:#0b5c87;">Travel Vaccines</h1>
-        <p class="lead" style="color:#4a575e;max-width:640px;">Meet entry requirements for pilgrimage (Hajj &amp; Umrah) and international travel, with certified documentation.</p>
+        <h1 class="display-4 fw-bold mb-3">Travel Vaccines</h1>
+        <p class="lead" style="max-width:640px;">Meet entry requirements for pilgrimage (Hajj &amp; Umrah) and international travel, with certified documentation.</p>
         <div class="travel-tags mt-3">
             <span>Yellow Fever</span><span>Hajj</span><span>Umrah</span><span>Typhoid</span><span>Meningococcal</span>
         </div>
@@ -66,8 +65,8 @@ $travel_vaccines = new WP_Query( [
                                 <p class="small mb-3"><i class="bi bi-calendar-check"></i> <?php echo esc_html( $age ); ?></p>
                             <?php endif; ?>
                             <div class="d-flex gap-2">
-                                <a href="<?php the_permalink(); ?>" class="btn btn-primary btn-sm flex-grow-1">Learn More</a>
-                                <a href="<?php echo esc_url( site_url( '/booking' ) ); ?>" class="btn btn-outline-primary btn-sm flex-grow-1">Book</a>
+                                <a href="<?php the_permalink(); ?>" class="btn btn-outline-primary btn-sm flex-grow-1">Learn More</a>
+                                <a href="<?php echo esc_url( vaccinepk_book_url( get_the_ID() ) ); ?>" class="btn btn-primary btn-sm flex-grow-1">Book</a>
                             </div>
                         </div>
                     </div>

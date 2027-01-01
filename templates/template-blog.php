@@ -23,21 +23,18 @@ get_header();
 ?>
 
 <!-- ================= PAGE HEADER ================= -->
-<section class="page-header" style="background: linear-gradient(160deg, var(--color-navy) 0%, #0e3446 55%, var(--color-navy) 100%); padding: 80px 0 60px; position: relative; overflow: hidden;">
-    <div style="position: absolute; top: -50%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(201, 162, 75, 0.14) 0%, transparent 70%); border-radius: 50%;"></div>
-    <div style="position: absolute; bottom: -30%; left: -5%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(107, 182, 63, 0.12) 0%, transparent 70%); border-radius: 50%;"></div>
-
+<section class="page-header" style="padding: 80px 0 60px;">
     <div class="container" style="position: relative; z-index: 1;">
         <div class="row">
             <div class="col-lg-8 mx-auto text-center">
                 <nav aria-label="breadcrumb" class="mb-4">
                     <ol class="breadcrumb justify-content-center" style="background: transparent;">
-                        <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>" style="color: var(--color-sub-on-blue); text-decoration: none;"><i class="bi bi-house-fill"></i> Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page" style="color: var(--color-ivory);">Blog</li>
+                        <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>"><i class="bi bi-house-fill"></i> Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Blog</li>
                     </ol>
                 </nav>
-                <h1 class="display-4 fw-bold mb-3" style="color: var(--color-ivory);">Health & Vaccination Blog</h1>
-                <p class="lead" style="color: var(--color-sub-on-blue);">Expert insights, tips, and updates on child health and vaccination</p>
+                <h1 class="display-4 fw-bold mb-3">Health & Vaccination Blog</h1>
+                <p class="lead">Expert insights, tips, and updates on child health and vaccination</p>
             </div>
         </div>
     </div>
@@ -64,7 +61,7 @@ if ($featured_query->have_posts()) :
 <section class="py-5" style="background: white;">
     <div class="container">
         <div class="mb-4">
-            <span class="badge" style="background: var(--color-gold); color: var(--color-navy); padding: 8px 16px; border-radius: 50px;">
+            <span class="badge" style="background: var(--color-sand); color: var(--color-ink-strong); padding: 8px 16px; border-radius: 50px;">
                 <i class="bi bi-star-fill"></i> Featured Post
             </span>
         </div>
@@ -83,7 +80,7 @@ if ($featured_query->have_posts()) :
                     <?php
                     $categories = get_the_category();
                     if (!empty($categories)) {
-                        echo '<span class="badge me-2" style="background: var(--color-blue); color: white;">' . esc_html($categories[0]->name) . '</span>';
+                        echo '<span class="badge me-2" style="background: var(--color-ink-strong); color: white;">' . esc_html($categories[0]->name) . '</span>';
                     }
                     ?>
                     <span class="text-muted small">
@@ -105,7 +102,7 @@ if ($featured_query->have_posts()) :
                         <p class="mb-0 text-muted small"><?php echo human_time_diff(get_the_time('U'), current_time('timestamp')) . ' ago'; ?></p>
                     </div>
                 </div>
-                <a href="<?php the_permalink(); ?>" class="btn btn-primary">
+                <a href="<?php the_permalink(); ?>" class="btn btn-outline-primary">
                     Read Full Article <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
@@ -119,19 +116,19 @@ endif;
 ?>
 
 <!-- ================= BLOG POSTS GRID ================= -->
-<section class="py-5" style="background: #f9fafb;">
+<section class="py-5" style="background: var(--color-ivory);">
     <div class="container">
         
         <!-- Categories Filter -->
         <div class="mb-5">
             <div class="d-flex flex-wrap gap-2 justify-content-center">
-                <a href="<?php echo get_permalink(); ?>" class="btn btn-sm <?php echo !isset($_GET['category']) ? 'btn-primary' : 'btn-outline-secondary'; ?>" style="border-radius: 50px;">
+                <a href="<?php echo get_permalink(); ?>" class="btn btn-sm <?php echo !isset($_GET['category']) ? 'btn-dark-fill' : 'btn-outline-secondary'; ?>" style="border-radius: 50px;">
                     All Posts
                 </a>
                 <?php
                 $categories = get_categories(array('hide_empty' => true));
                 foreach ($categories as $category) {
-                    $active = (isset($_GET['category']) && $_GET['category'] == $category->slug) ? 'btn-primary' : 'btn-outline-secondary';
+                    $active = (isset($_GET['category']) && $_GET['category'] == $category->slug) ? 'btn-dark-fill' : 'btn-outline-secondary';
                     echo '<a href="' . add_query_arg('category', $category->slug) . '" class="btn btn-sm ' . $active . '" style="border-radius: 50px;">' . $category->name . '</a>';
                 }
                 ?>
@@ -168,7 +165,7 @@ endif;
             ?>
             
             <div class="col-lg-4 col-md-6">
-                <article class="blog-card bg-white rounded-4 shadow-sm overflow-hidden h-100" style="transition: all 0.3s; border: 1px solid rgba(0,0,0,0.05);">
+                <article class="blog-card bg-white rounded-4 overflow-hidden h-100" style="transition: all 0.3s;">
                     <!-- Post Thumbnail -->
                     <div class="position-relative" style="height: 250px; overflow: hidden;">
                         <a href="<?php the_permalink(); ?>">
@@ -184,7 +181,7 @@ endif;
                             <?php
                             $categories = get_the_category();
                             if (!empty($categories)) {
-                                echo '<span class="badge" style="background: var(--color-blue); color: white;">' . esc_html($categories[0]->name) . '</span>';
+                                echo '<span class="badge" style="background: var(--color-ink-strong); color: white;">' . esc_html($categories[0]->name) . '</span>';
                             }
                             ?>
                         </div>
@@ -275,14 +272,14 @@ endif;
 </section>
 
 <!-- ================= NEWSLETTER SECTION ================= -->
-<section class="py-5" style="background: var(--color-blue-tint);">
+<section class="py-5" style="background: white;">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-8 text-center">
                 <div class="mb-4">
-                    <i class="bi bi-envelope-heart-fill" style="font-size: 64px; color: var(--color-blue);"></i>
+                    <i class="bi bi-envelope-heart-fill" style="font-size: 64px; color: var(--color-ink-strong);"></i>
                 </div>
-                <h2 class="fw-bold mb-3" style="color: var(--color-navy);">Stay Updated with Health Tips</h2>
+                <h2 class="fw-bold mb-3" style="color: var(--color-ink-strong);">Stay Updated with Health Tips</h2>
                 <p class="text-muted mb-4">Subscribe to our newsletter for the latest vaccination updates, health tips, and expert advice.</p>
                 
                 <form class="row g-3 justify-content-center" action="#" method="post">
@@ -290,7 +287,7 @@ endif;
                         <input type="email" class="form-control form-control-lg" placeholder="Enter your email address" required style="border-radius: 50px; border: 2px solid #d1d5db;">
                     </div>
                     <div class="col-auto">
-                        <button type="submit" class="btn btn-primary btn-lg px-4" style="border-radius: 50px;">
+                        <button type="submit" class="btn btn-dark-fill btn-lg px-4" style="border-radius: 50px;">
                             Subscribe <i class="bi bi-send-fill"></i>
                         </button>
                     </div>
@@ -305,15 +302,15 @@ endif;
 </section>
 
 <!-- ================= CTA SECTION ================= -->
-<section class="py-5" style="background: linear-gradient(135deg, var(--color-blue), var(--color-navy));">
+<section class="py-5" style="background: var(--color-ivory);">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-lg-8 text-white mb-4 mb-lg-0">
+            <div class="col-lg-8 mb-4 mb-lg-0">
                 <h2 class="fw-bold mb-3">Need Vaccination Services?</h2>
                 <p class="mb-0" style="font-size: 18px;">Book your home vaccination appointment and protect your family's health today.</p>
             </div>
             <div class="col-lg-4 text-lg-end">
-                <a href="<?php echo home_url('/contact'); ?>" class="btn px-5" style="background: var(--color-gold); color: var(--color-navy); border-radius: 999px; font-weight: 600; padding: 12px 28px; text-decoration: none; display: inline-block;">
+                <a href="<?php echo home_url('/booking'); ?>" class="btn btn-primary px-5">
                     Book Now <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
@@ -324,12 +321,11 @@ endif;
 <!-- Blog Card Hover Effect -->
 <style>
 .blog-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(-4px);
 }
 
 .blog-card:hover img {
-    transform: scale(1.1);
+    transform: scale(1.04);
 }
 
 .pagination .page-numbers {
@@ -346,9 +342,9 @@ endif;
 
 .pagination .page-numbers:hover,
 .pagination .page-numbers.current {
-    background: var(--color-blue);
+    background: var(--color-ink-strong);
     color: white;
-    border-color: var(--color-blue);
+    border-color: var(--color-ink-strong);
 }
 
 .pagination .prev,

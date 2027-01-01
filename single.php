@@ -9,18 +9,16 @@ while (have_posts()) : the_post();
 
 <!-- ================= POST HEADER ================= -->
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-    <section class="post-header" style="background: linear-gradient(160deg, var(--color-navy) 0%, #0e3446 55%, var(--color-navy) 100%); padding: 80px 0 60px; position: relative; overflow: hidden;">
-        <div style="position: absolute; top: -50%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(201, 162, 75, 0.14) 0%, transparent 70%); border-radius: 50%;"></div>
-
+    <section class="post-header page-top" style="padding: 80px 0 60px;">
         <div class="container" style="position: relative; z-index: 1;">
             <div class="row justify-content-center">
                 <div class="col-lg-10">
                     <!-- Breadcrumb -->
                     <nav aria-label="breadcrumb" class="mb-4">
                         <ol class="breadcrumb" style="background: transparent;">
-                            <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>" style="color: var(--color-sub-on-blue); text-decoration: none;"><i class="bi bi-house-fill"></i> Home</a></li>
-                            <li class="breadcrumb-item"><a href="<?php echo get_permalink(get_option('page_for_posts')); ?>" style="color: var(--color-sub-on-blue); text-decoration: none;">Blog</a></li>
-                            <li class="breadcrumb-item active" aria-current="page" style="color: var(--color-ivory);"><?php the_title(); ?></li>
+                            <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>"><i class="bi bi-house-fill"></i> Home</a></li>
+                            <li class="breadcrumb-item"><a href="<?php echo get_permalink(get_option('page_for_posts')); ?>">Blog</a></li>
+                            <li class="breadcrumb-item active" aria-current="page"><?php the_title(); ?></li>
                         </ol>
                     </nav>
 
@@ -30,21 +28,21 @@ while (have_posts()) : the_post();
                         $categories = get_the_category();
                         if (!empty($categories)) {
                             foreach ($categories as $category) {
-                                echo '<span class="badge me-2" style="background: var(--color-blue); color: white;">' . esc_html($category->name) . '</span>';
+                                echo '<span class="badge me-2" style="background: var(--color-ink-strong); color: white;">' . esc_html($category->name) . '</span>';
                             }
                         }
                         ?>
                     </div>
 
                     <!-- Post Title -->
-                    <h1 class="display-5 fw-bold mb-4" style="color: var(--color-ivory);"><?php the_title(); ?></h1>
+                    <h1 class="display-5 fw-bold mb-4"><?php the_title(); ?></h1>
 
                     <!-- Meta Info -->
-                    <div class="d-flex flex-wrap align-items-center gap-4" style="color: var(--color-sub-on-blue);">
+                    <div class="d-flex flex-wrap align-items-center gap-4" style="color: var(--color-ink);">
                         <div class="d-flex align-items-center">
                             <?php echo get_avatar(get_the_author_meta('ID'), 48, '', '', array('class' => 'rounded-circle me-3')); ?>
                             <div>
-                                <p class="mb-0 fw-bold" style="color: var(--color-ivory);"><?php echo esc_html( vaccination_centre_byline() ); ?></p>
+                                <p class="mb-0 fw-bold" style="color: var(--color-ink-strong);"><?php echo esc_html( vaccination_centre_byline() ); ?></p>
                                 <p class="mb-0 small"><?php the_author_meta('description') ? wp_trim_words(get_the_author_meta('description'), 8) : 'Author'; ?></p>
                             </div>
                         </div>
@@ -77,7 +75,7 @@ while (have_posts()) : the_post();
     <?php endif; ?>
 
     <!-- ================= POST CONTENT ================= -->
-    <section class="py-5" style="background: #f9fafb;">
+    <section class="py-5" style="background: var(--color-ivory);">
         <div class="container">
             <div class="row justify-content-center">
                 
@@ -102,10 +100,10 @@ while (have_posts()) : the_post();
                     if ($tags) :
                     ?>
                     <div class="mt-4 p-4 bg-white rounded-4 shadow-sm">
-                        <h6 class="fw-bold mb-3"><i class="bi bi-tags-fill" style="color: var(--color-blue);"></i> Tags:</h6>
+                        <h6 class="fw-bold mb-3"><i class="bi bi-tags-fill"></i> Tags:</h6>
                         <div class="d-flex flex-wrap gap-2">
                             <?php foreach ($tags as $tag) : ?>
-                                <a href="<?php echo get_tag_link($tag->term_id); ?>" class="badge" style="background: #f3f4f6; color: #6b7280; text-decoration: none; padding: 8px 16px; border-radius: 50px; font-weight: 500;">
+                                <a href="<?php echo get_tag_link($tag->term_id); ?>" class="badge" style="background: #f3f4f6; color: #515154; text-decoration: none; padding: 8px 16px; border-radius: 50px; font-weight: 500;">
                                     #<?php echo $tag->name; ?>
                                 </a>
                             <?php endforeach; ?>
@@ -115,18 +113,18 @@ while (have_posts()) : the_post();
                     
                     <!-- Share Buttons -->
                     <div class="mt-4 p-4 bg-white rounded-4 shadow-sm">
-                        <h6 class="fw-bold mb-3"><i class="bi bi-share-fill" style="color: var(--color-blue);"></i> Share this article:</h6>
-                        <div class="d-flex gap-3">
-                            <a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo urlencode(get_permalink()); ?>" target="_blank" class="btn btn-outline-primary" style="border-radius: 50px;">
+                        <h6 class="fw-bold mb-3"><i class="bi bi-share-fill"></i> Share this article:</h6>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo urlencode(get_permalink()); ?>" target="_blank" class="btn btn-outline-dark" style="border-radius: 50px;">
                                 <i class="bi bi-facebook"></i> Facebook
                             </a>
-                            <a href="https://twitter.com/intent/tweet?url=<?php echo urlencode(get_permalink()); ?>&text=<?php echo urlencode(get_the_title()); ?>" target="_blank" class="btn btn-outline-info" style="border-radius: 50px;">
+                            <a href="https://twitter.com/intent/tweet?url=<?php echo urlencode(get_permalink()); ?>&text=<?php echo urlencode(get_the_title()); ?>" target="_blank" class="btn btn-outline-dark" style="border-radius: 50px;">
                                 <i class="bi bi-twitter"></i> Twitter
                             </a>
-                            <a href="https://wa.me/?text=<?php echo urlencode(get_the_title() . ' ' . get_permalink()); ?>" target="_blank" class="btn btn-outline-success" style="border-radius: 50px;">
+                            <a href="https://wa.me/?text=<?php echo urlencode(get_the_title() . ' ' . get_permalink()); ?>" target="_blank" class="btn btn-outline-dark" style="border-radius: 50px;">
                                 <i class="bi bi-whatsapp"></i> WhatsApp
                             </a>
-                            <a href="https://www.linkedin.com/shareArticle?mini=true&url=<?php echo urlencode(get_permalink()); ?>&title=<?php echo urlencode(get_the_title()); ?>" target="_blank" class="btn btn-outline-primary" style="border-radius: 50px;">
+                            <a href="https://www.linkedin.com/shareArticle?mini=true&url=<?php echo urlencode(get_permalink()); ?>&title=<?php echo urlencode(get_the_title()); ?>" target="_blank" class="btn btn-outline-dark" style="border-radius: 50px;">
                                 <i class="bi bi-linkedin"></i> LinkedIn
                             </a>
                         </div>
@@ -165,7 +163,7 @@ while (have_posts()) : the_post();
                 </div>
                 
                 <!-- Sidebar -->
-                <div class="col-lg-4">
+                <div class="col-lg-4 mt-4 mt-lg-0">
                     
                     <!-- Search Widget -->
                     <div class="bg-white p-4 rounded-4 shadow-sm mb-4">
@@ -173,7 +171,7 @@ while (have_posts()) : the_post();
                         <form role="search" method="get" action="<?php echo home_url('/'); ?>">
                             <div class="input-group">
                                 <input type="search" class="form-control" placeholder="Search articles..." name="s" value="<?php echo get_search_query(); ?>">
-                                <button class="btn btn-primary" type="submit">
+                                <button class="btn btn-dark-fill" type="submit" aria-label="Search">
                                     <i class="bi bi-search"></i>
                                 </button>
                             </div>
@@ -182,7 +180,7 @@ while (have_posts()) : the_post();
                     
                     <!-- Categories Widget -->
                     <div class="bg-white p-4 rounded-4 shadow-sm mb-4">
-                        <h6 class="fw-bold mb-3"><i class="bi bi-folder-fill" style="color: var(--color-blue);"></i> Categories</h6>
+                        <h6 class="fw-bold mb-3"><i class="bi bi-folder-fill"></i> Categories</h6>
                         <ul class="list-unstyled mb-0">
                             <?php
                             $categories = get_categories(array('hide_empty' => true));
@@ -190,7 +188,7 @@ while (have_posts()) : the_post();
                                 echo '<li class="mb-2">
                                     <a href="' . get_category_link($category->term_id) . '" class="text-decoration-none text-muted d-flex justify-content-between align-items-center">
                                         <span>' . $category->name . '</span>
-                                        <span class="badge rounded-pill" style="background: #f3f4f6; color: #6b7280;">' . $category->count . '</span>
+                                        <span class="badge rounded-pill" style="background: #f3f4f6; color: #515154;">' . $category->count . '</span>
                                     </a>
                                 </li>';
                             }
@@ -200,7 +198,7 @@ while (have_posts()) : the_post();
                     
                     <!-- Recent Posts Widget -->
                     <div class="bg-white p-4 rounded-4 shadow-sm mb-4">
-                        <h6 class="fw-bold mb-3"><i class="bi bi-clock-history" style="color: var(--color-blue);"></i> Recent Posts</h6>
+                        <h6 class="fw-bold mb-3"><i class="bi bi-clock-history"></i> Recent Posts</h6>
                         <?php
                         $recent_posts = new WP_Query(array(
                             'posts_per_page' => 5,
@@ -229,24 +227,24 @@ while (have_posts()) : the_post();
                     
                     <!-- Tags Widget -->
                     <div class="bg-white p-4 rounded-4 shadow-sm mb-4">
-                        <h6 class="fw-bold mb-3"><i class="bi bi-tags-fill" style="color: var(--color-blue);"></i> Popular Tags</h6>
+                        <h6 class="fw-bold mb-3"><i class="bi bi-tags-fill"></i> Popular Tags</h6>
                         <div class="d-flex flex-wrap gap-2">
                             <?php
                             $tags = get_tags(array('orderby' => 'count', 'order' => 'DESC', 'number' => 15));
                             foreach ($tags as $tag) {
-                                echo '<a href="' . get_tag_link($tag->term_id) . '" class="badge" style="background: #f3f4f6; color: #6b7280; text-decoration: none; padding: 8px 12px; border-radius: 50px; font-weight: 500;">' . $tag->name . '</a>';
+                                echo '<a href="' . get_tag_link($tag->term_id) . '" class="badge" style="background: #f3f4f6; color: #515154; text-decoration: none; padding: 8px 12px; border-radius: 50px; font-weight: 500;">' . $tag->name . '</a>';
                             }
                             ?>
                         </div>
                     </div>
                     
                     <!-- CTA Widget -->
-                    <div class="rounded-4 shadow-sm overflow-hidden" style="background: linear-gradient(135deg, var(--color-blue), var(--color-navy));">
+                    <div class="rounded-4 overflow-hidden" style="background: var(--color-navy);">
                         <div class="p-4 text-white text-center">
                             <i class="bi bi-heart-pulse-fill" style="font-size: 48px; opacity: 0.9;"></i>
                             <h6 class="fw-bold mt-3 mb-2">Need Vaccination?</h6>
                             <p class="small mb-3">Book your home vaccination service today</p>
-                            <a href="<?php echo home_url('/contact'); ?>" class="btn btn-light btn-sm w-100">
+                            <a href="<?php echo home_url('/booking'); ?>" class="btn btn-primary btn-sm w-100">
                                 Book Now <i class="bi bi-arrow-right"></i>
                             </a>
                         </div>
@@ -280,7 +278,7 @@ while (have_posts()) : the_post();
     ?>
     <section class="py-5" style="background: white;">
         <div class="container">
-            <h3 class="fw-bold mb-4 text-center" style="color: var(--color-navy);">Related Articles</h3>
+            <h3 class="fw-bold mb-4 text-center" style="color: var(--color-ink-strong);">Related Articles</h3>
             <div class="row g-4">
                 <?php while ($related_posts->have_posts()) : $related_posts->the_post(); ?>
                 <div class="col-lg-4 col-md-6">

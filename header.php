@@ -15,11 +15,26 @@ $email     = $site_settings->field( 'email_address' );
 $address   = $site_settings->field( 'address' );
 $facebook  = $site_settings->field( 'facebook_url' );
 $instagram = $site_settings->field( 'instagram_url' );
+
+// Links used when no "primary" menu is set. Shared by the desktop and the phone menu.
+$menu_fallback = function( $args ) {
+    echo '<ul class="' . esc_attr( $args['menu_class'] ) . '">
+        <li><a href="' . home_url() . '">Home</a></li>
+        <li><a href="' . home_url('/vaccines') . '">Vaccines</a></li>
+        <li><a href="' . home_url('/diseases') . '">Diseases</a></li>
+        <li><a href="' . home_url('/vaccination-schedule') . '">Schedules</a></li>
+        <li><a href="' . home_url('/knowledge-centre') . '">Knowledge Centre</a></li>
+        <li><a href="' . home_url('/travel-vaccines') . '">Travel</a></li>
+        <li><a href="' . home_url('/cities') . '">Cities</a></li>
+        <li><a href="' . home_url('/pricing') . '">Prices</a></li>
+        <li><a href="' . home_url('/about') . '">About</a></li>
+    </ul>';
+};
 ?>
 
 <body <?php body_class(); ?>>
 
-<header class="bg-white shadow-sm sticky-top" id="mainHeader">
+<header class="bg-white sticky-top" id="mainHeader">
     <div class="container">
         <div class="d-flex justify-content-between align-items-center py-3">
             
@@ -43,19 +58,7 @@ $instagram = $site_settings->field( 'instagram_url' );
                     'theme_location' => 'primary',
                     'container' => false,
                     'menu_class' => 'nav align-items-center',
-                    'fallback_cb' => function() {
-                        echo '<ul class="nav align-items-center">
-                            <li><a href="' . home_url() . '">Home</a></li>
-                            <li><a href="' . home_url('/vaccines') . '">Vaccines</a></li>
-                            <li><a href="' . home_url('/diseases') . '">Diseases</a></li>
-                            <li><a href="' . home_url('/vaccination-schedule') . '">Schedules</a></li>
-                            <li><a href="' . home_url('/knowledge-centre') . '">Knowledge Centre</a></li>
-                            <li><a href="' . home_url('/travel-vaccines') . '">Travel</a></li>
-                            <li><a href="' . home_url('/cities') . '">Cities</a></li>
-                            <li><a href="' . home_url('/pricing') . '">Prices</a></li>
-                            <li><a href="' . home_url('/about') . '">About</a></li>
-                        </ul>';
-                    }
+                    'fallback_cb' => $menu_fallback,
                 ]);
                 ?>
             </nav>
@@ -72,8 +75,13 @@ $instagram = $site_settings->field( 'instagram_url' );
                 </button>
 
                 <a href="<?php echo esc_url( site_url( '/booking' ) ); ?>" class="btn btn-primary">
-                    Book Vaccination
+                    Book<span class="d-none d-sm-inline">&nbsp;Vaccination</span>
                 </a>
+
+                <!-- Menu button: phones and tablets only -->
+                <button type="button" class="menu-toggle d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu">
+                    <i class="bi bi-list"></i>
+                </button>
             </div>
             
         </div>
@@ -110,13 +118,32 @@ $instagram = $site_settings->field( 'instagram_url' );
     </div>
 </header>
 
+<!-- Phone and tablet menu: same links as the desktop menu. Kept outside <header>,
+     whose backdrop-filter would trap a fixed panel inside it. -->
+<div class="offcanvas offcanvas-end mobile-menu" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuTitle">
+    <div class="offcanvas-header">
+        <p class="offcanvas-title" id="mobileMenuTitle">Menu</p>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+    </div>
+    <nav class="offcanvas-body" aria-labelledby="mobileMenuTitle">
+        <?php
+        wp_nav_menu([
+            'theme_location' => 'primary',
+            'container' => false,
+            'menu_class' => 'mobile-menu-list',
+            'fallback_cb' => $menu_fallback,
+        ]);
+        ?>
+    </nav>
+</div>
+
 <!-- Search Styles -->
 <style>
 .search-dropdown {
     background: white;
     border-top: 1px solid var(--color-sand);
     padding: 20px 0;
-    box-shadow: 0 8px 24px -10px rgba(10,42,56,0.25);
+    box-shadow: 0 8px 24px -10px rgba(0,0,0,0.25);
     animation: slideDown 0.3s ease-out;
 }
 
@@ -144,7 +171,7 @@ $instagram = $site_settings->field( 'instagram_url' );
 
 #vaccineSearchInput:focus {
     border-color: var(--color-blue);
-    box-shadow: 0 0 0 0.2rem rgba(11, 92, 135, 0.18);
+    box-shadow: 0 0 0 0.2rem rgba(0,108,168, 0.18);
     outline: none;
 }
 
@@ -158,7 +185,7 @@ $instagram = $site_settings->field( 'instagram_url' );
    markup (rendered by assets/js/main.js). */
 
 header.scrolled {
-    box-shadow: 0 4px 20px -6px rgba(10,42,56,0.28);
+    box-shadow: 0 4px 20px -6px rgba(0,0,0,0.28);
 }
 </style>
 

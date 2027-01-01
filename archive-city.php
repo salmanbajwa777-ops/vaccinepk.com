@@ -7,7 +7,6 @@ get_header();
 
 <style>
 .cities-hero {
-    background: linear-gradient(135deg, #f6f3ec 0%, #efe9db 100%);
     padding: 80px 0 60px;
 }
 .city-hub-card {
@@ -19,22 +18,22 @@ get_header();
 .city-hub-icon {
     width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center;
     justify-content: center; font-size: 1.4rem; margin-bottom: 14px;
-    background: var(--color-blue-tint); color: var(--color-blue);
+    background: var(--color-ivory); color: var(--color-ink-strong);
 }
 .city-hub-card h3 { font-weight: 700; font-size: 1.15rem; margin-bottom: 8px; }
 .city-hub-card p { color: var(--text-light); font-size: 0.88rem; margin-bottom: 0; }
 </style>
 
-<section class="cities-hero">
+<section class="cities-hero page-top">
     <div class="container">
         <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb" style="background: transparent;">
-                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>" style="color:#0b5c87;text-decoration:none;"><i class="bi bi-house-fill"></i> Home</a></li>
+                <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>"><i class="bi bi-house-fill"></i> Home</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Cities</li>
             </ol>
         </nav>
-        <h1 class="display-4 fw-bold mb-3" style="color:#0b5c87;">Cities We Serve</h1>
-        <p class="lead" style="color:#4a575e;max-width:640px;">Home and clinic vaccination across Pakistan's major cities.</p>
+        <h1 class="display-4 fw-bold mb-3">Cities We Serve</h1>
+        <p class="lead" style="max-width:640px;">Home and clinic vaccination across Pakistan's major cities.</p>
     </div>
 </section>
 

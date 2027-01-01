@@ -22,21 +22,19 @@ get_header();
 ?>
 
 <!-- ================= PAGE HEADER ================= -->
-<section class="page-header" style="background: linear-gradient(135deg, var(--color-ivory, #f6f3ec) 0%, #efe9db 100%); padding: 80px 0 60px; position: relative; overflow: hidden;">
-    <div style="position: absolute; top: -50%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(11, 92, 135, 0.1) 0%, transparent 70%); border-radius: 50%;"></div>
-    <div style="position: absolute; bottom: -30%; left: -5%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(201, 162, 75, 0.12) 0%, transparent 70%); border-radius: 50%;"></div>
+<section class="page-header" style="padding: 80px 0 60px;">
 
     <div class="container" style="position: relative; z-index: 1;">
         <div class="row">
             <div class="col-lg-8 mx-auto text-center">
                 <nav aria-label="breadcrumb" class="mb-4">
                     <ol class="breadcrumb justify-content-center" style="background: transparent;">
-                        <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>" style="color: var(--color-blue, #0b5c87); text-decoration: none;"><i class="bi bi-house-fill"></i> Home</a></li>
+                        <li class="breadcrumb-item"><a href="<?php echo home_url(); ?>"><i class="bi bi-house-fill"></i> Home</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Contact Us</li>
                     </ol>
                 </nav>
-                <h1 class="display-4 fw-bold mb-3" style="color: var(--color-blue, #0b5c87);">Get In Touch</h1>
-                <p class="lead" style="color: var(--color-ink, #4a575e);">We're here to help. Reach out to us for any queries or to book an appointment.</p>
+                <h1 class="display-4 fw-bold mb-3">Get In Touch</h1>
+                <p class="lead">We're here to help. Reach out to us for any queries or to book an appointment.</p>
             </div>
         </div>
     </div>
@@ -49,16 +47,16 @@ get_header();
             
             <!-- Phone -->
             <div class="col-lg-4 col-md-6">
-                <div class="contact-card text-center p-4 h-100" style="background: linear-gradient(135deg, var(--color-ivory, #f6f3ec), #efe9db); border-radius: 20px; transition: all 0.3s;">
-                    <div class="icon-wrapper mb-4" style="width: 80px; height: 80px; margin: 0 auto; background: var(--color-navy, #0a2a38); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 25px rgba(10, 42, 56, 0.3);">
+                <div class="contact-card text-center p-4 h-100" style="background: var(--color-ivory, #f5f5f7); border-radius: 20px; transition: all 0.3s;">
+                    <div class="icon-wrapper mb-4" style="width: 80px; height: 80px; margin: 0 auto; background: var(--color-ink-strong, #1d1d1f); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                         <i class="bi bi-telephone-fill" style="font-size: 36px; color: white;"></i>
                     </div>
-                    <h5 class="fw-bold mb-3" style="color: var(--color-ink-strong, #16232b);">Call Us</h5>
+                    <h5 class="fw-bold mb-3" style="color: var(--color-ink-strong, #1d1d1f);">Call Us</h5>
                     <p class="text-muted mb-3">Mon - Sun: 9:00 AM - 8:00 PM</p>
-                    <a href="tel:<?php echo esc_attr($phone_link); ?>" class="d-block fw-bold mb-2" style="color: var(--color-blue, #0b5c87); text-decoration: none; font-size: 20px;">
+                    <a href="tel:<?php echo esc_attr($phone_link); ?>" class="d-block fw-bold mb-2" style="color: var(--color-blue, #006ca8); text-decoration: none; font-size: 20px;">
                         <?php echo esc_html($phone); ?>
                     </a>
-                    <a href="tel:<?php echo esc_attr($phone_link); ?>" class="btn btn-sm" style="background: var(--color-blue, #0b5c87); color: white; border-radius: 50px; padding: 8px 24px;">
+                    <a href="tel:<?php echo esc_attr($phone_link); ?>" class="btn btn-sm" style="background: var(--color-ink-strong, #1d1d1f); color: white; border-radius: 50px; padding: 8px 24px;">
                         <i class="bi bi-telephone-fill"></i> Call Now
                     </a>
                 </div>
@@ -66,16 +64,16 @@ get_header();
 
             <!-- WhatsApp -->
             <div class="col-lg-4 col-md-6">
-                <div class="contact-card text-center p-4 h-100" style="background: linear-gradient(135deg, #eaf3e4, #dcedd0); border-radius: 20px; transition: all 0.3s;">
-                    <div class="icon-wrapper mb-4" style="width: 80px; height: 80px; margin: 0 auto; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);">
+                <div class="contact-card text-center p-4 h-100" style="background: var(--color-ivory, #f5f5f7); border-radius: 20px; transition: all 0.3s;">
+                    <div class="icon-wrapper mb-4" style="width: 80px; height: 80px; margin: 0 auto; background: var(--color-green, #54b848); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                         <i class="bi bi-whatsapp" style="font-size: 36px; color: white;"></i>
                     </div>
-                    <h5 class="fw-bold mb-3" style="color: var(--color-ink-strong, #16232b);">WhatsApp</h5>
+                    <h5 class="fw-bold mb-3" style="color: var(--color-ink-strong, #1d1d1f);">WhatsApp</h5>
                     <p class="text-muted mb-3">Quick response, 24/7 available</p>
-                    <a href="https://wa.me/<?php echo esc_attr($whatsapp_link); ?>" target="_blank" class="d-block fw-bold mb-2" style="color: #5a9c34; text-decoration: none; font-size: 20px;">
+                    <a href="https://wa.me/<?php echo esc_attr($whatsapp_link); ?>" target="_blank" class="d-block fw-bold mb-2" style="color: var(--color-ink-strong, #1d1d1f); text-decoration: none; font-size: 20px;">
                         <?php echo esc_html($whatsapp); ?>
                     </a>
-                    <a href="https://wa.me/<?php echo esc_attr($whatsapp_link); ?>" target="_blank" class="btn btn-sm" style="background: #25D366; color: white; border-radius: 50px; padding: 8px 24px;">
+                    <a href="https://wa.me/<?php echo esc_attr($whatsapp_link); ?>" target="_blank" class="btn btn-sm" style="background: var(--color-green, #54b848); color: var(--color-ink-strong, #1d1d1f); border-radius: 50px; padding: 8px 24px;">
                         <i class="bi bi-whatsapp"></i> Chat Now
                     </a>
                 </div>
@@ -83,16 +81,16 @@ get_header();
 
             <!-- Email -->
             <div class="col-lg-4 col-md-6">
-                <div class="contact-card text-center p-4 h-100" style="background: linear-gradient(135deg, var(--color-blue-tint, #eaf2f6), #cfe0e8); border-radius: 20px; transition: all 0.3s;">
-                    <div class="icon-wrapper mb-4" style="width: 80px; height: 80px; margin: 0 auto; background: var(--color-blue, #0b5c87); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 25px rgba(11, 92, 135, 0.3);">
+                <div class="contact-card text-center p-4 h-100" style="background: var(--color-ivory, #f5f5f7); border-radius: 20px; transition: all 0.3s;">
+                    <div class="icon-wrapper mb-4" style="width: 80px; height: 80px; margin: 0 auto; background: var(--color-ink-strong, #1d1d1f); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                         <i class="bi bi-envelope-fill" style="font-size: 36px; color: white;"></i>
                     </div>
-                    <h5 class="fw-bold mb-3" style="color: var(--color-ink-strong, #16232b);">Email Us</h5>
+                    <h5 class="fw-bold mb-3" style="color: var(--color-ink-strong, #1d1d1f);">Email Us</h5>
                     <p class="text-muted mb-3">We'll respond within 24 hours</p>
-                    <a href="mailto:<?php echo esc_attr($email); ?>" class="d-block fw-bold mb-2" style="color: var(--color-blue, #0b5c87); text-decoration: none; font-size: 18px; word-break: break-all;">
+                    <a href="mailto:<?php echo esc_attr($email); ?>" class="d-block fw-bold mb-2" style="color: var(--color-blue, #006ca8); text-decoration: none; font-size: 18px; word-break: break-all;">
                         <?php echo esc_html($email); ?>
                     </a>
-                    <a href="mailto:<?php echo esc_attr($email); ?>" class="btn btn-sm" style="background: var(--color-blue, #0b5c87); color: white; border-radius: 50px; padding: 8px 24px;">
+                    <a href="mailto:<?php echo esc_attr($email); ?>" class="btn btn-sm" style="background: var(--color-ink-strong, #1d1d1f); color: white; border-radius: 50px; padding: 8px 24px;">
                         <i class="bi bi-envelope-fill"></i> Send Email
                     </a>
                 </div>
@@ -103,7 +101,7 @@ get_header();
 </section>
 
 <!-- ================= CONTACT FORM & INFO ================= -->
-<section class="py-5" style="background: #f9fafb;">
+<section class="py-5" style="background: var(--color-ivory);">
     <div class="container">
         <div class="row g-5">
 
@@ -111,7 +109,7 @@ get_header();
             <div class="col-lg-8">
                 <div class="bg-white p-5 rounded-4 shadow-sm">
                     <div class="mb-4">
-                        <h2 class="fw-bold mb-3" style="color: var(--color-blue, #0b5c87);">Send Us a Message</h2>
+                        <h2 class="fw-bold mb-3" style="color: var(--color-ink-strong, #1d1d1f);">Send Us a Message</h2>
                         <p class="text-muted mb-0">Fill out the form below and we'll get back to you as soon as possible.</p>
                     </div>
                     
@@ -129,8 +127,8 @@ get_header();
                 
                 <!-- Office Hours -->
                 <div class="bg-white p-4 rounded-4 shadow-sm mb-4">
-                    <h5 class="fw-bold mb-4" style="color: var(--color-blue, #0b5c87);">
-                        <i class="bi bi-clock-fill" style="color: var(--color-gold, #c9a24b);"></i> Office Hours
+                    <h5 class="fw-bold mb-4" style="color: var(--color-ink-strong, #1d1d1f);">
+                        <i class="bi bi-clock-fill"></i> Office Hours
                     </h5>
                     <div class="mb-3 pb-3 border-bottom">
                         <div class="d-flex justify-content-between align-items-center">
@@ -150,15 +148,15 @@ get_header();
                             <span class="text-muted">10:00 AM - 4:00 PM</span>
                         </div>
                     </div>
-                    <div class="alert alert-info mt-4 mb-0" style="border-radius: 12px; font-size: 14px;">
+                    <div class="alert mt-4 mb-0" style="border-radius: 12px; font-size: 14px; background: var(--color-ivory);">
                         <i class="bi bi-info-circle-fill"></i> <strong>Emergency?</strong> Call us anytime for urgent vaccination needs.
                     </div>
                 </div>
                 
                 <!-- Service Areas -->
                 <div class="bg-white p-4 rounded-4 shadow-sm mb-4">
-                    <h5 class="fw-bold mb-4" style="color: var(--color-blue, #0b5c87);">
-                        <i class="bi bi-geo-alt-fill" style="color: var(--color-blue, #0b5c87);"></i> Service Areas
+                    <h5 class="fw-bold mb-4" style="color: var(--color-ink-strong, #1d1d1f);">
+                        <i class="bi bi-geo-alt-fill"></i> Service Areas
                     </h5>
                     <?php
                 $settings = pods('site_contact_settings');
@@ -176,7 +174,7 @@ get_header();
                         ?>
 
                             <li class="<?php echo ($count != $total) ? 'mb-3 pb-3 border-bottom' : ''; ?>">
-                                <i class="bi bi-check-circle-fill" style="color: var(--color-green, #6bb63f);"></i>
+                                <i class="bi bi-check-circle-fill" style="color: var(--color-green, #54b848);"></i>
                                 <span class="ms-2 fw-bold">
                                     <?php 
                                     // Agar simple text repeatable field hai
@@ -203,30 +201,30 @@ get_header();
                 
                 <!-- Social Media -->
                 <div class="bg-white p-4 rounded-4 shadow-sm">
-                    <h5 class="fw-bold mb-4" style="color: var(--color-blue, #0b5c87);">
-                        <i class="bi bi-share-fill" style="color: var(--color-blue, #0b5c87);"></i> Follow Us
+                    <h5 class="fw-bold mb-4" style="color: var(--color-ink-strong, #1d1d1f);">
+                        <i class="bi bi-share-fill"></i> Follow Us
                     </h5>
                     <div class="d-flex gap-3">
                         <?php if ($facebook) : ?>
-                        <a href="<?php echo esc_url($facebook); ?>" target="_blank" class="social-icon" style="width: 45px; height: 45px; background: linear-gradient(135deg, #1877f2, #0d5cc4); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 20px; transition: all 0.3s;">
+                        <a href="<?php echo esc_url($facebook); ?>" target="_blank" class="social-icon" style="width: 45px; height: 45px; background: var(--color-ink-strong); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 20px; transition: all 0.3s;">
                             <i class="bi bi-facebook"></i>
                         </a>
                         <?php endif; ?>
                         
                         <?php if ($instagram) : ?>
-                        <a href="<?php echo esc_url($instagram); ?>" target="_blank" class="social-icon" style="width: 45px; height: 45px; background: linear-gradient(135deg, #e4405f, #c13584); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 20px; transition: all 0.3s;">
+                        <a href="<?php echo esc_url($instagram); ?>" target="_blank" class="social-icon" style="width: 45px; height: 45px; background: var(--color-ink-strong); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 20px; transition: all 0.3s;">
                             <i class="bi bi-instagram"></i>
                         </a>
                         <?php endif; ?>
 
                         <?php $tiktok = $site_settings->field( 'tiktok_url' ); if ($tiktok) : ?>
-                        <a href="<?php echo esc_url($tiktok); ?>" target="_blank" class="social-icon" style="width: 45px; height: 45px; background: linear-gradient(135deg, #000000, #333333); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 20px; transition: all 0.3s;">
+                        <a href="<?php echo esc_url($tiktok); ?>" target="_blank" class="social-icon" style="width: 45px; height: 45px; background: var(--color-ink-strong); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 20px; transition: all 0.3s;">
                             <i class="bi bi-tiktok"></i>
                         </a>
                         <?php endif; ?>
 
                         <?php $youtube = $site_settings->field( 'youtube_url' ); if ($youtube) : ?>
-                        <a href="<?php echo esc_url($youtube); ?>" target="_blank" class="social-icon" style="width: 45px; height: 45px; background: linear-gradient(135deg, #ff0000, #cc0000); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 20px; transition: all 0.3s;">
+                        <a href="<?php echo esc_url($youtube); ?>" target="_blank" class="social-icon" style="width: 45px; height: 45px; background: var(--color-ink-strong); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 20px; transition: all 0.3s;">
                             <i class="bi bi-youtube"></i>
                         </a>
                         <?php endif; ?>
@@ -243,7 +241,7 @@ get_header();
 <section class="py-5" style="background: white;">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="fw-bold mb-3" style="color: var(--color-blue, #0b5c87);">Find Us</h2>
+            <h2 class="fw-bold mb-3" style="color: var(--color-ink-strong, #1d1d1f);">Find Us</h2>
             <p class="text-muted">Our home vaccination service covers major cities in Pakistan</p>
         </div>
         
@@ -262,10 +260,10 @@ get_header();
 </section>
 
 <!-- ================= FAQ SECTION ================= -->
-<section class="py-5" style="background: linear-gradient(135deg, var(--color-ivory, #f6f3ec) 0%, #efe9db 100%);">
+<section class="py-5" style="background: white;">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="fw-bold mb-3" style="color: var(--color-blue, #0b5c87);">Common Questions</h2>
+            <h2 class="fw-bold mb-3" style="color: var(--color-ink-strong, #1d1d1f);">Common Questions</h2>
             <p class="text-muted">Quick answers to frequently asked questions</p>
         </div>
         
@@ -278,7 +276,7 @@ get_header();
                     <div class="accordion-item mb-3 border-0 rounded-3 overflow-hidden shadow-sm">
                         <h2 class="accordion-header">
                             <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                                <i class="bi bi-question-circle-fill me-2" style="color: var(--color-blue, #0b5c87);"></i>
+                                <i class="bi bi-question-circle-fill me-2"></i>
                                 How quickly can you provide home vaccination?
                             </button>
                         </h2>
@@ -293,7 +291,7 @@ get_header();
                     <div class="accordion-item mb-3 border-0 rounded-3 overflow-hidden shadow-sm">
                         <h2 class="accordion-header">
                             <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                                <i class="bi bi-question-circle-fill me-2" style="color: var(--color-blue, #0b5c87);"></i>
+                                <i class="bi bi-question-circle-fill me-2"></i>
                                 What areas do you cover?
                             </button>
                         </h2>
@@ -308,7 +306,7 @@ get_header();
                     <div class="accordion-item mb-3 border-0 rounded-3 overflow-hidden shadow-sm">
                         <h2 class="accordion-header">
                             <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                                <i class="bi bi-question-circle-fill me-2" style="color: var(--color-blue, #0b5c87);"></i>
+                                <i class="bi bi-question-circle-fill me-2"></i>
                                 What payment methods do you accept?
                             </button>
                         </h2>
@@ -323,7 +321,7 @@ get_header();
                     <div class="accordion-item border-0 rounded-3 overflow-hidden shadow-sm">
                         <h2 class="accordion-header">
                             <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
-                                <i class="bi bi-question-circle-fill me-2" style="color: var(--color-blue, #0b5c87);"></i>
+                                <i class="bi bi-question-circle-fill me-2"></i>
                                 Do you provide vaccination cards?
                             </button>
                         </h2>
@@ -342,15 +340,15 @@ get_header();
 </section>
 
 <!-- ================= CTA SECTION ================= -->
-<section class="py-5" style="background: var(--color-navy, #0a2a38);">
+<section class="py-5" style="background: var(--color-ivory, #f5f5f7);">
     <div class="container">
-        <div class="row align-items-center text-white">
+        <div class="row align-items-center">
             <div class="col-lg-8 mb-4 mb-lg-0">
                 <h2 class="fw-bold mb-3">Ready to Book Your Vaccination?</h2>
-                <p class="mb-0 fs-5" style="color: var(--color-ink-on-navy, #a9bac2);">Don't wait! Protect your family's health with our professional home vaccination service.</p>
+                <p class="mb-0 fs-5">Don't wait! Protect your family's health with our professional home vaccination service.</p>
             </div>
             <div class="col-lg-4 text-lg-end">
-                <a href="<?php echo home_url('/booking'); ?>" class="btn btn-lg px-5 fw-bold" style="border-radius: 50px; background: var(--color-gold, #c9a24b); color: var(--color-navy, #0a2a38);">
+                <a href="<?php echo home_url('/booking'); ?>" class="btn btn-primary btn-lg px-5">
                     Book Now <i class="bi bi-arrow-right-circle-fill ms-2"></i>
                 </a>
             </div>
@@ -361,23 +359,21 @@ get_header();
 <!-- Styles -->
 <style>
 .contact-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(-4px);
 }
 
 .social-icon:hover {
-    transform: translateY(-5px) scale(1.1);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transform: translateY(-3px);
 }
 
 .accordion-button:not(.collapsed) {
-    background: var(--color-blue-tint, #eaf2f6);
-    color: var(--color-ink-strong, #16232b);
+    background: var(--color-blue-tint, #f5f5f7);
+    color: var(--color-ink-strong, #1d1d1f);
 }
 
 .accordion-button:focus {
     box-shadow: none;
-    border-color: var(--color-blue, #0b5c87);
+    border-color: var(--color-blue, #006ca8);
 }
 
 /* CF7 Form Styling */
@@ -389,38 +385,36 @@ get_header();
 .wpcf7 textarea {
     width: 100%;
     padding: 14px 18px;
-    border: 2px solid var(--color-sand, #e7e0d3);
+    border: 1px solid #c7c7cc;
     border-radius: 12px;
     font-size: 16px;
     transition: all 0.3s;
-    background: var(--color-ivory, #f6f3ec);
+    background: #fff;
 }
 
 .wpcf7 input:focus,
 .wpcf7 select:focus,
 .wpcf7 textarea:focus {
-    border-color: var(--color-blue, #0b5c87);
+    border-color: var(--color-blue, #006ca8);
     background: white;
     outline: none;
-    box-shadow: 0 0 0 4px rgba(11, 92, 135, 0.1);
+    box-shadow: 0 0 0 4px rgba(0,108,168, 0.1);
 }
 
 .wpcf7 .wpcf7-submit {
-    background: var(--color-blue, #0b5c87);
+    background: var(--color-ink-strong, #1d1d1f);
     color: white;
     padding: 16px 48px;
     border: none;
     border-radius: 50px;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 16px;
     cursor: pointer;
     transition: all 0.3s;
-    box-shadow: 0 4px 15px rgba(11, 92, 135, 0.3);
 }
 
 .wpcf7 .wpcf7-submit:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(11, 92, 135, 0.4);
+    background: #000;
 }
 
 .wpcf7-response-output {
